@@ -44,7 +44,7 @@ Workflow:
 Run from the project folder (where CGA_CMV_Pol_Comments.Rproj is):
     pip install pandas numpy scikit-learn umap-learn sentence-transformers matplotlib scipy
     pip install wordcloud            # optional
-    python 5_topics.py
+    python scripts/5_topics.py
 
 Inputs:   input_data_anonymized/comments.csv, input_data_anonymized/conversations.csv
 Outputs:  prepped_data_anonymized/thread_topics.csv        (one row per thread, for R)
@@ -71,7 +71,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 # -----------------------------------------------------------------------------
 # CONFIG
 # -----------------------------------------------------------------------------
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
 
 CONFIG = {
     # I/O (relative to the project folder)

@@ -37,7 +37,7 @@
 if (!require("pacman")) install.packages("pacman")
 pacman::p_load(readr, dplyr, tidyr)
 
-source("tex_helpers.R")
+source(file.path("scripts", "tex_helpers.R"))
 SCRIPT <- "7_export_tex.R"
 
 # -- 1. Paths and readers --

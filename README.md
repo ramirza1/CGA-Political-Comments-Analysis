@@ -53,7 +53,7 @@ RQ3 hypotheses:
 
 ## Pipeline
 
-Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is), in this order:
+All scripts are in `scripts/`. Run them from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is), in this order: in RStudio, open the project and `source("scripts/1_data_prep.R")` and so on; for Python, `python scripts/5c_topics_bertopic.py ...`. Paths inside the scripts are relative to the project folder.
 
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
@@ -101,7 +101,8 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 ├── CGA_CMV_Pol_Comments.Rproj
 ├── README.md
 ├── .gitignore
-├── 1_data_prep.R ... 6_descriptives_networks.R, 5_topics.py
+├── scripts/                    # all pipeline scripts (1_data_prep.R ... 8b_run_benchmarks.py, sync_overleaf.R, tex_helpers.R)
+│   └── deprecated/             # retired code kept for reference
 │
 ├── input_data_from_python/     # LOCAL ONLY: exported CSVs with usernames, private ID key
 ├── prepped_data/               # LOCAL ONLY: prepped .rds with usernames
@@ -116,8 +117,7 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 ├── study_exhibits/             # schematics and tables not produced by the scripts
 ├── docs/                       # measurement and analysis plan; incivility codebook v0 (parked)
 ├── config/                     # benchmark settings (CoPE policy, DEBATE hypotheses); codebook configs
-├── measures/                   # classifier inputs (gitignored) and scores (IDs only)
-└── deprecated_scripts/         # retired code kept for reference
+└── measures/                   # classifier inputs (gitignored) and scores (IDs only)
 ```
 
 ---
@@ -134,7 +134,7 @@ Numbers, tables and figures in LaTeX write-ups come straight from the pipeline, 
    - tables: `\input{tex_outputs/tables/tab_sample_comparison}` inside a `table` float
    - figures: `\includegraphics{conversations/4c_pair_length_within_k_postid}`
 
-Never edit `tex_outputs/` or `figures/` on Overleaf: the next sync overwrites them. New scripts (measurement, models) can `source("tex_helpers.R")` and write their own `numbers_<name>.tex` and tables the same way.
+Never edit `tex_outputs/` or `figures/` on Overleaf: the next sync overwrites them. New scripts (measurement, models) can `source("scripts/tex_helpers.R")` and write their own `numbers_<name>.tex` and tables the same way.
 
 ---
 
@@ -161,7 +161,7 @@ Never edit `tex_outputs/` or `figures/` on Overleaf: the next sync overwrites th
 ```bash
 pip install pandas numpy scikit-learn umap-learn sentence-transformers matplotlib scipy
 pip install wordcloud   # optional
-python 5_topics.py
+python scripts/5_topics.py
 ```
 
 - The first run downloads the embedding model and is slow without a GPU. Later runs reuse the cached embeddings.
