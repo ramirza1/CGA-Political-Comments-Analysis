@@ -742,7 +742,7 @@ def main() -> None:
     save_sample(d, run_dir / "sample", {"label": label, "source": args.source, "seed": args.seed,
                                          "per_cell": args.per_cell, "min_words": args.min_words, "counts": stats})
 
-    X = embed(d, args.model, work / "embeddings", args.batch, args.max_len)
+    X = embed(d, args.model, work / "embeddings" / args.source, args.batch, args.max_len)
     docs, check, k_finals = fit(d.reset_index(drop=True), X, args.k_sweep, args.k_final, args.seed, run_dir,
                                 not args.no_hdbscan)
     if check:
