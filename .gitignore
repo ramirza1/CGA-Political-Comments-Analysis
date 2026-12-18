@@ -17,6 +17,11 @@ prepped_data/*
 # Embedding cache from 5_topics.py (large; rebuilt automatically)
 prepped_data_anonymized/topic_embeddings/
 
+# 5c_topics_bertopic.py runs: samples, examples and doc-topic files hold comment text or IDs,
+# and for --source cmv the text is our own Reddit data, which must not be redistributed.
+# Text-free outputs are copied to descriptive_results/topics_bertopic/ and committed.
+topic_runs/
+
 # Keep the folder structure itself
 !**/.gitkeep
 

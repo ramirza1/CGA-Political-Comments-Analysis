@@ -65,6 +65,7 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 | `4_descriptives_content.R` | Text cleaning (HTML entities, quoted paragraphs and their sources), length, quoting, deltas in the text. | `prepped_data_anonymized/` | `*/content/`, `prepped_data_anonymized/comments_text_clean.rds` |
 | `5_topics.py` | Inductive thread topics: post-title slugs embedded (all-mpnet-base-v2), reduced with UMAP and clustered with k-means. Uses k = 15, chosen from a k = 5–30 sweep by silhouette and stability across seeds. Writes a blank coding sheet. | `input_data_anonymized/` | `prepped_data_anonymized/thread_topics.csv`, `*/topics/` |
 | `5b_descriptives_topics.R` | Topic sizes, topics over time, within-pair differences by topic and political coding, and where high-removal users post. | thread topics, filled coding sheet, user table | `*/topics/` |
+| `5c_topics_bertopic.py` | Topics from comment text (and, for the full archive, posts): the AI project's BERTopic-style pipeline (embeddings, UMAP, k-means k sweep scored on silhouette, coherence, diversity and stability, c-TF-IDF labels), discover-then-measure split by comment ID. `--source cga` (this corpus) or `--source cmv` (the full r/CMV archive from `reddit-data-pipeline`, 2013–2026). Writes a codebook draft for naming topics and mapping them to explicitly political / issue-based / not political. | `prepped_data_anonymized/` or `--cmv-dir` | `topic_runs/` (gitignored), `descriptive_results/topics_bertopic/` (text-free) |
 | `6_descriptives_networks.R` | Reply network (repeat encounters within and across threads), user × topic specialisation, and topic × topic links, each against a shuffled baseline. | `prepped_data_anonymized/`, thread topics | `*/networks/` |
 | `7_export_tex.R` | Turns the results above into LaTeX inputs: `\newcommand` macros for every number cited in write-ups, and booktabs tables. Computes nothing new (except post-ID coverage by year). | `descriptive_results/`, `prepped_data_anonymized/conversations.rds` | `tex_outputs/` |
 | `sync_overleaf.R` | Mirrors `tex_outputs/`, `graphical_output/` and `study_exhibits/` into local clones of Overleaf projects, then commits and pushes. | `tex_outputs/`, figures | Overleaf project(s) |
@@ -76,6 +77,7 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 - `3b` does not depend on `3`.
 - `5b` needs `3` (for the user table), `4` and `5`.
 - `6` needs `5` for sections 2–3.
+- `5c` needs `4` (for `--source cga`); install `requirements-topics.txt` first.
 - `7` needs `1`–`6` (and the filled topic coding sheet); `sync_overleaf.R` needs `7`.
 
 **Topic coding (manual step between `5_topics.py` and `5b`)**

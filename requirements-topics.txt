@@ -1,0 +1,13 @@
+# 5c_topics_bertopic.py
+pandas>=2.0
+numpy>=1.24
+pyarrow            # Parquet: the full r/CMV archive, samples, doc-topic files
+pyreadr            # reads prepped_data_anonymized/*.rds (--source cga)
+scikit-learn>=1.3  # k-means, HDBSCAN, scores, c-TF-IDF vectorizer
+scipy
+umap-learn>=0.5.5
+sentence-transformers>=2.2   # embeddings (all-mpnet-base-v2; all-MiniLM-L6-v2 to iterate)
+simplemma          # lemmatizer for topic labels (no download)
+wordcloud>=1.9
+matplotlib>=3.7
+tqdm
