@@ -1,0 +1,9 @@
+# Pairs with both finals in a ranked category: 2,788; of these, in different categories: 1,128; removed final in the higher-ranked (more political) category: 619 (54.9%)
+# Rows: the removed final's highest-ranked category; columns: the on-track final's
+removed_rank,1 Overtly political,2 Politicized identity,3 Policy contention,4 Cultural issue,5 Non-political,none ranked
+1 Overtly political,490,208,92,18,24,555
+2 Politicized identity,192,771,91,78,64,1020
+3 Policy contention,65,71,268,18,18,361
+4 Cultural issue,16,59,13,70,8,163
+5 Non-political,18,49,17,9,61,148
+none ranked,525,895,351,188,141,0
