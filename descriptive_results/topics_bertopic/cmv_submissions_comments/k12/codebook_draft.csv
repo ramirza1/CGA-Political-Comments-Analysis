@@ -1,0 +1,13 @@
+﻿topic,size,share,top_terms,closest_topic,topic_name,description,political,political_subtype,include_when,exclude_when,notes
+0,3209,0.0764,"animal, eat, drug, dog, food, meat, health, human, cat, vaccine, drink, healthcare, kill, care, work",6 (0.65),,,,,,,
+1,3207,0.0764,"white, black, race, racist, racism, culture, word, group, asian, language, racial, american, americans, example, minority",10 (0.65),,,,,,,
+2,3331,0.0793,"war, israel, country, russia, china, state, military, world, ukraine, muslim, government, nation, jew, attack, hamas",5 (0.62),,,,,,,
+3,6103,0.1453,"work, job, pay, money, tax, school, student, high, wage, car, company, college, government, increase, class",0 (0.63),,,,,,,
+4,6484,0.1544,"woman, man, sex, gender, relationship, sexual, male, trans, female, gay, date, rape, girl, child, partner",11 (0.61),,,,,,,
+5,4388,0.1045,"vote, trump, party, state, election, political, president, government, candidate, republican, country, democrat, voter, power, left",10 (0.65),,,,,,,
+6,4310,0.1026,"god, religion, life, human, exist, world, universe, religious, live, understand, christian, science, experience, die, moral",10 (0.66),,,,,,,
+7,808,0.0192,"sport, team, player, game, football, play, athlete, league, nfl, woman, win, soccer, fan, compete, basketball",8 (0.47),,,,,,,
+8,2401,0.0572,"game, movie, music, art, character, film, book, play, watch, artist, song, video, work, story, read",10 (0.61),,,,,,,
+9,2390,0.0569,"gun, police, crime, law, kill, death, protest, criminal, cop, officer, firearm, murder, prison, weapon, state",10 (0.58),,,,,,,
+10,3394,0.0808,"speech, medium, news, social, user, social medium, internet, content, information, free, ban, example, free speech, joke, facebook",6 (0.66),,,,,,,
+11,1975,0.047,"child, abortion, parent, life, woman, kid, fetus, baby, pregnancy, mother, human, birth, support, man, organ",0 (0.61),,,,,,,
