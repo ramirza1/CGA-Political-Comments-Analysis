@@ -90,8 +90,15 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 ## 7. Compute
 
 - **CoPE-B-A4B:** 25.2B total parameters (about 3.8B active per token); the model card lists a single 80 GB GPU and about 52 GB of bf16 weights, with no quantized version yet. Not a laptop model.
-  - **Now, for CGA: Zentropi's hosted service** (free tier). CGA is already public. Create a labeler with the Rule 2 policy in Zentropi's interface; keep the API key in a local `.env` (gitignored), never in code or chat. Check the free tier's limits against 56,430 texts, and whether the API returns a confidence score as well as the 0/1 label. The client is added once we have Zentropi's API documentation.
-  - **Later, for Study 3:** check IRB and Reddit's terms before sending text to a third party; otherwise self-host on CIND or a rented A100/H100 with vLLM (`8b_run_benchmarks.py --models cope`).
+  - **Pilot (now): Zentropi's web interface, free tier, ~200 CGA comments.** CGA is already public.
+    - `8a_export_cga_texts.py --pilot 200` writes `measures/pilot_texts_200.csv`: 200 final comments, half removed, half on-track.
+    - Create a labeler from the Rule 2 policy (`config/benchmarks/cope_policy_cmv_rule2_v0.md`), then upload the comments as test examples.
+    - The `removed` column is for checking agreement afterwards. **Do not use it as labels for auto-optimization**: that would tune the policy towards the moderators' decisions, the outcome under study. Keep the policy as written.
+    - Zentropi's FAQ says the API (`POST https://api.zentropi.ai/v1/label`) returns confidence scores, so a graded score is available. Check that the web interface or API gives it per comment. The API client is added once we have the request format from the logged-in API page.
+  - **Full CGA run: a rented 80 GB GPU** (H100 or A100 80GB; on-demand rates are roughly $1.40–3 an hour on RunPod and Lambda, Dec 2026).
+    - Rough estimate: about 56k prompts of ~1,000 tokens, most of it the shared policy, which vLLM caches as a prefix. That should take about an hour of GPU time, plus 20–30 minutes to download and load the 52 GB of weights. So roughly $5–15, well under $50. Time the 200-text pilot before committing.
+    - Run `8b_run_benchmarks.py --models cope` (vLLM ≥ 0.20.2) on the rented machine; copy back only the score files.
+  - **Later: CIND,** if it has an 80 GB GPU (email to IT drafted 18 Dec). For Study 3 (our own Reddit data), CIND or a rented GPU is preferable to a third-party API; check IRB and Reddit's terms either way.
 - **Laptop (CPU or Apple GPU, `--device mps`):** DEBATE, GoEmotions, Detoxify, BERTopic. Time a 200-text pilot (`--limit 200`) first.
 
 ## 8. Preregistration (Study 3, final step before linking)
