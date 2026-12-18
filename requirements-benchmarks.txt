@@ -1,0 +1,8 @@
+# Benchmark classifiers (8a_export_cga_texts.py, 8b_run_benchmarks.py)
+pandas>=2.0.0
+pyreadr            # reads the R pipeline's .rds files (8a)
+torch              # DEBATE and GoEmotions; uses Apple's GPU with --device mps
+transformers>=4.48 # ModernBERT support for Political DEBATE
+detoxify
+# CoPE-B-A4B self-hosted only (needs an ~80 GB GPU; not for laptops):
+# vllm>=0.20.2

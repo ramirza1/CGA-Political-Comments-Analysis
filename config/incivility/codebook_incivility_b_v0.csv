@@ -1,0 +1,5 @@
+field,code,label,group,description
+level,civil,Civil,Overall rating (score 0-24),"Disagreement or criticism, however strong, expressed without disrespect."
+level,mildly_uncivil,Mildly uncivil,Overall rating (score 25-49),"A disrespectful tone, such as dismissive, condescending or mocking language, without outright insults."
+level,uncivil,Uncivil,Overall rating (score 50-74),"Openly insulting, contemptuous or abusive language."
+level,very_uncivil,Very uncivil,Overall rating (score 75-100),"Dehumanising or threatening language, or calls for harm."

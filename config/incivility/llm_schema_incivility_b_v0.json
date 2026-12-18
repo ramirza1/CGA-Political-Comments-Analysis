@@ -1,0 +1,14 @@
+{
+  "name": "cmv_incivility_overall_v0",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["reasoning", "level", "score"],
+    "properties": {
+      "reasoning": {"type": "string"},
+      "level": {"type": "string", "enum": ["civil", "mildly_uncivil", "uncivil", "very_uncivil"]},
+      "score": {"type": "integer", "minimum": 0, "maximum": 100}
+    }
+  }
+}
