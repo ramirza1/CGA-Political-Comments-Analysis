@@ -118,3 +118,36 @@ We can fairly cheaply run all of this across both the separate topics, and the c
 ![UMAP cluster, k = 20](../descriptive_results/topics_bertopic/cmv_mpnet/k20/umap.png)
 
 The cluster map is also helpful to validate our categories. The overtly political and polticized stuff seems to bon the RHS, gender and race towards the top. Policy stuff like climate and economics towards the bottom. Social/cultural on the left. 
+### Stability check (5d, 18 Dec)
+
+`scripts/5d_topic_stability.py` refits the full r/CMV model five times, each on a fresh random 80% of the 42,000 texts with a new UMAP seed, and compares each refit with the run's own topics. This is stricter than the k-sweep's stability score, which varies only the k-means seed. Tables: `descriptive_results/topics_bertopic/cmv_mpnet/stability_refits.csv` and `stability_topics.csv`.
+
+- **Overall agreement** (mean ARI across refits): k = 15, 0.732; k = 20, 0.711.
+- **Per topic**, Hennig's (2007) cluster-wise stability: mean Jaccard between a topic and its best-matching refit cluster. Below 0.5 the topic dissolves; 0.6 to 0.75 is a pattern, but where it belongs is unclear; above 0.75 valid; above 0.85 highly stable. 11 of 20 topics are valid or better at k = 20, against 7 of 15 at k = 15.
+
+**k = 20**
+
+| Band | Topics (mean Jaccard) |
+|---|---|
+| Dissolved | 3 Islam, protest and extremism (0.27); 5 Speech, news and social media (0.38); 14 Language and debate (0.40) |
+| Weak (0.5 to 0.6) | 0 Nations, immigration and international relations (0.54); 2 Gender relations, sex and dating (0.58) |
+| Pattern, uncertain | 18 International conflicts (0.66); 7 Drugs, driving and health (0.71); 9 Gender identity and LGBTQ (0.74); 12 Race and racism (0.74) |
+| Valid | 1 Mental health (0.75); 17 Education (0.78); 11 Entertainment (0.78); 16 Religion (0.80); 6 Climate and technology (0.83); 4 Work, taxes and the economy (0.83) |
+| Highly stable | 15 Crime, guns and policing (0.85); 10 Elections (0.86); 19 Animals (0.86); 8 Sport (0.87); 13 Abortion (0.90) |
+
+**k = 15**
+
+| Band | Topics (mean Jaccard) |
+|---|---|
+| Dissolved | 12 Climate change and transport (0.27); 7 Animals, food and health (0.48) |
+| Pattern, uncertain | 0 Speech and media (0.61); 14 Sport (0.62); 9 Entertainment (0.71); 5 Work and the economy (0.71); 10 Race (0.74); 8 Education (0.75) |
+| Valid | 3 International relations (0.79); 4 Gender relations (0.81); 1 Crime and policing (0.82); 2 Religion (0.82); 13 Gender identity and LGBTQ (0.82); 11 Abortion (0.83) |
+| Highly stable | 6 Politics (0.87) |
+
+**Reading.**
+
+- The topics that dissolve are the mixed or unclear ones flagged above: at k = 20, topic 3 (to separate further), topic 5 (unplaced) and the meta topic 14; at k = 15, the two mixed bags that k = 20 splits apart. The instability marks real heterogeneity, not noise.
+- The two weak k = 20 topics sit on blurred borders: topic 0 trades texts with 3 and 18, topic 2 with 9 (their closest-topic similarities, 0.78 and 0.77, are the highest in the run).
+- k = 20 holds more stable topics than k = 15, which supports it as the master model.
+- The stable core is elections, abortion, crime and policing, sport, animals, the economy, climate and technology, and religion.
+- The keyword topics (`docs/keyword_topics_v0.md`) already split the unstable clusters: topic 3 into Islam, extremism and race (slavery); topic 0 into nations and immigration; topic 2 into feminism and dating; topic 14 is dropped. Their keyword lists still come from fuzzy clusters, so the precision check matters most for nations, immigration, Islam, extremism, feminism, dating, and speech and media.
