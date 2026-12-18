@@ -72,3 +72,6 @@ desktop.ini
 # ── Classifier inputs (8a; comment text, regenerable) ────────────────────────
 # Scores in measures/benchmarks_*/ hold comment IDs only and ARE committed.
 measures/*_texts*.csv
+
+# ── Keyword topics and removals for our own r/CMV data (9a, 9b): IDs and check texts, local only ──
+measures/local/
