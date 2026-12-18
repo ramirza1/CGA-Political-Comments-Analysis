@@ -67,6 +67,8 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 | `5b_descriptives_topics.R` | Topic sizes, topics over time, within-pair differences by topic and political coding, and where high-removal users post. | thread topics, filled coding sheet, user table | `*/topics/` |
 | `6_descriptives_networks.R` | Reply network (repeat encounters within and across threads), user × topic specialisation, and topic × topic links, each against a shuffled baseline. | `prepped_data_anonymized/`, thread topics | `*/networks/` |
 | `7_export_tex.R` | Turns the results above into LaTeX inputs: `\newcommand` macros for every number cited in write-ups, and booktabs tables. Computes nothing new (except post-ID coverage by year). | `descriptive_results/`, `prepped_data_anonymized/conversations.rds` | `tex_outputs/` |
+| `8a_export_cga_texts.py` | The comments the benchmark classifiers score, once each: every path's final comment (Test 1), opener (Test 2) and the final comment's parent (context). Text is `text_own` (quotes removed). | `prepped_data_anonymized/` | `measures/cga_texts_v0.csv` (gitignored) |
+| `8b_run_benchmarks.py` | Benchmark classifiers: Political DEBATE (political content), GoEmotions, Detoxify, CoPE with the Rule 2 policy. Resumable; logs model revisions and config hashes. See `docs/measurement_and_analysis_plan.md`. | `measures/cga_texts_v0.csv`, `config/benchmarks/` | `measures/benchmarks_v0/` |
 | `sync_overleaf.R` | Mirrors `tex_outputs/`, `graphical_output/` and `study_exhibits/` into local clones of Overleaf projects, then commits and pushes. | `tex_outputs/`, figures | Overleaf project(s) |
 
 `*/` stands for both `descriptive_results/` (CSV tables) and `graphical_output/` (PNG figures).
@@ -77,6 +79,7 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 - `5b` needs `3` (for the user table), `4` and `5`.
 - `6` needs `5` for sections 2–3.
 - `7` needs `1`–`6` (and the filled topic coding sheet); `sync_overleaf.R` needs `7`.
+- `8a` needs `4`; `8b` needs `8a`. Install `requirements-benchmarks.txt` first; pilot `8b` with `--limit 200`.
 
 **Topic coding (manual step between `5_topics.py` and `5b`)**
 
@@ -109,6 +112,9 @@ Run the scripts from the project folder (where `CGA_CMV_Pol_Comments.Rproj` is),
 │
 ├── tex_outputs/                # LaTeX macros and tables for Overleaf (7_export_tex.R)
 ├── study_exhibits/             # schematics and tables not produced by the scripts
+├── docs/                       # measurement and analysis plan; incivility codebook v0 (parked)
+├── config/                     # benchmark settings (CoPE policy, DEBATE hypotheses); codebook configs
+├── measures/                   # classifier inputs (gitignored) and scores (IDs only)
 └── deprecated_scripts/         # retired code kept for reference
 ```
 

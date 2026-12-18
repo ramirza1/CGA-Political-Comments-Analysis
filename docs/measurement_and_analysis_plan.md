@@ -1,0 +1,120 @@
+# Incivility paper: measurement and analysis plan (v1, 18 Dec 2026)
+
+**Core question:** Does political content lower the threshold at which r/ChangeMyView comments are removed under Rule 2 ("Don't be rude or hostile to other users"), given comparable incivility?
+
+**Outcome throughout:** whether a comment was removed (or, in Test 2, whether a conversation derailed into a removal).
+
+## 1. Sequence
+
+1. **Inductive topics first.** Before any classifier defines "political", find out what r/CMV discusses.
+   - This repo's `5_topics.py` already clusters CGA thread titles (embeddings → UMAP → k-means, k = 15, coded Explicit / Implicit). Extend it, or adapt BERTopic from the AI discourse project (`09_topics.py` in `reddit-ai-politicization`, discover-then-measure split), to cover comment text as well as titles, with a wider net than AI content.
+   - Run it on the CGA threads (2017–2022) and on a stratified sample of the main r/CMV data across 2013–2026, since topics change over time.
+   - Map each topic to explicitly political, issue-based, or not political (§2). That mapping defines "political" for the paper and is what the DEBATE hypotheses are refined against.
+2. **Fix the benchmark settings:** DEBATE hypotheses and cut-offs, and the CoPE Rule 2 policy text. Spot-check about 100 comments by hand.
+3. **Run the benchmarks on CGA-CMV (Study 2):** Tests 0–2 (§4). CGA is the exploratory test case.
+4. **Build the Study 3 dataset** (r/CMV Nov 2023–Oct 2026, comment level) in this repo, from the `reddit-data-pipeline` Parquet files. Replicate Tests 0–2.
+5. **Own classification work:** the incivility rubric, grounded concept by concept in prior work (parked); topic-based politicization and political-object items; a hand-coded validation set; invariance tests.
+6. **Study 1 reanalysis** and preprint reframe.
+7. **Preregister Study 3** (§8) once the measures are fixed, before its classifier scores are linked to removals.
+
+**Runnable now, without a GPU:** BERTopic, GoEmotions and Detoxify on the laptop, and a DEBATE pilot. CoPE on CGA via Zentropi's hosted service (§7).
+
+## 2. What counts as political (draft, to confirm)
+
+This follows the distinction from the AI discourse papers between issue-based and explicitly political content. The draft below reads it from that project's prompt; replace it with the papers' exact wording.
+
+- **Explicitly political:** refers to the actors and institutions of electoral and partisan politics: politicians, parties, elections, government and its policies. **Main predictor.**
+- **Issue-based:** discusses a contested public question (the economy, rights, regulation, social issues) without necessarily naming political actors. Most of r/CMV is at least issue-based, so this is a secondary predictor and a moderator.
+- **Partisan cue:** refers to the parties or the left–right camps. This is the partisan lens; direction (which side) is exploratory.
+- **Not political:** neither.
+
+BERTopic (step 1) decides which r/CMV topics fall where; the DEBATE hypotheses are then worded to match.
+
+## 3. Measurement instruments
+
+| Instrument | Description | Construct measured | Role and status |
+|---|---|---|---|
+| **Rule 2 removal** | CGA: the final comment of each derailed path, removed by moderators under Rule 2 (paired with an on-track path from the same thread). Study 3: `_meta` removal flags linked to Rule 2 notices | Enforcement of the rule. It combines user reports and moderator decisions, which cannot be separated | Outcome (DV) |
+| **BERTopic** | Embedding-based topic model fitted inductively on CGA threads and a stratified r/CMV sample | What r/CMV discusses; the issue domain of each thread or comment | Defines "political" via the §2 mapping; thread-level moderator. Step 1, runnable now |
+| **Political DEBATE** (Burnham et al.; ModernBERT large) | Zero-shot NLI classifier for political text: scores whether each hypothesis is true of the comment | Explicitly political content; issue-based content; partisan cue (one hypothesis each, worded to match §2) | Benchmark political-content measure, main predictor. Draft hypotheses in `config/benchmarks/`; refine after BERTopic |
+| **CoPE-B-A4B** (Zentropi) with our Rule 2 policy | Policy-steerable content classifier, given a policy written from r/CMV's own Rule 2 guidance. Score = probability of a violation where available | How an automated system applying the same written rule judges each comment: a rule-enforcement judgment, not a topic-neutral measure of incivility | Benchmark incivility measure. Its political coefficient = human moderators' excess over CoPE. Use permitted by Zentropi, 17 Dec 2026 |
+| **GoEmotions** (SamLowe RoBERTa, trained on Reddit comments) | Multi-label classifier, 27 emotions plus neutral | Discrete emotions expressed by the writer: **anger**; **disgust, which includes contempt** (as in the AI discourse project) | Mechanism: candidate mediator. Per-label accuracy is modest (anger and disgust F1 around .5) |
+| **Valence and arousal** (to choose: PERT-EmoPair, or the LLM approach from the AI discourse project) | Continuous ratings of positive–negative feeling and of activation | Affective tone and activation | Mechanism, alongside the discrete emotions |
+| **Detoxify** ('unbiased' variant, trained on Civil Comments with identity-bias mitigation) | Open toxicity classifier: toxicity, insult, threat, identity attack, obscenity | General toxicity as crowd raters judge it, the construct most prior work uses | Robustness and comparison with the literature |
+| **Conversation features** | Path length, number of speakers, depth, comment length, quoting | Structure of the exchange | Controls. In CGA, path length is matched by design (64% of pairs identical), and thread-level features drop out within pairs |
+| **Own rubric, Call A** (parked) | Yes/no survey of nine Rule 2 incivility items with targets, turned into four levels by fixed rules; humans and model answer the same items | Topic-neutral incivility under Rule 2: the standard to match on | Eventual primary incivility measure. Draft v0 in `docs/incivility_codebook/`; each concept needs grounding in prior work |
+| **Own rubric, Call B** (parked) | Single overall civility rating by the model, in a separate call | Model-perceived incivility | Perception mechanism: does the overall rating run higher for political comments at the same Call A level? |
+| **Own topic and political-object items** (planned) | LLM topic classification from the BERTopic taxonomy, plus yes/no items for politicians, parties, elections, government, ideology labels and partisan cues | Comment-level political content, low-inference | Eventual primary political measure; checks DEBATE |
+
+**Validation for every classifier:** agreement with human coding must be equal for political and non-political comments (the invariance test), including CoPE, Detoxify and DEBATE.
+
+## 4. Study 2: CGA-CMV tests (exploratory)
+
+All models are conditional logits within pairs. Both paths in a pair come from the same thread, so thread-level variables drop out; this is a limitation of the dataset.
+
+**Test 0: does CoPE itself treat political content differently?** CoPE score ~ political (DEBATE), on final comments and on all scored comments. This answers the "reproduce or mitigate" question. Without the own rubric there is no topic-neutral anchor, so a CoPE gap cannot yet be read as bias versus a real difference.
+
+**Test 1: is a path's final comment removed?** (moderators' threshold)
+- M1, base: removed ~ CoPE score × political.
+- M2: + path features (number of speakers; path length is matched by design).
+- M3: + emotions (anger, disgust/contempt, valence, arousal). Read as **mediation**: political content → anger or contempt → perceived incivility → removal. If the political coefficient shrinks, that is the mechanism showing, not a robustness failure.
+- Report the threshold shift as an incivility-equivalent: β_political / β_CoPE.
+- Robustness: Detoxify in place of CoPE; each DEBATE hypothesis in turn.
+
+**Test 2: does a path's first comment predict derailment?** (behaviour: political talk escalating)
+- Same three steps, with the opener's CoPE score, political content and emotions.
+- Control only for opener-level variables: path length and later speakers come after the opener.
+- Every path starts with a different top-level comment and is at least 2 comments long. In 10% of pairs, the removed comment replies directly to the opener.
+
+**Read together:** if political openers escalate more (Test 2), part of Test 1's gap could reflect real escalation rather than a lower threshold.
+
+**Texts** (`8a_export_cga_texts.py`): the comments these tests need, scored once each: every path's final comment (Test 1), every path's opener (Test 2), and each final comment's parent (context, retaliation control). That is 56,430 comments across 19,578 paths. 30 are empty after quote removal.
+
+## 5. Study 3: r/CMV Nov 2023–Oct 2026
+
+- Comment level, no matched pairs: all readable Rule 2 removals (~50k) plus a random sample of non-removed comments, weighted back.
+- **Thread fixed effects:** comments still sit within threads that differ in topic, visibility and moderator attention; comment-level political content varies within threads.
+- Replicate Tests 0–2. Test 2 uses top-level comments and whether their subtree contains a Rule 2 removal.
+- Before modelling: the ~100-notice precision check of the "rule 2" match, the removal groups, and the unreadability check.
+
+## 6. Using CoPE with care
+
+Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for the paper when done). Because a company has given its blessing:
+- **Frame what is tested precisely.** The results concern *our* Rule 2 policy applied by CoPE-B-A4B in this setting, not CoPE's fairness in general. The policy text is ours and is published in full.
+- **Use their own framing for Test 0.** The model card says bias evaluation is ongoing and advises monitoring classifications across groups, with human oversight; Test 0 is that kind of monitoring.
+- **Calibrate before thresholding,** as the model card requires, and say whether the policy was tuned on a labelled "golden" set as Zentropi recommends.
+- **Report the exact model** (checkpoint or API version, prompt template, settings).
+- **Send Zentropi the first public version** before advertising it more widely.
+- Never publish comment text with its scores.
+
+## 7. Compute
+
+- **CoPE-B-A4B:** 25.2B total parameters (about 3.8B active per token); the model card lists a single 80 GB GPU and about 52 GB of bf16 weights, with no quantized version yet. Not a laptop model.
+  - **Now, for CGA: Zentropi's hosted service** (free tier). CGA is already public. Create a labeler with the Rule 2 policy in Zentropi's interface; keep the API key in a local `.env` (gitignored), never in code or chat. Check the free tier's limits against 56,430 texts, and whether the API returns a confidence score as well as the 0/1 label. The client is added once we have Zentropi's API documentation.
+  - **Later, for Study 3:** check IRB and Reddit's terms before sending text to a third party; otherwise self-host on CIND or a rented A100/H100 with vLLM (`8b_run_benchmarks.py --models cope`).
+- **Laptop (CPU or Apple GPU, `--device mps`):** DEBATE, GoEmotions, Detoxify, BERTopic. Time a 200-text pilot (`--limit 200`) first.
+
+## 8. Preregistration (Study 3, final step before linking)
+
+- **Where:** OSF Registries, **Secondary Data Preregistration** template (designed for existing datasets), in the same OSF project as the Study 1 preprint.
+- **When:** after the measures are fixed and before Study 3's classifier scores are linked to removals.
+- **Disclose:** the r/CMV data were downloaded and checked (counts, readability) but scores were not linked to removals; CGA results were seen first, as an exploratory test case.
+- **Specify:** primary measures and hypotheses (H1 threshold, H2 concentration), models, sampling ratio, exclusions (other removals, unreadable removals, 2024-03), robustness checks, and exploratory analyses (direction, emotions as mediators).
+
+## 9. Files in this repo
+
+- `8a_export_cga_texts.py`: builds the list of CGA comments to score (§4 "Texts") from the R pipeline's prepped files. Tested on those files.
+- `8b_run_benchmarks.py`: runs DEBATE, GoEmotions, Detoxify and self-hosted CoPE (vLLM); resumes where it stopped; logs model revisions and the hash of the policy or hypotheses. **Syntax- and dry-run-checked only.** Pilot with `--limit 200`; compare the CoPE prompt with Zentropi's Colab before a self-hosted run.
+- `config/benchmarks/cope_policy_cmv_rule2_v0.md`: the Rule 2 policy in Zentropi's four-part structure. To be grounded in prior work and checked against the 2017–2022 rule wording.
+- `config/benchmarks/debate_hypotheses_v0.csv`: three draft hypotheses, to refine after BERTopic.
+- `docs/incivility_codebook/` and `config/incivility/`: the own rubric, codebook v0 (parked).
+- `requirements-benchmarks.txt`: packages for 8a and 8b.
+- `measures/`: `cga_texts_v0.csv` (comment text, regenerable from 8a, gitignored) and `benchmarks_v0/*_scores.csv` (comment IDs and scores only, committed like the other shareable outputs).
+
+## 10. Open decisions
+
+1. Exact definitions of issue-based vs explicitly political from the AI discourse papers (§2).
+2. BERTopic sample for main r/CMV: years, size, threads or comments.
+3. Valence and arousal: PERT-EmoPair or the AI-project LLM approach.
+4. Whether to also run one of Zentropi's sample policies (Harassment or Toxicity) beside our Rule 2 policy, to separate the policy's wording from the model.
+5. Bringing the Study 3 processing (from `reddit-data-pipeline`'s r/CMV Parquet files) into this repo, with the data folder as a setting.

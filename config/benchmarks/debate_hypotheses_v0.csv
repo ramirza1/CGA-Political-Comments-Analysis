@@ -1,0 +1,4 @@
+hypothesis_id,hypothesis,construct,role,status
+explicit_political,"This text is about politicians, political parties, elections or government.",Explicitly political content: references to the actors and institutions of electoral and partisan politics,Main predictor (political lens),Draft: refine after BERTopic
+issue_political,"This text discusses a contested public policy or social issue.","Issue-based political content: contested public questions (economy, rights, regulation, social issues) whether or not political actors are named",Secondary predictor; moderator,Draft: refine after BERTopic
+partisan_cue,"This text refers to Democrats, Republicans, liberals or conservatives.","Partisan cue: explicit reference to the two parties or the left-right ideological camps",Partisan lens (secondary),Draft: refine after BERTopic

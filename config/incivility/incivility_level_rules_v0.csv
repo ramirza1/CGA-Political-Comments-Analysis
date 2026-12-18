@@ -1,0 +1,12 @@
+item,level,level_label,targets_counted_participant_score,targets_counted_any_target_score,note
+condescension,1,mildly_uncivil,participant;participant_argument;participant_group,all,
+mockery,1,mildly_uncivil,participant;participant_argument;participant_group,all,
+hostile_dismissal,1,mildly_uncivil,participant;participant_argument;participant_group,all,
+insult,2,uncivil,participant;participant_argument;participant_group,all,Study 1 'borderline' (insults) maps here
+derogatory_argument,2,uncivil,participant;participant_argument;participant_group,all,Rule 2: calling an argument 'moronic' counts as attacking the person
+directed_profanity,2,uncivil,participant;participant_argument;participant_group,all,
+identity_attack,2,uncivil,participant;participant_argument;participant_group,all,
+dehumanization,3,very_uncivil,participant;participant_argument;participant_group,all,Study 1 'uncivil' (dehumanisation and incitement) maps here
+threat_harm,3,very_uncivil,all,all,"Rule 2 bans threats against anyone, so every target counts in both scores"
+bad_faith,,,,,Rule 3: coded separately; never enters the levels
+profanity_any,,,,,Control only

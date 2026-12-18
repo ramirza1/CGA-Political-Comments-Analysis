@@ -64,3 +64,6 @@ desktop.ini
 *.fdb_latexmk
 *.bbl
 *.blg
+# ── Classifier inputs (8a; comment text, regenerable) ────────────────────────
+# Scores in measures/benchmarks_*/ hold comment IDs only and ARE committed.
+measures/*_texts*.csv

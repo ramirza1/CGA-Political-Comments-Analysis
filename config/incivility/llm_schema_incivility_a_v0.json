@@ -1,0 +1,111 @@
+{
+  "name": "cmv_incivility_items_v0",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["addresses_participant", "items", "bad_faith", "profanity_any"],
+    "properties": {
+      "addresses_participant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reasoning", "value"],
+        "properties": {
+          "reasoning": {"type": "string"},
+          "value": {"type": "boolean"}
+        }
+      },
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reasoning", "insult", "derogatory_argument", "condescension", "mockery", "hostile_dismissal",
+                     "directed_profanity", "identity_attack", "dehumanization", "threat_harm"],
+        "properties": {
+          "reasoning": {"type": "string"},
+          "insult": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "derogatory_argument": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "condescension": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "mockery": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "hostile_dismissal": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "directed_profanity": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "identity_attack": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "dehumanization": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          },
+          "threat_harm": {
+            "type": "object", "additionalProperties": false, "required": ["present", "evidence", "targets"],
+            "properties": {
+              "present": {"type": "boolean"},
+              "evidence": {"type": ["string", "null"]},
+              "targets": {"type": "array", "items": {"type": "string", "enum": ["participant", "participant_argument", "participant_group", "third_party", "unclear"]}}
+            }
+          }
+        }
+      },
+      "bad_faith": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["present", "evidence"],
+        "properties": {
+          "present": {"type": "boolean"},
+          "evidence": {"type": ["string", "null"]}
+        }
+      },
+      "profanity_any": {"type": "boolean"}
+    }
+  }
+}
