@@ -10,6 +10,11 @@ Text is `text_own` from comments_text_clean.rds: quoted paragraphs removed by
 4_descriptives_content.R. All 9,789 pairs are exported; the post-ID analysis
 sample (has_post_id) is flagged, not filtered, so the models can subset.
 
+--pilot N also writes measures/pilot_texts_<N>.csv: N final comments (half removed, half on-track, drawn at
+random with a fixed seed) for a first run through Zentropi's web interface. Column `removed` is for checking
+agreement afterwards only: do not upload it as a label for Zentropi's auto-optimization, which would tune the
+policy towards the moderators' decisions, the outcome under study.
+
 Usage (from the repo root):
   python 8a_export_cga_texts.py --prepped prepped_data_anonymized --out measures/cga_texts_v0.csv
 Needs: pandas, pyreadr.
@@ -25,6 +30,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--prepped", default="prepped_data_anonymized")
     ap.add_argument("--out", default="measures/cga_texts_v0.csv")
+    ap.add_argument("--pilot", type=int, help="also write a balanced pilot sample of N final comments")
+    ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
     prepped = Path(args.prepped)
@@ -55,6 +62,16 @@ def main() -> None:
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.out, index=False)
+
+    if args.pilot:
+        fin = out[out["roles"].str.contains("final") & out["has_post_id"].astype(bool) & (out["text"].str.strip() != "")]
+        half_n = args.pilot // 2
+        pilot = pd.concat([g.sample(n=min(half_n, len(g)), random_state=args.seed)
+                           for _, g in fin.groupby("is_removed_comment")]).sample(frac=1, random_state=args.seed)
+        pilot = pilot.assign(removed=pilot["is_removed_comment"].astype(int))[["comment_id", "text", "removed"]]
+        pilot_path = Path(args.out).parent / f"pilot_texts_{args.pilot}.csv"
+        pilot.to_csv(pilot_path, index=False)
+        print(f"pilot: {len(pilot):,} final comments ({pilot['removed'].sum():,} removed) -> {pilot_path}")
 
     n_conv = df["conversation_id"].nunique()
     print(f"{len(out):,} texts written to {args.out} (from {n_conv:,} paths)")
