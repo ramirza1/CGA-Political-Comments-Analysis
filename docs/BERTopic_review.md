@@ -45,7 +45,7 @@ Across clusters, we see that themes slightly overlap, though separate out margin
 Topics seem to be: 
 
 - 0: Speech/language, potentially free speech (speech, word, ban, language, medium)
-- 1: Crime and policing, police brutality (gun, policy, death, law, crime, office, kill)
+- 1: Crime and policing, police brutality (gun, police, death, law, crime, officer, kill)
 - 2: Religion/theology (religion, human, god, life, universe, Christian)
 - 3: International relations (Country, Russia, Israel, War, China, World)
 - 4: Gender relationships (man, woman, sex)
@@ -85,7 +85,7 @@ Also compared to the previous runs I'm really surprised "Muslim" hasn't come up 
 - 12: Race (race, black, white, culture, racism, Asian)
 - 13: Abortion (child, woman, fetus, life, parent, pregnancy)
 - 14: Language/debate (language, English, debate, speak, study, read)
-- 15: Crime and policing, police brutality (crime, gun, policy, cop, kill, death, law)
+- 15: Crime and policing, police brutality (crime, gun, police, cop, kill, death, law)
 - 16: Religion/theology (religion, religious, god, exist, universe, Christian)
 - 17: Education (college, school, student, work, class)
 - 18: International relations/conflicts (Israel, Ukraine, Russia, Hamas, Palestinian, War, Iran)
