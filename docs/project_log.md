@@ -4,6 +4,7 @@ Short dated entries: what was run or decided, what it found, and where the outpu
 
 ## 18 Dec 2026
 
+- **Keyword topics v0** (`docs/keyword_topics_v0.md`, `config/topics/topic_keywords_v0.csv`): 26 topics drawn from the k = 20 BERTopic run, used in place of embedding-based assignment because they are transparent and fast enough to tag every comment. Scripts `9a` (r/CMV removal table), `9b` (keyword tagging, precision and recall checks), `9c` (Rule 2 rates by topic and category) and `5d` (stability with UMAP and sample refits). Tested on CGA and a synthetic archive only; first real run pending.
 - **Topic categories v1** agreed: `docs/topic_categories_v1.md`, coding in `docs/codebook_BERTopic_k20_v1_18_12_26.csv`. Master model is the full r/CMV k = 20; k = 15 is a robustness check. Categories are types of politicization, ranked as a hypothesis to validate against DEBATE scores and survey partisan gaps.
 - **BERTopic, final runs** (all-mpnet-base-v2, k 15 and 20): `descriptive_results/topics_bertopic/cmv_mpnet/` (full r/CMV, 42,000 texts: 1,500 comments and 1,500 posts per year, 2013–2026) and `cga_mpnet/`. Review: `docs/BERTopic_review.md`. Full r/CMV k sweep: stability 0.93 at k = 15, 0.82 at k = 20; HDBSCAN agrees more with k = 20 (ARI 0.83 vs 0.74 on the 58% of texts it places).
 - **BERTopic, MiniLM runs** (k-sweep scouting): `cga_comments/`, `cmv_submissions_comments/` and their `_quick` versions.

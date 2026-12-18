@@ -1,0 +1,734 @@
+topic_id,topic,category,category_rank,k20_source,tier,term
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,elections?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,electoral
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,electorate
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,presidential
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,republicans?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,democrats?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,democratic party
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,gop
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,maga
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,trump\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,biden
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,kamala
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,obama
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,hillary
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,clinton
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,bernie sanders
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,desantis
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,pelosi
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,mcconnell
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,congress\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,senate
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,senators?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,house of representatives
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,politicians?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,partisan\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,bipartisan
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,liberals
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,conservatives
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,progressives
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,left-?wing\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,right-?wing\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,leftists?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,far-?left
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,far-?right
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,alt-?right
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,voters?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,ballots?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,midterms?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,impeach\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,supreme court
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,scotus
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,white house
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,electoral college
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,primar(?:y|ies) election
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,swing states?
+elections,"Elections, parties and politicians",Overtly political,1,10,strong,polling
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,votes?
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,voted
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,voting
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,party
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,parties
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,candidates?
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,presidents?
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,liberal
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,conservative
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,progressive
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,campaign\w*
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,governors?
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,democracy
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,elected
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,politics
+elections,"Elections, parties and politicians",Overtly political,1,10,weak,political
+nations,Nations and geopolitics,Overtly political,1,0,strong,china
+nations,Nations and geopolitics,Overtly political,1,0,strong,ccp
+nations,Nations and geopolitics,Overtly political,1,0,strong,taiwan
+nations,Nations and geopolitics,Overtly political,1,0,strong,north korea
+nations,Nations and geopolitics,Overtly political,1,0,strong,nato
+nations,Nations and geopolitics,Overtly political,1,0,strong,military
+nations,Nations and geopolitics,Overtly political,1,0,strong,army
+nations,Nations and geopolitics,Overtly political,1,0,strong,troops
+nations,Nations and geopolitics,Overtly political,1,0,strong,soldiers?
+nations,Nations and geopolitics,Overtly political,1,0,strong,navy
+nations,Nations and geopolitics,Overtly political,1,0,strong,nuclear weapons?
+nations,Nations and geopolitics,Overtly political,1,0,strong,nukes?
+nations,Nations and geopolitics,Overtly political,1,0,strong,foreign policy
+nations,Nations and geopolitics,Overtly political,1,0,strong,geopolitic\w*
+nations,Nations and geopolitics,Overtly political,1,0,strong,superpowers?
+nations,Nations and geopolitics,Overtly political,1,0,strong,imperialis\w*
+nations,Nations and geopolitics,Overtly political,1,0,strong,colonialis\w*
+nations,Nations and geopolitics,Overtly political,1,0,strong,nationalis\w*
+nations,Nations and geopolitics,Overtly political,1,0,strong,sovereignty
+nations,Nations and geopolitics,Overtly political,1,0,strong,european union
+nations,Nations and geopolitics,Overtly political,1,0,strong,brexit
+nations,Nations and geopolitics,Overtly political,1,0,strong,united nations
+nations,Nations and geopolitics,Overtly political,1,0,strong,russia
+nations,Nations and geopolitics,Overtly political,1,0,strong,russians?
+nations,Nations and geopolitics,Overtly political,1,0,weak,chinese
+nations,Nations and geopolitics,Overtly political,1,0,weak,wars?
+nations,Nations and geopolitics,Overtly political,1,0,weak,invad\w*
+nations,Nations and geopolitics,Overtly political,1,0,weak,invasion
+nations,Nations and geopolitics,Overtly political,1,0,weak,patriot\w*
+nations,Nations and geopolitics,Overtly political,1,0,weak,eu
+nations,Nations and geopolitics,Overtly political,1,0,weak,countries
+nations,Nations and geopolitics,Overtly political,1,0,weak,nations?
+nations,Nations and geopolitics,Overtly political,1,0,weak,allies
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,israel\w*
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,palestin\w*
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,gaza
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,hamas
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,hezbollah
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,west bank
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,zionis\w*
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,idf
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,netanyahu
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,october 7(?:th)?
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,ukrain\w*
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,putin
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,zelensk\w*
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,kremlin
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,iran\w*
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,strong,ceasefire
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,weak,genocide
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,weak,war crimes?
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,weak,jews
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,weak,jewish
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,weak,occupation
+conflicts,"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,1,18,weak,settlers?
+immigration,Immigration,Politicized identity,2,0,strong,immigra\w*
+immigration,Immigration,Politicized identity,2,0,strong,emigra\w*
+immigration,Immigration,Politicized identity,2,0,strong,migrants?
+immigration,Immigration,Politicized identity,2,0,strong,refugees?
+immigration,Immigration,Politicized identity,2,0,strong,asylum
+immigration,Immigration,Politicized identity,2,0,strong,deport\w*
+immigration,Immigration,Politicized identity,2,0,strong,undocumented
+immigration,Immigration,Politicized identity,2,0,strong,illegal aliens?
+immigration,Immigration,Politicized identity,2,0,strong,open borders?
+immigration,Immigration,Politicized identity,2,0,strong,border (?:wall|control|security|crossings?|patrol)
+immigration,Immigration,Politicized identity,2,0,weak,borders?
+immigration,Immigration,Politicized identity,2,0,weak,citizenship
+immigration,Immigration,Politicized identity,2,0,weak,visas?
+immigration,Immigration,Politicized identity,2,0,weak,amnesty
+immigration,Immigration,Politicized identity,2,0,weak,illegals?
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,feminis\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,misogyny
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,misandry
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,sexism
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,patriarch\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,rape
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,raped
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,rapes
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,raping
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,rapists?
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,sexual (?:assault|harassment|abuse|violence)
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,metoo
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,me too movement
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,toxic masculinity
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,incels?
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,gender pay gap
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,women'?s rights
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,men'?s rights
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,domestic (?:violence|abuse)
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,pedophil\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,strong,paedophil\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,misogynis\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,misandris\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,sexist
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,consent
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,consensual
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,harass\w*
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,masculinity
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,femininity
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,red pill
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,pay gap
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,2,weak,gender roles?
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,trans
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,transgender\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,transsexual\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,non-?binary
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,gender identit\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,gender dysphoria
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,dysphoria
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,pronouns?
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,cisgender
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,cis
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,lgbt\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,queer
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,gays?
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,lesbians?
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,homosexual\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,bisexual\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,same-sex
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,gay marriage
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,drag queens?
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,puberty blockers
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,gender-affirming
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,biological (?:sex|males?|females?|men|women)
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,strong,trans (?:women|men|woman|man|people|athletes?)
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,weak,transphob\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,weak,homophob\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,weak,transition\w*
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,weak,gender
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,weak,sexuality
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,9,weak,sexual orientation
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,racism
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,racial\w*
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,racially
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,white privilege
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,white supremac\w*
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,black (?:people|americans|men|women|community|culture)
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,white (?:people|men|women|americans)
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,african-? americans?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,people of colou?r
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,poc
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,bipoc
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,segregat\w*
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,slavery
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,reparations
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,blm
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,black lives matter
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,affirmative action
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,systemic racism
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,critical race theory
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,n-?word
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,asian americans?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,anti-asian
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,racial profiling
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,jim crow
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,hispanics?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,latinos?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,latinx
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),strong,ethnicit(?:y|ies)
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,racist
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,races?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,black
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,white
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,minorit(?:y|ies)
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,ethnic
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,slaves?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,discriminat\w*
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,privilege
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,civil rights
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,crt
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,hate crimes?
+race,Race and racism,Politicized identity,2,12 (+ slavery from 3),weak,bigot\w*
+abortion,Abortion,Politicized identity,2,13,strong,abortions?
+abortion,Abortion,Politicized identity,2,13,strong,pro-?life
+abortion,Abortion,Politicized identity,2,13,strong,pro-?choice
+abortion,Abortion,Politicized identity,2,13,strong,fetus\w*
+abortion,Abortion,Politicized identity,2,13,strong,foetus\w*
+abortion,Abortion,Politicized identity,2,13,strong,fetal
+abortion,Abortion,Politicized identity,2,13,strong,embryos?
+abortion,Abortion,Politicized identity,2,13,strong,unborn
+abortion,Abortion,Politicized identity,2,13,strong,roe v\.? wade
+abortion,Abortion,Politicized identity,2,13,strong,planned parenthood
+abortion,Abortion,Politicized identity,2,13,strong,bodily autonomy
+abortion,Abortion,Politicized identity,2,13,strong,trimester
+abortion,Abortion,Politicized identity,2,13,weak,abort
+abortion,Abortion,Politicized identity,2,13,weak,aborted
+abortion,Abortion,Politicized identity,2,13,weak,pregnan\w*
+abortion,Abortion,Politicized identity,2,13,weak,right to life
+abortion,Abortion,Politicized identity,2,13,weak,roe
+policing,Policing and criminal justice,Politicized identity,2,15,strong,police
+policing,Policing and criminal justice,Politicized identity,2,15,strong,policing
+policing,Policing and criminal justice,Politicized identity,2,15,strong,policemen
+policing,Policing and criminal justice,Politicized identity,2,15,strong,cops
+policing,Policing and criminal justice,Politicized identity,2,15,strong,law enforcement
+policing,Policing and criminal justice,Politicized identity,2,15,strong,police brutality
+policing,Policing and criminal justice,Politicized identity,2,15,strong,defund
+policing,Policing and criminal justice,Politicized identity,2,15,strong,prisons?
+policing,Policing and criminal justice,Politicized identity,2,15,strong,incarcerat\w*
+policing,Policing and criminal justice,Politicized identity,2,15,strong,criminal justice
+policing,Policing and criminal justice,Politicized identity,2,15,strong,death penalty
+policing,Policing and criminal justice,Politicized identity,2,15,strong,capital punishment
+policing,Policing and criminal justice,Politicized identity,2,15,strong,jail\w*
+policing,Policing and criminal justice,Politicized identity,2,15,strong,inmates?
+policing,Policing and criminal justice,Politicized identity,2,15,strong,mass incarceration
+policing,Policing and criminal justice,Politicized identity,2,15,strong,felon\w*
+policing,Policing and criminal justice,Politicized identity,2,15,strong,parole
+policing,Policing and criminal justice,Politicized identity,2,15,strong,justice system
+policing,Policing and criminal justice,Politicized identity,2,15,strong,crime rates?
+policing,Policing and criminal justice,Politicized identity,2,15,strong,qualified immunity
+policing,Policing and criminal justice,Politicized identity,2,15,strong,george floyd
+policing,Policing and criminal justice,Politicized identity,2,15,strong,sentencing
+policing,Policing and criminal justice,Politicized identity,2,15,weak,cop
+policing,Policing and criminal justice,Politicized identity,2,15,weak,crimes?
+policing,Policing and criminal justice,Politicized identity,2,15,weak,criminals?
+policing,Policing and criminal justice,Politicized identity,2,15,weak,murder\w*
+policing,Policing and criminal justice,Politicized identity,2,15,weak,convict\w*
+policing,Policing and criminal justice,Politicized identity,2,15,weak,executions?
+policing,Policing and criminal justice,Politicized identity,2,15,weak,punishment
+policing,Policing and criminal justice,Politicized identity,2,15,weak,offenders?
+policing,Policing and criminal justice,Politicized identity,2,15,weak,justice
+guns,Guns,Politicized identity,2,15,strong,guns?
+guns,Guns,Politicized identity,2,15,strong,firearms?
+guns,Guns,Politicized identity,2,15,strong,rifles?
+guns,Guns,Politicized identity,2,15,strong,handguns?
+guns,Guns,Politicized identity,2,15,strong,second amendment
+guns,Guns,Politicized identity,2,15,strong,2nd amendment
+guns,Guns,Politicized identity,2,15,strong,ar-?15s?
+guns,Guns,Politicized identity,2,15,strong,gun control
+guns,Guns,Politicized identity,2,15,strong,gun rights
+guns,Guns,Politicized identity,2,15,strong,mass shootings?
+guns,Guns,Politicized identity,2,15,strong,school shootings?
+guns,Guns,Politicized identity,2,15,strong,nra
+guns,Guns,Politicized identity,2,15,strong,ammo
+guns,Guns,Politicized identity,2,15,strong,ammunition
+guns,Guns,Politicized identity,2,15,strong,assault weapons?
+guns,Guns,Politicized identity,2,15,strong,concealed carry
+guns,Guns,Politicized identity,2,15,strong,open carry
+guns,Guns,Politicized identity,2,15,weak,shooters?
+guns,Guns,Politicized identity,2,15,weak,shootings?
+guns,Guns,Politicized identity,2,15,weak,2a
+guns,Guns,Politicized identity,2,15,weak,weapons?
+guns,Guns,Politicized identity,2,15,weak,armed
+islam,Islam and Muslims,Politicized identity,2,3,strong,islam\w*
+islam,Islam and Muslims,Politicized identity,2,3,strong,muslims?
+islam,Islam and Muslims,Politicized identity,2,3,strong,quran
+islam,Islam and Muslims,Politicized identity,2,3,strong,koran
+islam,Islam and Muslims,Politicized identity,2,3,strong,mosques?
+islam,Islam and Muslims,Politicized identity,2,3,strong,sharia
+islam,Islam and Muslims,Politicized identity,2,3,strong,hijabs?
+islam,Islam and Muslims,Politicized identity,2,3,strong,burqas?
+islam,Islam and Muslims,Politicized identity,2,3,strong,jihad\w*
+islam,Islam and Muslims,Politicized identity,2,3,strong,imams?
+islam,Islam and Muslims,Politicized identity,2,3,strong,ramadan
+islam,Islam and Muslims,Politicized identity,2,3,strong,prophet muhammad
+islam,Islam and Muslims,Politicized identity,2,3,weak,muhammad
+islam,Islam and Muslims,Politicized identity,2,3,weak,caliphate
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,neo-?nazi\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,white nationalis\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,extremis\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,radicali[sz]\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,terroris\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,political violence
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,protesters?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,january 6(?:th)?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,jan 6
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,insurrection
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,antifa
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,kkk
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,proud boys
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,domestic terror\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,confederate flags?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,strong,militias?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,nazis?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,nazism
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,fascis\w*
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,hitler
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,holocaust
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,riots?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,rioting
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,protests?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,protesting
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,confederate
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,radicals?
+extremism,"Extremism, protest and political violence",Politicized identity,2,3,weak,violent
+economy,"Economy, work and taxes",Policy contention,3,4,strong,tax
+economy,"Economy, work and taxes",Policy contention,3,4,strong,taxes
+economy,"Economy, work and taxes",Policy contention,3,4,strong,taxed
+economy,"Economy, work and taxes",Policy contention,3,4,strong,taxation
+economy,"Economy, work and taxes",Policy contention,3,4,strong,taxing
+economy,"Economy, work and taxes",Policy contention,3,4,strong,wages?
+economy,"Economy, work and taxes",Policy contention,3,4,strong,minimum wage
+economy,"Economy, work and taxes",Policy contention,3,4,strong,salar(?:y|ies)
+economy,"Economy, work and taxes",Policy contention,3,4,strong,economic\w*
+economy,"Economy, work and taxes",Policy contention,3,4,strong,economy
+economy,"Economy, work and taxes",Policy contention,3,4,strong,economies
+economy,"Economy, work and taxes",Policy contention,3,4,strong,capitalis\w*
+economy,"Economy, work and taxes",Policy contention,3,4,strong,socialis\w*
+economy,"Economy, work and taxes",Policy contention,3,4,strong,communis\w*
+economy,"Economy, work and taxes",Policy contention,3,4,strong,inflation
+economy,"Economy, work and taxes",Policy contention,3,4,strong,recession
+economy,"Economy, work and taxes",Policy contention,3,4,strong,gdp
+economy,"Economy, work and taxes",Policy contention,3,4,strong,billionaires?
+economy,"Economy, work and taxes",Policy contention,3,4,strong,millionaires?
+economy,"Economy, work and taxes",Policy contention,3,4,strong,unemploy\w*
+economy,"Economy, work and taxes",Policy contention,3,4,strong,labou?r unions?
+economy,"Economy, work and taxes",Policy contention,3,4,strong,trade unions?
+economy,"Economy, work and taxes",Policy contention,3,4,strong,universal basic income
+economy,"Economy, work and taxes",Policy contention,3,4,strong,ubi
+economy,"Economy, work and taxes",Policy contention,3,4,strong,welfare
+economy,"Economy, work and taxes",Policy contention,3,4,strong,social security
+economy,"Economy, work and taxes",Policy contention,3,4,strong,free market
+economy,"Economy, work and taxes",Policy contention,3,4,strong,tipping culture
+economy,"Economy, work and taxes",Policy contention,3,4,strong,tipping
+economy,"Economy, work and taxes",Policy contention,3,4,strong,cost of living
+economy,"Economy, work and taxes",Policy contention,3,4,strong,housing (?:market|crisis|costs?)
+economy,"Economy, work and taxes",Policy contention,3,4,strong,wealth (?:tax|inequality|gap)
+economy,"Economy, work and taxes",Policy contention,3,4,strong,income inequality
+economy,"Economy, work and taxes",Policy contention,3,4,strong,landlords?
+economy,"Economy, work and taxes",Policy contention,3,4,strong,national debt
+economy,"Economy, work and taxes",Policy contention,3,4,weak,tips?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,tipped
+economy,"Economy, work and taxes",Policy contention,3,4,weak,income
+economy,"Economy, work and taxes",Policy contention,3,4,weak,employers?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,employees?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,workers?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,unions?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,jobs?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,rent
+economy,"Economy, work and taxes",Policy contention,3,4,weak,mortgages?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,the rich
+economy,"Economy, work and taxes",Policy contention,3,4,weak,wealth
+economy,"Economy, work and taxes",Policy contention,3,4,weak,poverty
+economy,"Economy, work and taxes",Policy contention,3,4,weak,deficit
+economy,"Economy, work and taxes",Policy contention,3,4,weak,markets?
+economy,"Economy, work and taxes",Policy contention,3,4,weak,corporations?
+climate,Climate and energy,Policy contention,3,6,strong,climate change
+climate,Climate and energy,Policy contention,3,6,strong,global warming
+climate,Climate and energy,Policy contention,3,6,strong,climate crisis
+climate,Climate and energy,Policy contention,3,6,strong,carbon
+climate,Climate and energy,Policy contention,3,6,strong,emissions?
+climate,Climate and energy,Policy contention,3,6,strong,fossil fuels?
+climate,Climate and energy,Policy contention,3,6,strong,renewables?
+climate,Climate and energy,Policy contention,3,6,strong,renewable energy
+climate,Climate and energy,Policy contention,3,6,strong,solar
+climate,Climate and energy,Policy contention,3,6,strong,wind (?:power|energy|turbines?)
+climate,Climate and energy,Policy contention,3,6,strong,nuclear (?:power|energy|plants?)
+climate,Climate and energy,Policy contention,3,6,strong,greenhouse
+climate,Climate and energy,Policy contention,3,6,strong,sea levels?
+climate,Climate and energy,Policy contention,3,6,strong,net zero
+climate,Climate and energy,Policy contention,3,6,strong,paris agreement
+climate,Climate and energy,Policy contention,3,6,strong,environmentalis\w*
+climate,Climate and energy,Policy contention,3,6,weak,climate
+climate,Climate and energy,Policy contention,3,6,weak,energy
+climate,Climate and energy,Policy contention,3,6,weak,environment\w*
+climate,Climate and energy,Policy contention,3,6,weak,pollution
+climate,Climate and energy,Policy contention,3,6,weak,oil
+climate,Climate and energy,Policy contention,3,6,weak,planet
+technology,Technology and AI,Policy contention,3,6,strong,ai
+technology,Technology and AI,Policy contention,3,6,strong,artificial intelligence
+technology,Technology and AI,Policy contention,3,6,strong,chatgpt
+technology,Technology and AI,Policy contention,3,6,strong,openai
+technology,Technology and AI,Policy contention,3,6,strong,llms?
+technology,Technology and AI,Policy contention,3,6,strong,large language models?
+technology,Technology and AI,Policy contention,3,6,strong,machine learning
+technology,Technology and AI,Policy contention,3,6,strong,automation
+technology,Technology and AI,Policy contention,3,6,strong,self-driving
+technology,Technology and AI,Policy contention,3,6,strong,big tech
+technology,Technology and AI,Policy contention,3,6,strong,tech compan(?:y|ies)
+technology,Technology and AI,Policy contention,3,6,strong,silicon valley
+technology,Technology and AI,Policy contention,3,6,strong,crypto\w*
+technology,Technology and AI,Policy contention,3,6,strong,bitcoin
+technology,Technology and AI,Policy contention,3,6,strong,blockchain
+technology,Technology and AI,Policy contention,3,6,strong,ai art
+technology,Technology and AI,Policy contention,3,6,strong,generative ai
+technology,Technology and AI,Policy contention,3,6,strong,deepfakes?
+technology,Technology and AI,Policy contention,3,6,weak,automat\w*
+technology,Technology and AI,Policy contention,3,6,weak,robots?
+technology,Technology and AI,Policy contention,3,6,weak,algorithms?
+technology,Technology and AI,Policy contention,3,6,weak,technolog\w*
+technology,Technology and AI,Policy contention,3,6,weak,smartphones?
+technology,Technology and AI,Policy contention,3,6,weak,computers?
+technology,Technology and AI,Policy contention,3,6,weak,software
+health,Health and healthcare,Policy contention,3,7,strong,vaccin\w*
+health,Health and healthcare,Policy contention,3,7,strong,vax\w*
+health,Health and healthcare,Policy contention,3,7,strong,anti-?vax\w*
+health,Health and healthcare,Policy contention,3,7,strong,covid\w*
+health,Health and healthcare,Policy contention,3,7,strong,coronavirus
+health,Health and healthcare,Policy contention,3,7,strong,pandemics?
+health,Health and healthcare,Policy contention,3,7,strong,lockdowns?
+health,Health and healthcare,Policy contention,3,7,strong,mask mandates?
+health,Health and healthcare,Policy contention,3,7,strong,healthcare
+health,Health and healthcare,Policy contention,3,7,strong,health care
+health,Health and healthcare,Policy contention,3,7,strong,health insurance
+health,Health and healthcare,Policy contention,3,7,strong,medicare
+health,Health and healthcare,Policy contention,3,7,strong,medicaid
+health,Health and healthcare,Policy contention,3,7,strong,obamacare
+health,Health and healthcare,Policy contention,3,7,strong,affordable care act
+health,Health and healthcare,Policy contention,3,7,strong,single payer
+health,Health and healthcare,Policy contention,3,7,strong,universal health\w*
+health,Health and healthcare,Policy contention,3,7,strong,obesity
+health,Health and healthcare,Policy contention,3,7,strong,obese
+health,Health and healthcare,Policy contention,3,7,weak,insurance
+health,Health and healthcare,Policy contention,3,7,weak,hospitals?
+health,Health and healthcare,Policy contention,3,7,weak,doctors?
+health,Health and healthcare,Policy contention,3,7,weak,medical
+health,Health and healthcare,Policy contention,3,7,weak,medicine
+health,Health and healthcare,Policy contention,3,7,weak,patients?
+health,Health and healthcare,Policy contention,3,7,weak,masks?
+health,Health and healthcare,Policy contention,3,7,weak,diseases?
+health,Health and healthcare,Policy contention,3,7,weak,health
+health,Health and healthcare,Policy contention,3,7,weak,healthy
+health,Health and healthcare,Policy contention,3,7,weak,fat
+drugs,Drugs and alcohol,Policy contention,3,7,strong,war on drugs
+drugs,Drugs and alcohol,Policy contention,3,7,strong,marijuana
+drugs,Drugs and alcohol,Policy contention,3,7,strong,cannabis
+drugs,Drugs and alcohol,Policy contention,3,7,strong,heroin
+drugs,Drugs and alcohol,Policy contention,3,7,strong,cocaine
+drugs,Drugs and alcohol,Policy contention,3,7,strong,opioids?
+drugs,Drugs and alcohol,Policy contention,3,7,strong,fentanyl
+drugs,Drugs and alcohol,Policy contention,3,7,strong,psychedelic\w*
+drugs,Drugs and alcohol,Policy contention,3,7,strong,alcohol\w*
+drugs,Drugs and alcohol,Policy contention,3,7,strong,drinking age
+drugs,Drugs and alcohol,Policy contention,3,7,strong,cigarettes?
+drugs,Drugs and alcohol,Policy contention,3,7,strong,nicotine
+drugs,Drugs and alcohol,Policy contention,3,7,strong,vap(?:e|es|ing)
+drugs,Drugs and alcohol,Policy contention,3,7,strong,tobacco
+drugs,Drugs and alcohol,Policy contention,3,7,strong,decriminali[sz]\w*
+drugs,Drugs and alcohol,Policy contention,3,7,strong,drug (?:use|users|addicts?|addiction|policy|dealers?)
+drugs,Drugs and alcohol,Policy contention,3,7,weak,drugs?
+drugs,Drugs and alcohol,Policy contention,3,7,weak,weed
+drugs,Drugs and alcohol,Policy contention,3,7,weak,meth
+drugs,Drugs and alcohol,Policy contention,3,7,weak,drunk
+drugs,Drugs and alcohol,Policy contention,3,7,weak,smok(?:e|es|ing|er|ers)
+drugs,Drugs and alcohol,Policy contention,3,7,weak,addict\w*
+drugs,Drugs and alcohol,Policy contention,3,7,weak,legali[sz]\w*
+drugs,Drugs and alcohol,Policy contention,3,7,weak,overdos\w*
+transport,Driving and transport,Policy contention,3,7,strong,driving
+transport,Driving and transport,Policy contention,3,7,strong,drivers?
+transport,Driving and transport,Policy contention,3,7,strong,driver'?s licen[cs]e
+transport,Driving and transport,Policy contention,3,7,strong,public transport\w*
+transport,Driving and transport,Policy contention,3,7,strong,public transit
+transport,Driving and transport,Policy contention,3,7,strong,traffic
+transport,Driving and transport,Policy contention,3,7,strong,highways?
+transport,Driving and transport,Policy contention,3,7,strong,pedestrians?
+transport,Driving and transport,Policy contention,3,7,strong,cyclists?
+transport,Driving and transport,Policy contention,3,7,strong,bike lanes?
+transport,Driving and transport,Policy contention,3,7,strong,speed limits?
+transport,Driving and transport,Policy contention,3,7,strong,drunk driving
+transport,Driving and transport,Policy contention,3,7,strong,electric (?:vehicles?|cars?)
+transport,Driving and transport,Policy contention,3,7,strong,road rage
+transport,Driving and transport,Policy contention,3,7,strong,parking
+transport,Driving and transport,Policy contention,3,7,strong,car-?centric
+transport,Driving and transport,Policy contention,3,7,strong,car dependen\w*
+transport,Driving and transport,Policy contention,3,7,weak,cars?
+transport,Driving and transport,Policy contention,3,7,weak,vehicles?
+transport,Driving and transport,Policy contention,3,7,weak,roads?
+transport,Driving and transport,Policy contention,3,7,weak,evs?
+transport,Driving and transport,Policy contention,3,7,weak,tesla
+transport,Driving and transport,Policy contention,3,7,weak,uber
+transport,Driving and transport,Policy contention,3,7,weak,trains?
+transport,Driving and transport,Policy contention,3,7,weak,buses
+transport,Driving and transport,Policy contention,3,7,weak,bikes?
+transport,Driving and transport,Policy contention,3,7,weak,commut\w*
+dating,Dating and relationships,Cultural issue,4,2,strong,dating
+dating,Dating and relationships,Cultural issue,4,2,strong,online dating
+dating,Dating and relationships,Cultural issue,4,2,strong,tinder
+dating,Dating and relationships,Cultural issue,4,2,strong,girlfriends?
+dating,Dating and relationships,Cultural issue,4,2,strong,boyfriends?
+dating,Dating and relationships,Cultural issue,4,2,strong,first dates?
+dating,Dating and relationships,Cultural issue,4,2,strong,divorc\w*
+dating,Dating and relationships,Cultural issue,4,2,strong,monogam\w*
+dating,Dating and relationships,Cultural issue,4,2,strong,polyam\w*
+dating,Dating and relationships,Cultural issue,4,2,strong,hookups?
+dating,Dating and relationships,Cultural issue,4,2,strong,one night stands?
+dating,Dating and relationships,Cultural issue,4,2,weak,relationships?
+dating,Dating and relationships,Cultural issue,4,2,weak,marriages?
+dating,Dating and relationships,Cultural issue,4,2,weak,married
+dating,Dating and relationships,Cultural issue,4,2,weak,partners?
+dating,Dating and relationships,Cultural issue,4,2,weak,cheat(?:ing|ed)
+dating,Dating and relationships,Cultural issue,4,2,weak,romantic\w*
+dating,Dating and relationships,Cultural issue,4,2,weak,romance
+dating,Dating and relationships,Cultural issue,4,2,weak,attraction
+dating,Dating and relationships,Cultural issue,4,2,weak,attractive
+dating,Dating and relationships,Cultural issue,4,2,weak,dates?
+dating,Dating and relationships,Cultural issue,4,2,weak,wives
+dating,Dating and relationships,Cultural issue,4,2,weak,husbands?
+dating,Dating and relationships,Cultural issue,4,2,weak,wife
+dating,Dating and relationships,Cultural issue,4,2,weak,husband
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,suicid\w*
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,mental health
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,mental illness\w*
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,mentally ill
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,depressed
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,self-?harm
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,psychiatr\w*
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,adhd
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,autis\w*
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,bipolar
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,schizophren\w*
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,ptsd
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,euthanasia
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,assisted suicide
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,bullying
+mental_health,Mental health and suicide,Cultural issue,4,1,strong,therapists?
+mental_health,Mental health and suicide,Cultural issue,4,1,weak,depression
+mental_health,Mental health and suicide,Cultural issue,4,1,weak,anxiety
+mental_health,Mental health and suicide,Cultural issue,4,1,weak,therapy
+mental_health,Mental health and suicide,Cultural issue,4,1,weak,bull(?:y|ies|ied)
+mental_health,Mental health and suicide,Cultural issue,4,1,weak,trauma\w*
+mental_health,Mental health and suicide,Cultural issue,4,1,weak,lonel\w*
+religion,Religion and theology,Cultural issue,4,16,strong,religio\w*
+religion,Religion and theology,Cultural issue,4,16,strong,christians?
+religion,Religion and theology,Cultural issue,4,16,strong,christianity
+religion,Religion and theology,Cultural issue,4,16,strong,atheis\w*
+religion,Religion and theology,Cultural issue,4,16,strong,atheists?
+religion,Religion and theology,Cultural issue,4,16,strong,agnostic\w*
+religion,Religion and theology,Cultural issue,4,16,strong,bibles?
+religion,Religion and theology,Cultural issue,4,16,strong,biblical
+religion,Religion and theology,Cultural issue,4,16,strong,theolog\w*
+religion,Religion and theology,Cultural issue,4,16,strong,theism
+religion,Religion and theology,Cultural issue,4,16,strong,theists?
+religion,Religion and theology,Cultural issue,4,16,strong,afterlife
+religion,Religion and theology,Cultural issue,4,16,strong,catholic\w*
+religion,Religion and theology,Cultural issue,4,16,strong,protestant\w*
+religion,Religion and theology,Cultural issue,4,16,strong,evangelical\w*
+religion,Religion and theology,Cultural issue,4,16,strong,pope
+religion,Religion and theology,Cultural issue,4,16,strong,scriptures?
+religion,Religion and theology,Cultural issue,4,16,strong,intelligent design
+religion,Religion and theology,Cultural issue,4,16,strong,creationis\w*
+religion,Religion and theology,Cultural issue,4,16,strong,buddhis\w*
+religion,Religion and theology,Cultural issue,4,16,strong,hindu\w*
+religion,Religion and theology,Cultural issue,4,16,strong,judaism
+religion,Religion and theology,Cultural issue,4,16,weak,god
+religion,Religion and theology,Cultural issue,4,16,weak,gods
+religion,Religion and theology,Cultural issue,4,16,weak,jesus
+religion,Religion and theology,Cultural issue,4,16,weak,church\w*
+religion,Religion and theology,Cultural issue,4,16,weak,faith
+religion,Religion and theology,Cultural issue,4,16,weak,heaven
+religion,Religion and theology,Cultural issue,4,16,weak,prayers?
+religion,Religion and theology,Cultural issue,4,16,weak,praying
+religion,Religion and theology,Cultural issue,4,16,weak,divine
+religion,Religion and theology,Cultural issue,4,16,weak,soul
+religion,Religion and theology,Cultural issue,4,16,weak,sin
+animals,Animals and diet,Cultural issue,4,19,strong,vegan\w*
+animals,Animals and diet,Cultural issue,4,19,strong,vegetarian\w*
+animals,Animals and diet,Cultural issue,4,19,strong,animal rights
+animals,Animals and diet,Cultural issue,4,19,strong,animal welfare
+animals,Animals and diet,Cultural issue,4,19,strong,animal cruelty
+animals,Animals and diet,Cultural issue,4,19,strong,factory farm\w*
+animals,Animals and diet,Cultural issue,4,19,strong,eating meat
+animals,Animals and diet,Cultural issue,4,19,strong,eat meat
+animals,Animals and diet,Cultural issue,4,19,strong,livestock
+animals,Animals and diet,Cultural issue,4,19,strong,plant-based
+animals,Animals and diet,Cultural issue,4,19,strong,zoos?
+animals,Animals and diet,Cultural issue,4,19,weak,meat
+animals,Animals and diet,Cultural issue,4,19,weak,animals?
+animals,Animals and diet,Cultural issue,4,19,weak,slaughter\w*
+animals,Animals and diet,Cultural issue,4,19,weak,hunting
+animals,Animals and diet,Cultural issue,4,19,weak,pets?
+animals,Animals and diet,Cultural issue,4,19,weak,dogs?
+animals,Animals and diet,Cultural issue,4,19,weak,cats?
+animals,Animals and diet,Cultural issue,4,19,weak,chickens?
+animals,Animals and diet,Cultural issue,4,19,weak,pigs?
+animals,Animals and diet,Cultural issue,4,19,weak,cows?
+sport,Sport,Non-political,5,8,strong,sports?
+sport,Sport,Non-political,5,8,strong,athletes?
+sport,Sport,Non-political,5,8,strong,athletic\w*
+sport,Sport,Non-political,5,8,strong,nfl
+sport,Sport,Non-political,5,8,strong,nba
+sport,Sport,Non-political,5,8,strong,mlb
+sport,Sport,Non-political,5,8,strong,nhl
+sport,Sport,Non-political,5,8,strong,fifa
+sport,Sport,Non-political,5,8,strong,olympic\w*
+sport,Sport,Non-political,5,8,strong,football
+sport,Sport,Non-political,5,8,strong,soccer
+sport,Sport,Non-political,5,8,strong,basketball
+sport,Sport,Non-political,5,8,strong,baseball
+sport,Sport,Non-political,5,8,strong,hockey
+sport,Sport,Non-political,5,8,strong,tennis
+sport,Sport,Non-political,5,8,strong,world cup
+sport,Sport,Non-political,5,8,strong,super bowl
+sport,Sport,Non-political,5,8,weak,leagues?
+sport,Sport,Non-political,5,8,weak,teams?
+sport,Sport,Non-political,5,8,weak,players?
+sport,Sport,Non-political,5,8,weak,coach\w*
+sport,Sport,Non-political,5,8,weak,championships?
+sport,Sport,Non-political,5,8,weak,fans
+entertainment,Entertainment and media,Non-political,5,11,strong,movies?
+entertainment,Entertainment and media,Non-political,5,11,strong,tv shows?
+entertainment,Entertainment and media,Non-political,5,11,strong,television
+entertainment,Entertainment and media,Non-political,5,11,strong,netflix
+entertainment,Entertainment and media,Non-political,5,11,strong,anime
+entertainment,Entertainment and media,Non-political,5,11,strong,video games?
+entertainment,Entertainment and media,Non-political,5,11,strong,gaming
+entertainment,Entertainment and media,Non-political,5,11,strong,gamers?
+entertainment,Entertainment and media,Non-political,5,11,strong,music
+entertainment,Entertainment and media,Non-political,5,11,strong,songs?
+entertainment,Entertainment and media,Non-political,5,11,strong,albums?
+entertainment,Entertainment and media,Non-political,5,11,strong,hollywood
+entertainment,Entertainment and media,Non-political,5,11,strong,actors?
+entertainment,Entertainment and media,Non-political,5,11,strong,actress\w*
+entertainment,Entertainment and media,Non-political,5,11,strong,celebrit\w*
+entertainment,Entertainment and media,Non-political,5,11,strong,tv series
+entertainment,Entertainment and media,Non-political,5,11,strong,sitcoms?
+entertainment,Entertainment and media,Non-political,5,11,strong,films?
+entertainment,Entertainment and media,Non-political,5,11,weak,bands?
+entertainment,Entertainment and media,Non-political,5,11,weak,novels?
+entertainment,Entertainment and media,Non-political,5,11,weak,marvel
+entertainment,Entertainment and media,Non-political,5,11,weak,disney
+entertainment,Entertainment and media,Non-political,5,11,weak,art
+entertainment,Entertainment and media,Non-political,5,11,weak,artists?
+entertainment,Entertainment and media,Non-political,5,11,weak,painting\w*
+entertainment,Entertainment and media,Non-political,5,11,weak,books?
+entertainment,Entertainment and media,Non-political,5,11,weak,characters?
+entertainment,Entertainment and media,Non-political,5,11,weak,shows?
+entertainment,Entertainment and media,Non-political,5,11,weak,episodes?
+entertainment,Entertainment and media,Non-political,5,11,weak,games?
+education,Education,Non-political,5,17,strong,schools?
+education,Education,Non-political,5,17,strong,universit(?:y|ies)
+education,Education,Non-political,5,17,strong,students?
+education,Education,Non-political,5,17,strong,teachers?
+education,Education,Non-political,5,17,strong,student loans?
+education,Education,Non-political,5,17,strong,student debt
+education,Education,Non-political,5,17,strong,tuition
+education,Education,Non-political,5,17,strong,higher education
+education,Education,Non-political,5,17,strong,education\w*
+education,Education,Non-political,5,17,strong,homework
+education,Education,Non-political,5,17,strong,curricul\w*
+education,Education,Non-political,5,17,strong,classrooms?
+education,Education,Non-political,5,17,strong,homeschool\w*
+education,Education,Non-political,5,17,strong,public schools?
+education,Education,Non-political,5,17,weak,colleges?
+education,Education,Non-political,5,17,weak,degrees?
+education,Education,Non-political,5,17,weak,professors?
+education,Education,Non-political,5,17,weak,grades?
+education,Education,Non-political,5,17,weak,classes
+education,Education,Non-political,5,17,weak,learning
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,free speech
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,freedom of speech
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,hate speech
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,censor\w*
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,first amendment
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,deplatform\w*
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,cancel culture
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,social media
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,facebook
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,twitter
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,tiktok
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,instagram
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,reddit
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,subreddits?
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,youtube\w*
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,content moderation
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,mainstream media
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,msm
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,journalis\w*
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,news media
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,fake news
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,misinformation
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,strong,disinformation
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,speech
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,cancell?ed
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,moderators?
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,mods
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,banned
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,news
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,media
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,propaganda
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,platforms?
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,internet
+speech_media,"Speech, news and social media","Speech, media and platforms",,5,weak,online
