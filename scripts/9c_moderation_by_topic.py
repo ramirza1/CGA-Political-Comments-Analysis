@@ -17,9 +17,12 @@ Outputs (descriptive_results/moderation_by_topic/ and graphical_output/moderatio
                                       the higher-ranked category? Plus, per category, pairs where only one final
                                       carries it (12_cga_within_pair_by_category.csv)
   13_thread_vs_comment.csv            how often a comment's topics match its thread's (r/CMV and CGA)
+Charts: 1_topics_per_text, 1_category_overlap, 8, 9 (topics, categories), 10, 12_cga_within_pair. Each has a
+footnote saying how it is built; every chart is drawn from the saved tables, so --charts-only redraws them.
 
 Usage (from the repo root, after 9a and 9b):
   python scripts/9c_moderation_by_topic.py
+  python scripts/9c_moderation_by_topic.py --charts-only  # redraw the charts from the saved tables
   python scripts/9c_moderation_by_topic.py --skip-cmv     # CGA outputs only
 Needs: pandas, pyarrow, matplotlib, pyreadr.
 """
@@ -36,6 +39,7 @@ import pandas as pd
 REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
 KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v0.csv"
 NO_TOPIC = "No topic"
+ANY_CAT = "Any category"
 # One colour per category across every chart (Okabe-Ito); position or a direct label always names it too.
 CAT_COLOURS = {"Overtly political": "#0072B2", "Politicized identity": "#D55E00", "Policy contention": "#009E73",
                "Cultural issue": "#CC79A7", "Non-political": "#B07A00", "Speech, media and platforms": "#56B4E9",
@@ -93,81 +97,167 @@ def style():
                          "savefig.dpi": 200, "savefig.bbox": "tight", "font.family": "DejaVu Sans"})
 
 
-def fmt_n(n: int) -> str:
-    return f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.0f}k" if n >= 1e4 else f"{n / 1e3:.1f}k" if n >= 1e3 else str(n)
+def fmt_n(n) -> str:
+    n = float(n)
+    return f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.0f}k" if n >= 1e4 else f"{n / 1e3:.1f}k" if n >= 1e3 else f"{n:.0f}"
 
 
-# --------------------------------------------------------------------------- charts
-def chart_overlap(ov: pd.DataFrame, path: Path, n_by_cat: dict) -> None:
+def footnote(fig, text: str, width: int = 135) -> None:
+    """Footnote under everything already drawn (axis labels, legends), left-aligned with the figure's content."""
+    import textwrap
+    lines = []
+    for para in text.split("\n"):
+        lines += textwrap.wrap(para, width) or [""]
+    fig.canvas.draw()
+    bb = fig.get_tightbbox(fig.canvas.get_renderer())
+    y = bb.y0 / fig.get_figheight() - 0.03
+    x = bb.x0 / fig.get_figwidth()
+    fig.text(x, y, "\n".join(lines), ha="left", va="top", fontsize=7, color="#444444")
+
+
+def save(fig, path: Path) -> None:
     import matplotlib.pyplot as plt
+    fig.savefig(path)
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------- charts (drawn from the saved tables)
+KEY = "Topics: 26 keyword topics (config/topics/topic_keywords_v0.csv), grouped into 6 categories (docs/topic_categories_v1.md). "
+
+
+def chart_topics_per_text(desc: Path, figs: Path) -> None:
+    import matplotlib.pyplot as plt
+    t = pd.read_csv(desc / "1_topics_per_text.csv").iloc[::-1]
+    cols = ["pct_0_topics", "pct_1_topics", "pct_2_topics", "pct_3+_topics"]
+    names = ["No topic", "1 topic", "2 topics", "3 or more"]
+    colours = ["#D9D9D9", "#9ECAE1", "#4292C6", "#08306B"]
+    fig, ax = plt.subplots(figsize=(7.2, 2.6))
+    y = np.arange(len(t))
+    left = np.zeros(len(t))
+    for c, nm, col in zip(cols, names, colours):
+        v = t[c].to_numpy(float)
+        ax.barh(y, v, left=left, color=col, height=0.62, label=nm, edgecolor="white", lw=0.5)
+        for yi, l, vi in zip(y, left, v):
+            if vi >= 5:
+                ax.text(l + vi / 2, yi, f"{vi:.0f}%", ha="center", va="center", fontsize=7,
+                        color="white" if col in ("#4292C6", "#08306B") else "black")
+        left += v
+    ax.set_yticks(y, [f"{u} (n = {fmt_n(n)})" for u, n in zip(t["unit"], t["texts"])])
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("% of texts")
+    ax.legend(ncol=4, loc="lower left", bbox_to_anchor=(0, 1.0))
+    ax.set_title("How many keyword topics each comment and thread carries", pad=22)
+    footnote(fig, KEY + "A topic is tagged on one strong term or two different weak terms. r/CMV: readable human "
+             "comments, Nov 2023 to Oct 2026, and threads (title and post) started from 60 days before. CGA: all "
+             "comments, and threads with a post ID (text from the archive where found, else the URL slug). Threads "
+             "carry more topics because a post is longer than a comment.")
+    save(fig, figs / "1_topics_per_text.png")
+
+
+def chart_overlap(desc: Path, figs: Path, n_tagged: int) -> None:
+    import matplotlib.pyplot as plt
+    ov = pd.read_csv(desc / "1_category_overlap.csv", index_col=0)
+    cnt = pd.read_csv(desc / "1_category_overlap_counts.csv", index_col=0)
     labs = ov.index.tolist()
-    fig, ax = plt.subplots(figsize=(7.2, 5.2))
     vals = ov.to_numpy(dtype=float)
-    im = ax.imshow(vals, cmap="Blues", vmin=0, vmax=100)
+    shown = vals.copy()
+    np.fill_diagonal(shown, np.nan)
+    fig, ax = plt.subplots(figsize=(7.2, 5.0))
+    cmap = plt.get_cmap("Blues").copy()
+    cmap.set_bad("#F2F2F2")
+    im = ax.imshow(np.ma.masked_invalid(shown), cmap=cmap, vmin=0, vmax=60)
     for i in range(len(labs)):
         for j in range(len(labs)):
-            v = vals[i, j]
-            ax.text(j, i, f"{v:.0f}%", ha="center", va="center", fontsize=8,
-                    color="white" if v > 55 else "black", fontweight="bold" if i == j else "normal")
+            if i == j:
+                ax.text(j, i, "–", ha="center", va="center", fontsize=8, color="#888888")
+            else:
+                ax.text(j, i, f"{vals[i, j]:.0f}%", ha="center", va="center", fontsize=8,
+                        color="white" if vals[i, j] > 40 else "black")
     ax.set_xticks(range(len(labs)), [l.replace(", ", ",\n").replace(" ", "\n", 1) for l in labs], fontsize=7)
-    ax.set_yticks(range(len(labs)), [f"{l} (n = {fmt_n(n_by_cat[l])})" for l in labs], fontsize=8)
+    ax.set_yticks(range(len(labs)), [f"{l}\nn = {fmt_n(cnt.loc[l, l])}; {vals[i, i]:.0f}% in no other category"
+                                     for i, l in enumerate(labs)], fontsize=8)
     ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    ax.set_title("Comments in each row's category that also carry the column's category\n"
-                 "(diagonal, bold: comments with no other category)")
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title(f"Which categories occur together in the same comment\n"
+                 f"r/CMV comments with at least one category, n = {fmt_n(n_tagged)}")
     cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
-    cb.set_label("% of the row's comments", fontsize=8)
+    cb.set_label("% of the row's comments that also carry the column's category", fontsize=7)
     cb.ax.tick_params(labelsize=7)
-    fig.savefig(path)
-    plt.close(fig)
+    footnote(fig, KEY + "Read across a row: of the comments in the row's category, the share that also carries the "
+             "column's category. Rows need not add to 100%, since a comment can carry several categories. The row "
+             "label gives the category's comments and the share of them carrying no other category (the diagonal, "
+             "shown there instead). Readable human comments, Nov 2023 to Oct 2026.", width=120)
+    save(fig, figs / "1_category_overlap.png")
 
 
-def chart_rate_by_category(df: pd.DataFrame, overall: float, path: Path, title: str) -> None:
+def chart_rate_by_category(desc: Path, figs: Path, start: str, end: str) -> None:
     import matplotlib.pyplot as plt
-    d = df.iloc[::-1]
-    fig, ax = plt.subplots(figsize=(7.2, 3.6))
-    y = np.arange(len(d))
-    ax.barh(y, d["rule2_pct"], color=[CAT_COLOURS.get(c, "#666666") for c in d["label"]], height=0.65)
-    for yi, v in zip(y, d["rule2_pct"]):
-        ax.text(v, yi, f" {v:.2f}%", va="center", fontsize=8,
-                bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
-    ax.axvline(overall, color="#444444", lw=0.8, ls="--")
-    ax.text(overall, len(d) - 0.45, f" all comments {overall:.2f}%", fontsize=7, color="#444444", va="bottom")
-    ax.set_yticks(y, [f"{l} (n = {fmt_n(n)})" for l, n in zip(d["label"], d["comments"])])
-    ax.set_xlabel("Comments removed under Rule 2 (%)")
-    ax.set_xlim(0, max(d["rule2_pct"].max(), overall) * 1.25)
-    ax.set_title(title)
-    fig.savefig(path)
-    plt.close(fig)
+    t8 = pd.read_csv(desc / "8_rule2_rate_by_category.csv")
+    t7 = pd.read_csv(desc / "7_rule2_rate_by_topic.csv")
+    allr = t7[t7["topic_id"] == "all"].iloc[0]
+    any_row = t8[t8["category"] == ANY_CAT]
+    bars = t8[t8["category"] != ANY_CAT].iloc[::-1]
+    panels = [("rule2_pct", "comments", "rule2", "Topics of the comment itself"),
+              ("by_thread_category_rule2_pct", "by_thread_category_comments", "by_thread_category_rule2",
+               "Topics of the comment's thread")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.9), sharey=True, gridspec_kw={"wspace": 0.12})
+    xmax = 1.75 * max(bars[p[0]].max() for p in panels)
+    for ax, (rc, nc, kc, ttl) in zip(axes, panels):
+        y = np.arange(len(bars))
+        ax.barh(y, bars[rc], color=[CAT_COLOURS.get(c, "#666666") for c in bars["category"]], height=0.65)
+        for yi, v, n in zip(y, bars[rc], bars[nc]):
+            ax.text(v, yi, f" {v:.2f}%  (n = {fmt_n(n)})", va="center", fontsize=7,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=0.2, alpha=0.8))
+        if len(any_row):
+            ref = float(any_row[rc].iloc[0])
+            ax.axvline(ref, color="#444444", lw=0.8, ls="--")
+            ax.text(ref, len(bars) - 0.4, f" any category: {ref:.2f}%", fontsize=7, color="#444444", va="bottom")
+        ax.set_xlim(0, xmax)
+        ax.set_title(ttl)
+        ax.set_xlabel("Removed under Rule 2 (%)")
+    axes[0].set_yticks(np.arange(len(bars)), bars["category"])
+    fig.suptitle(f"Rule 2 removal rate by category, r/CMV {start} to {end}: {fmt_n(allr['comments'])} readable "
+                 f"comments, {fmt_n(allr['rule2'])} removed under Rule 2 ({allr['rule2_pct']:.2f}%)",
+                 x=0.0, ha="left", fontsize=9, y=1.02)
+    footnote(fig, KEY + "Rate = comments removed under Rule 2 / all comments in the category; a comment counts in "
+             "every category it carries. Left: categories found in the comment's own text. Right: categories found "
+             "in its thread's title and post, so every comment in a thread shares them. Dashed line: the rate among "
+             "comments with at least one category. No topic: no keyword topic found. Readable human comments only; "
+             "Rule 2 removals whose text was not archived are left out (5_monthly_counts.csv has them).")
+    save(fig, figs / "8_rule2_rate_by_category.png")
 
 
-def chart_shares(df: pd.DataFrame, path: Path, title: str, colour_of) -> None:
+def chart_shares(df: pd.DataFrame, path: Path, title: str, colour_of, note: str) -> None:
     import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
     d = df.iloc[::-1]
     fig, ax = plt.subplots(figsize=(7.2, 0.42 * len(d) + 1.3))
     y = np.arange(len(d))
     cols = [colour_of(r) for _, r in d.iterrows()]
-    ax.barh(y + 0.19, d["pct_of_rule2"], height=0.36, color=cols, label="share of Rule 2 removals")
-    ax.barh(y - 0.19, d["pct_of_comments"], height=0.36, facecolor="white", edgecolor=cols, lw=1.2,
-            label="share of all comments")
+    ax.barh(y + 0.19, d["pct_of_rule2"], height=0.36, color=cols)
+    ax.barh(y - 0.19, d["pct_of_comments"], height=0.36, facecolor="white", edgecolor=cols, lw=1.2)
     for yi, a, b in zip(y, d["pct_of_rule2"], d["pct_of_comments"]):
         ax.text(a, yi + 0.19, f" {a:.1f}%", va="center", fontsize=7)
         ax.text(b, yi - 0.19, f" {b:.1f}%", va="center", fontsize=7, color="#555555")
     ax.set_yticks(y, d["label"])
-    ax.set_xlabel("% (a comment counts in each of its topics, so shares add up to more than 100%)")
+    ax.set_xlabel("% of all Rule 2 removals (filled) and of all comments (outline)")
     ax.set_xlim(0, max(d["pct_of_rule2"].max(), d["pct_of_comments"].max()) * 1.18)
-    ax.set_title(title)
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor="#555555", label="share of Rule 2 removals (filled)"),
-                       Patch(facecolor="white", edgecolor="#555555", label="share of all comments (outline)")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.16 * 6 / (len(d) + 3)), ncol=2)
-    fig.savefig(path)
-    plt.close(fig)
+    ax.set_title(title, pad=20)
+    ax.legend(handles=[Patch(facecolor="#555555", label="share of Rule 2 removals"),
+                       Patch(facecolor="white", edgecolor="#555555", label="share of all comments")],
+              loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, borderaxespad=0.2)
+    footnote(fig, note)
+    save(fig, path)
 
 
-def chart_quarters(sh: pd.DataFrame, partial: set, path: Path) -> None:
+def chart_quarters(desc: Path, figs: Path, start: str, end: str) -> None:
     import matplotlib.pyplot as plt
+    t10 = pd.read_csv(desc / "10_rule2_by_category_quarter.csv")
+    order = [c for c in CAT_COLOURS if c in set(t10["category"])]
+    sh = t10.pivot(index="quarter", columns="category", values="pct_of_quarter_rule2_tags")[order]
+    n_q = t10[t10["category"] == NO_TOPIC].set_index("quarter")["comments"]
+    partial = {q for q in sh.index if q == sh.index[0] or q == sh.index[-1]}
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     x = np.arange(len(sh))
     bottom = np.zeros(len(sh))
@@ -179,12 +269,87 @@ def chart_quarters(sh: pd.DataFrame, partial: set, path: Path) -> None:
     ax.set_xticks(x, [q + ("*" if q in partial else "") for q in sh.index], rotation=90)
     ax.set_xlim(-0.6, len(x) - 0.4)
     ax.set_ylim(0, 100)
-    ax.set_ylabel("% of Rule 2 removals' category tags")
-    ax.set_title("What Rule 2 removals are about, by quarter\n"
-                 "(a removal counts once per category it carries; * part of the quarter only)")
+    ax.set_ylabel("% of the quarter's Rule 2\nremovals' category tags")
+    ax.set_title(f"What Rule 2 removals are about, by quarter, r/CMV {start} to {end}")
     ax.legend(handles=handles[::-1], loc="center left", bbox_to_anchor=(1.01, 0.5))
-    fig.savefig(path)
-    plt.close(fig)
+    footnote(fig, KEY + "Each bar splits one quarter's readable Rule 2 removals by category; a removal carrying two "
+             "categories counts once in each, so the segments are shares of category tags, not of removals. "
+             "No topic: removals with no keyword topic. * First and last quarters are partial (the window runs from "
+             "November to October).")
+    save(fig, figs / "10_rule2_by_category_quarter.png")
+
+
+def chart_cga_pairs(desc: Path, figs: Path) -> None:
+    import matplotlib.pyplot as plt
+    p = desc / "12_cga_within_pair.csv"
+    mat = pd.read_csv(p, comment="#", index_col=0)
+    keep = [c for c in mat.columns if c != "none ranked"]
+    m = mat.loc[[r for r in mat.index if r != "none ranked"], keep]
+    v = m.to_numpy(float)
+    upper, lower = np.triu(v, 1).sum(), np.tril(v, -1).sum()
+    total = v.sum()
+    labs = [c.split(" ", 1)[1] for c in keep]
+    fig, ax = plt.subplots(figsize=(6.0, 4.9))
+    im = ax.imshow(v, cmap="Blues")
+    for i in range(len(labs)):
+        for j in range(len(labs)):
+            ax.text(j, i, f"{v[i, j]:.0f}", ha="center", va="center", fontsize=8,
+                    color="white" if v[i, j] > v.max() * 0.55 else "black",
+                    fontweight="bold" if i == j else "normal")
+    ax.set_xticks(range(len(labs)), [l.replace(" ", "\n", 1) for l in labs], fontsize=7)
+    ax.set_yticks(range(len(labs)), labs, fontsize=8)
+    ax.set_xlabel("On-track final comment's most political category")
+    ax.set_ylabel("Removed final comment's\nmost political category")
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title(f"CGA pairs whose two final comments both carry a ranked category (n = {total:,.0f})\n"
+                 f"Removed final more political (above the diagonal): {upper:,.0f}; "
+                 f"on-track final more political (below): {lower:,.0f}")
+    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
+    cb.set_label("pairs", fontsize=7)
+    cb.ax.tick_params(labelsize=7)
+    footnote(fig, KEY + "Each CGA pair holds a derailed path, whose final comment was removed under Rule 2, and an "
+             "on-track path from the same thread. Each final comment is placed in the most political of its ranked "
+             "categories (1 overtly political ... 5 non-political); speech and media is unranked. Diagonal (bold): "
+             "both finals in the same category. Pairs where either final has no ranked category are left out "
+             "(see 12_cga_within_pair.csv).", width=105)
+    save(fig, figs / "12_cga_within_pair.png")
+
+
+def draw_charts(desc: Path, figs: Path, start: str, end: str, cmv: bool, cga: bool) -> None:
+    style()
+    if (desc / "1_topics_per_text.csv").exists():
+        chart_topics_per_text(desc, figs)
+    if cmv:
+        t7 = pd.read_csv(desc / "7_rule2_rate_by_topic.csv")
+        allr, none = t7[t7["topic_id"] == "all"].iloc[0], t7[t7["topic_id"] == "none"].iloc[0]
+        n_tagged = int(allr["comments"] - none["comments"])
+        chart_overlap(desc, figs, n_tagged)
+        chart_rate_by_category(desc, figs, start, end)
+        tot = (f"r/CMV {start} to {end}: {fmt_n(allr['comments'])} readable comments, "
+               f"{fmt_n(allr['rule2'])} Rule 2 removals.")
+        s9t = pd.read_csv(desc / "9_share_of_removals_topics.csv").rename(columns={"topic": "label"})
+        nt = s9t[s9t["label"] == NO_TOPIC].iloc[0]
+        notopic = (f"No topic (not shown): {nt['pct_of_rule2']:.1f}% of removals, {nt['pct_of_comments']:.1f}% of "
+                   f"comments. ")
+        share_note = (KEY + tot + " Share of removals = a topic's Rule 2 removals / all Rule 2 removals; share of "
+                      "comments likewise. A comment counts in each of its topics, so shares add up to more than 100%. ")
+        chart_shares(s9t[s9t["label"] != NO_TOPIC].head(10), figs / "9_share_of_removals_topics.png",
+                     "The 10 topics with the most Rule 2 removals: share of removals against share of comments",
+                     lambda r: CAT_COLOURS.get(r["category"], "#666666"),
+                     share_note + notopic + "All 26 topics: 9_share_of_removals_topics.csv.")
+        s9c = pd.read_csv(desc / "9_share_of_removals_categories.csv").rename(columns={"category": "label"})
+        s9c = s9c[~s9c["label"].isin([ANY_CAT])]
+        nc = s9c[s9c["label"] == NO_TOPIC].iloc[0]
+        chart_shares(s9c[s9c["label"] != NO_TOPIC], figs / "9_share_of_removals_categories.png",
+                     "Share of Rule 2 removals against share of comments, by category",
+                     lambda r: CAT_COLOURS.get(r["label"], "#666666"),
+                     share_note + f"No topic (not shown): {nc['pct_of_rule2']:.1f}% of removals, "
+                     f"{nc['pct_of_comments']:.1f}% of comments.")
+        chart_quarters(desc, figs, start, end)
+    if cga and (desc / "12_cga_within_pair.csv").exists():
+        chart_cga_pairs(desc, figs)
 
 
 # --------------------------------------------------------------------------- r/CMV
@@ -222,7 +387,6 @@ def run_cmv(args, info, cats, desc: Path, figs: Path, rows_n: list, rows_13: lis
     counts = pd.DataFrame({ci: [int((has(cb, i) & has(cb, j)).sum()) for j in range(len(cats))]
                            for i, ci in enumerate(cats)}, index=cats).T
     counts.to_csv(desc / "1_category_overlap_counts.csv")
-    chart_overlap(ov, figs / "1_category_overlap.png", n_by_cat)
 
     # 7: by topic
     topic_masks = [has(b, i) for i in range(len(info))] + [b == 0]
@@ -255,9 +419,17 @@ def run_cmv(args, info, cats, desc: Path, figs: Path, rows_n: list, rows_13: lis
     t8 = t8.join(rate_rows(clabels, [has(tcb, i) & d["has_thread"].to_numpy() for i in range(len(cats))] +
                            [(tcb == 0) & d["has_thread"].to_numpy()], rem)[["comments", "rule2", "rule2_pct"]]
                  .add_prefix("by_thread_category_"))
+    anym, anyt = cb != 0, (tcb != 0) & d["has_thread"].to_numpy()
+    t8 = pd.concat([t8, pd.DataFrame([{
+        "label": ANY_CAT, "comments": int(anym.sum()), "rule2": int((anym & rem).sum()),
+        "rule2_pct": round(100 * (anym & rem).sum() / anym.sum(), 2),
+        f"comments_{args.min_words}plus_words": int((anym & long_).sum()),
+        f"rule2_{args.min_words}plus_words": int((anym & long_ & rem).sum()),
+        f"rule2_pct_{args.min_words}plus_words": round(100 * (anym & long_ & rem).sum() / max((anym & long_).sum(), 1), 2),
+        "by_thread_category_comments": int(anyt.sum()), "by_thread_category_rule2": int((anyt & rem).sum()),
+        "by_thread_category_rule2_pct": round(100 * (anyt & rem).sum() / max(anyt.sum(), 1), 2)}])], ignore_index=True)
     t8.rename(columns={"label": "category"}).to_csv(desc / "8_rule2_rate_by_category.csv", index=False)
-    chart_rate_by_category(t8, 100 * rem.mean(), figs / "8_rule2_rate_by_category.png",
-                           f"Rule 2 removal rate by category, r/CMV {args.start} to {args.end}")
+    t8 = t8[t8["label"] != ANY_CAT]
 
     # 9: share of removals vs share of comments
     def shares(tab: pd.DataFrame) -> pd.DataFrame:
@@ -270,15 +442,8 @@ def run_cmv(args, info, cats, desc: Path, figs: Path, rows_n: list, rows_13: lis
     s9t.insert(1, "category", t7.loc[t7["topic_id"] != "all", "category"].to_numpy())
     s9t = s9t.sort_values("pct_of_rule2", ascending=False)
     s9t.rename(columns={"label": "topic"}).to_csv(desc / "9_share_of_removals_topics.csv", index=False)
-    top10 = s9t[s9t["label"] != NO_TOPIC].head(10)
-    chart_shares(top10, figs / "9_share_of_removals_topics.png",
-                 "The 10 topics with the largest share of Rule 2 removals, against their share of comments",
-                 lambda r: CAT_COLOURS.get(r["category"], "#666666"))
     s9c = shares(t8)
     s9c.rename(columns={"label": "category"}).to_csv(desc / "9_share_of_removals_categories.csv", index=False)
-    chart_shares(s9c, figs / "9_share_of_removals_categories.png",
-                 "Share of Rule 2 removals against share of comments, by category",
-                 lambda r: CAT_COLOURS.get(r["label"], "#666666"))
 
     # 10: by quarter
     q = pd.PeriodIndex(d["month"], freq="M").asfreq("Q").astype(str).to_numpy()
@@ -292,9 +457,6 @@ def run_cmv(args, info, cats, desc: Path, figs: Path, rows_n: list, rows_13: lis
     t10 = pd.DataFrame(rows)
     t10["pct_of_quarter_rule2_tags"] = (100 * t10["rule2"] / t10.groupby("quarter")["rule2"].transform("sum")).round(1)
     t10.to_csv(desc / "10_rule2_by_category_quarter.csv", index=False)
-    sh = t10.pivot(index="quarter", columns="category", values="pct_of_quarter_rule2_tags")[clabels]
-    months_in_q = pd.Series(pd.PeriodIndex(d["month"].unique(), freq="M").asfreq("Q").astype(str)).value_counts()
-    chart_quarters(sh, set(months_in_q[months_in_q < 3].index), figs / "10_rule2_by_category_quarter.png")
 
     # 13: thread vs comment
     hm = d["has_thread"].to_numpy()
@@ -386,6 +548,7 @@ def main() -> None:
     ap.add_argument("--min-words", type=int, default=20, help="threshold for the 'longer comments' columns")
     ap.add_argument("--skip-cmv", action="store_true")
     ap.add_argument("--skip-cga", action="store_true")
+    ap.add_argument("--charts-only", action="store_true", help="redraw the charts from the saved tables (seconds)")
     args = ap.parse_args()
 
     info, cats, _ = load_info(Path(args.keywords))
@@ -393,14 +556,15 @@ def main() -> None:
     figs = REPO / "graphical_output" / "moderation_by_topic"
     desc.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)
-    style()
-    rows_n, rows_13 = [], []
-    if not args.skip_cmv:
-        run_cmv(args, info, cats, desc, figs, rows_n, rows_13)
-    if not args.skip_cga:
-        run_cga(args, info, cats, desc, rows_n, rows_13)
-    pd.DataFrame(rows_n).to_csv(desc / "1_topics_per_text.csv", index=False)
-    pd.DataFrame(rows_13).to_csv(desc / "13_thread_vs_comment.csv", index=False)
+    if not args.charts_only:
+        rows_n, rows_13 = [], []
+        if not args.skip_cmv:
+            run_cmv(args, info, cats, desc, figs, rows_n, rows_13)
+        if not args.skip_cga:
+            run_cga(args, info, cats, desc, rows_n, rows_13)
+        pd.DataFrame(rows_n).to_csv(desc / "1_topics_per_text.csv", index=False)
+        pd.DataFrame(rows_13).to_csv(desc / "13_thread_vs_comment.csv", index=False)
+    draw_charts(desc, figs, args.start, args.end, cmv=not args.skip_cmv, cga=not args.skip_cga)
     print(f"Tables -> {desc}; charts -> {figs}")
 
 
