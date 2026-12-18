@@ -15,10 +15,10 @@ revision, settings, hash of the policy or hypotheses, date, counts). Runs resume
 comment_ids already scored are skipped.
 
 Usage:
-  python 8b_run_benchmarks.py --input measures/cga_texts_v0.csv --outdir measures/benchmarks_v0 \
+  python scripts/8b_run_benchmarks.py --input measures/cga_texts_v0.csv --outdir measures/benchmarks_v0 \
       --models goemotions detoxify debate [--limit 200] [--device mps]
-  python 8b_run_benchmarks.py ... --models cope            # on a GPU machine with vLLM
-  python 8b_run_benchmarks.py ... --dry-run                # checks inputs and config only
+  python scripts/8b_run_benchmarks.py ... --models cope            # on a GPU machine with vLLM
+  python scripts/8b_run_benchmarks.py ... --dry-run                # checks inputs and config only
 
 Needs: pandas; torch + transformers (debate, goemotions); detoxify; vllm (cope).
 STATUS: written 18 Dec 2026 without model access; the export step (8a) was tested,
@@ -212,7 +212,7 @@ RUNNERS = {"debate": run_debate, "goemotions": run_goemotions, "detoxify": run_d
 
 
 def main() -> None:
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--input", required=True, help="CSV with comment_id and text (from 8a)")
     ap.add_argument("--outdir", required=True)

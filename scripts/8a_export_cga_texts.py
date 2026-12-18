@@ -16,7 +16,7 @@ agreement afterwards only: do not upload it as a label for Zentropi's auto-optim
 policy towards the moderators' decisions, the outcome under study.
 
 Usage (from the repo root):
-  python 8a_export_cga_texts.py --prepped prepped_data_anonymized --out measures/cga_texts_v0.csv
+  python scripts/8a_export_cga_texts.py --prepped prepped_data_anonymized --out measures/cga_texts_v0.csv
 Needs: pandas, pyreadr.
 """
 import argparse
@@ -25,11 +25,13 @@ from pathlib import Path
 import pandas as pd
 import pyreadr
 
+REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--prepped", default="prepped_data_anonymized")
-    ap.add_argument("--out", default="measures/cga_texts_v0.csv")
+    ap.add_argument("--prepped", default=str(REPO / "prepped_data_anonymized"))
+    ap.add_argument("--out", default=str(REPO / "measures" / "cga_texts_v0.csv"))
     ap.add_argument("--pilot", type=int, help="also write a balanced pilot sample of N final comments")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()

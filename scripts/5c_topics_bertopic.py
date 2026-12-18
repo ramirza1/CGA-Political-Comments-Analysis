@@ -12,13 +12,13 @@ Two sources:
   --source cmv   The full r/CMV archive from reddit-data-pipeline: <cmv-dir>/{submissions,comments}/year=YYYY/,
                  posts (title + body) and comments, sampled by year (2013-2026). Text stays on the laptop.
 
-    python 5c_topics_bertopic.py --source cga --quick --model all-MiniLM-L6-v2      # small test
-    python 5c_topics_bertopic.py --source cga --model all-MiniLM-L6-v2              # iterate fast
-    python 5c_topics_bertopic.py --source cga                                       # final: all-mpnet-base-v2
-    python 5c_topics_bertopic.py --source cmv --cmv-dir E:/RedditArchive/derived/changemyview
-    python 5c_topics_bertopic.py --source cmv --cmv-dir ... --kinds submissions     # original posts only
-    python 5c_topics_bertopic.py --source cga --k-final 12 20                       # rerun with chosen k (cached)
-    python 5c_topics_bertopic.py --source cga --model tfidf --quick                 # no download: pipeline test only
+    python scripts/5c_topics_bertopic.py --source cga --quick --model all-MiniLM-L6-v2      # small test
+    python scripts/5c_topics_bertopic.py --source cga --model all-MiniLM-L6-v2              # iterate fast
+    python scripts/5c_topics_bertopic.py --source cga                                       # final: all-mpnet-base-v2
+    python scripts/5c_topics_bertopic.py --source cmv --cmv-dir E:/RedditArchive/derived/changemyview
+    python scripts/5c_topics_bertopic.py --source cmv --cmv-dir ... --kinds submissions     # original posts only
+    python scripts/5c_topics_bertopic.py --source cga --k-final 12 20                       # rerun with chosen k (cached)
+    python scripts/5c_topics_bertopic.py --source cga --model tfidf --quick                 # no download: pipeline test only
 
 Design, as in the AI project:
   - Discover-then-measure (Egami et al. 2022): every text is put in one half by a hash of its id. This script reads
@@ -69,7 +69,7 @@ from tqdm import tqdm
 warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
 K_MAX = 30
 SNIPPET = 400
 
