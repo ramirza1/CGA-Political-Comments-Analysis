@@ -79,6 +79,26 @@ Comparing removals at the same score, the political gap is roughly:
 
 **Formal version, to explore:** Egami & Shin (2026) estimate regressions from three or more imperfect measures without true labels. Their errors must be unrelated once the model's variables are taken into account. Open: whether it can be adapted to an error-prone *control* and to matched pairs.
 
+**Robustness check: how much of the gap could measurement error alone produce?** (set before any result is seen)
+
+In a simple case with a yes/no measure whose sensitivity and specificity are the same for both groups, and moderators who apply one rule to both, the false gap among comments classified as uncivil is
+
+> (r₁ − r₀) × (PPV political − PPV non-political)
+
+where r₁ and r₀ are the removal rates of truly uncivil and truly civil comments. So it grows with how closely removal follows incivility, and with how much incivility still differs between the groups at the same score. It is zero if both groups are equally uncivil or the measure is perfect. Two consequences for reading results: better moderators can look *more* biased, and a gap that is highly significant or present at every score level can still be an artefact.
+
+For each standard and for Tests 1 and 2:
+1. **Expected false gap.** Simulate data with no enforcement gap over a grid of measurement quality and true difference in incivility, using the same model and matched-pair design as the real test. (The formula above is for simple removal rates; half of CGA's finals are removed by design, so it cannot be applied to them directly.)
+2. **Tipping point.** Report how noisy the measure, or how different the groups, would have to be for noise alone to give the observed gap. The hand ratings and the other measures say which values are plausible; none is taken as the truth.
+3. **Unequal error.** Repeat with sensitivity and specificity differing by political content, in both directions, since a lean can hide a gap as well as create one.
+4. **Shared cues.** Repeat with classifier errors and removals related at the same true incivility, for example if both react to swearing that is aimed at nobody. The simple formula assumes they are not, and this is its weakest assumption.
+
+Quantities from the 200 ratings need the sampling weights wherever they depend on how common incivility is, because the sample is balanced on removal and political content by design.
+
+Derivation and worked examples: a methods appendix, to be written once the author's own derivations are finished.
+
+**Incivility as a mediator.** If political topics make people ruder, incivility lies on the path from political content to removal. The political coefficient is then the *direct* effect of political content at the same incivility, not its total effect, and measurement error biases that direct effect. It also needs no unmeasured cause of both incivility and removal; matching within threads removes thread-level ones such as a heated topic, but not those that differ between comments. "Incomplete adjustment" is the neutral term.
+
 **Limits on the claim**
 - Reports and moderator decisions cannot be separated: write "enforcement gap", not "moderator bias".
 - Seeing political comments as ruder and tolerating less rudeness in them look the same in removal data. Study 1 did not ask the two separately, so it cannot tell them apart either. A limitation of the paper; a replication should ask both.
@@ -95,7 +115,7 @@ All models are conditional logits within pairs. Both paths in a pair come from t
 - M3: + emotions (anger, disgust/contempt, valence, arousal). Read as **mediation**: political content → anger or contempt → perceived incivility → removal. If the political coefficient shrinks, that is the mechanism showing, not a robustness failure.
 - **Length is a control in the removal models, not in the classifiers,** which score each text as it is. It is needed from M1 because it is related both to removal and to how likely a topic is to be tagged: in CGA, removed finals are longer (median 46 words vs 41), while on r/CMV many removals are short comments with no topic.
 - Report the threshold shift as an incivility-equivalent: β_political / β_CoPE.
-- Robustness: Detoxify in place of CoPE; each DEBATE hypothesis in turn.
+- Robustness: each incivility standard in turn, and the measurement-error check (§3a); each DEBATE hypothesis in turn.
 
 **Test 2: does a path's first comment predict derailment?** (behaviour: political talk escalating)
 - Same three steps, with the opener's CoPE score, political content and emotions.
