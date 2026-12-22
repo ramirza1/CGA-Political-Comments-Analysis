@@ -1,0 +1,15 @@
+{
+  "name": "cmv_partisan_direction_v0",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["left_side", "right_side", "criticized", "labels_user"],
+    "properties": {
+      "left_side": {"type": "string", "enum": ["critical", "supportive", "mixed", "neutral", "not_mentioned"]},
+      "right_side": {"type": "string", "enum": ["critical", "supportive", "mixed", "neutral", "not_mentioned"]},
+      "criticized": {"type": "string", "enum": ["elites", "supporters", "both", "none"]},
+      "labels_user": {"type": "boolean"}
+    }
+  }
+}
