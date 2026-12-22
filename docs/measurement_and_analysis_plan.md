@@ -46,7 +46,42 @@ Hypotheses: `config/benchmarks/debate_hypotheses_v1.csv`. "Government" was dropp
 | **Own rubric, Call B** (parked) | Single overall civility rating by the model, in a separate call | Model-perceived incivility | Perception mechanism: does the overall rating run higher for political comments at the same Call A level? |
 | **Own topic and political-object items** (planned) | LLM topic classification from the BERTopic taxonomy, plus yes/no items for politicians, parties, elections, government, ideology labels and partisan cues | Comment-level political content, low-inference | Eventual primary political measure; checks DEBATE |
 
-**Validation for every classifier:** agreement with human coding must be equal for political and non-political comments (the invariance test), including CoPE, Detoxify and DEBATE.
+**DEBATE** is checked against hand coding of political content. **Incivility measures** are compared with each other, with no single one treated as the truth (§3a).
+
+## 3a. What the tests identify, and triangulation (22 Dec)
+
+**Three parts to keep apart**
+
+1. **Rudeness in the text,** which is never observed directly.
+2. **Each measure's score** = rudeness + that measure's own lean on political content + noise.
+3. **The moderation outcome** = rudeness + moderators' lean on political content + noise, given that the comment came to their attention (user reports).
+
+Comparing removals at the same score, the political gap is roughly:
+
+> moderators' lean − the measure's lean + rudeness the measure failed to capture
+
+- If a measure scores political comments as too rude, it hides part of a moderation gap. If not rude enough, it creates one.
+- Noise unrelated to politics also matters: if political comments really are ruder, some of that is left over after the control and looks like a moderation gap (`literature_notes.md`).
+
+**No gold standard.** Human raters are not a neutral yardstick here: Study 1 finds that political alignment affects such judgements, so human perception is part of what is studied. Correcting classifiers towards one rater would build in that rater's lean. Instead, each measure stands for a different standard:
+
+| Measure | Whose standard |
+|---|---|
+| Hand ratings (the author; a second rater with different politics if possible) | Individual readers |
+| Detoxify | Crowd raters |
+| CoPE with our Rule 2 policy | The written rule |
+| Moderators | The outcome, so never used as a measure of rudeness |
+
+**Reading the results.** Run Tests 1 and 2 against each standard separately and report all of them.
+- **Same direction against every standard:** the strongest evidence this design can give of a moderation gap. A lean shared by all measures remains possible: Detoxify learned from human ratings, and CoPE is a language model.
+- **Depends on the standard:** a finding too, since what counts as uncivil then depends on who judges.
+- Never choose the standard after seeing which one gives a gap.
+
+**Formal version, to explore:** Egami & Shin (2026) estimate regressions from three or more imperfect measures without true labels. Their errors must be unrelated once the model's variables are taken into account. Open: whether it can be adapted to an error-prone *control* and to matched pairs.
+
+**Limits on the claim**
+- Reports and moderator decisions cannot be separated: write "enforcement gap", not "moderator bias".
+- Seeing political comments as ruder and tolerating less rudeness in them look the same in removal data. Study 1 may separate them, if it asked how uncivil a comment is apart from whether to remove it (to check).
 
 ## 4. Study 2: CGA-CMV tests (exploratory)
 
@@ -123,6 +158,7 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 
 ## 10. Open decisions
 
+0. For the Study 3 preregistration: which incivility standard is primary, or whether the hypothesis requires the same direction against all of them (§3a).
 1. ~~Exact definitions of political content~~: settled in §2 (22 Dec).
 2. BERTopic sample for main r/CMV: years, size, threads or comments.
 3. Valence and arousal: PERT-EmoPair or the AI-project LLM approach.

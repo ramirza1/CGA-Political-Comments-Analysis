@@ -1,6 +1,8 @@
 # Blind incivility ratings: 200 CGA comments (v1, 22 Dec 2026)
 
-**Question:** does an incivility classifier agree with human ratings equally well on political and non-political comments? If not, its error would look like a political effect in Tests 0 and 1.
+**Question:** do different standards of incivility (a human reader, Detoxify, CoPE) differ from each other more on political than on non-political comments?
+
+The ratings are **one measure among several, not the truth** (`measurement_and_analysis_plan.md` §3a). If a classifier and the rater differ more on political comments, that shows a difference between two standards; it does not say which one is off.
 
 Sample: `scripts/8c_validation_sample.py`. Files go to `measures/local/`.
 
@@ -35,5 +37,5 @@ Sample: `scripts/8c_validation_sample.py`. Files go to `measures/local/`.
 
 ## What it can show
 
-- With 100 political and 100 non-political comments, only gaps in agreement of roughly 11 percentage points or more can be told from chance. A smaller gap is not evidence of equal agreement. Extend the sample after the first analyses.
-- One rater. A second rater on a subset would show how far the ratings are personal.
+- With 100 political and 100 non-political comments, only gaps in agreement of roughly 11 percentage points or more can be told from chance. A smaller gap is not evidence of equal agreement. A gap says that the standards differ, not that the classifier is wrong. Extend the sample after the first analyses.
+- One rater, with their own politics. A second rater with different politics would show how far the ratings are personal, and would add another standard.
