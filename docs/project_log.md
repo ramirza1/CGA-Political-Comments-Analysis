@@ -28,6 +28,7 @@ Short dated entries: what was run or decided, what it found, and where the outpu
 - **Measurement-error check built** (`10c`, `docs/measurement_error_check.md`): false gap, tipping point and plausible reliability for each standard and type. Formula checked against simulated pairs. Closed until the ratings are done.
 - **Study 3 sample script built** (`11a`, `docs/study3_sample.md`): all removals, thread controls, and 4,000 not-removed comments per type as a baseline. Tested on a synthetic archive; not yet run. Scores must not be joined to its key before preregistration.
 - **Partisan direction drafted** (`12a`, `docs/partisan_direction/`): codebook v0, prompt, schema and script. The codebook has five choices for the author to confirm before any coding. Tested against a stand-in for the API; no comment has been coded.
+- **CoPE run prepared** (`scripts/cloud/run_cope.sh`, `docs/cope_gpu_run.md`): pilot and full run on a rented GPU, about $5-15. Prompt structure checked against the model card; wording still to compare by eye. Not run.
 - **For the classification stage:** consider coding topics as focal, invoked (frame or example) or mentioned in passing, with several focal topics allowed; use the submission's topic as context when a comment's own topic is unclear.
 - **For the write-up:** the paper studies *perceptions* of hostility, by moderators and by human or LLM raters, not whether removals are right. Insults aimed at third parties appear to fall outside Rule 2 (to review).
 - **Next:** rerun `9a`, `9b` and `9c` with v1, then the second hand check.

@@ -185,7 +185,7 @@ def run_cope(df, outdir, args):
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
-    policy = Path(args.cope_policy).read_text()
+    policy = Path(args.cope_policy).read_text(encoding="utf-8")
     out_csv = outdir / "cope_scores.csv"
     todo = todo_rows(df, out_csv)
     tok = AutoTokenizer.from_pretrained(args.cope_model)
@@ -202,7 +202,11 @@ def run_cope(df, outdir, args):
         for o in outs:
             comp = o.outputs[0]
             labels.append(comp.text.strip())
-            lp = {lp_obj.decoded_token.strip(): lp_obj.logprob for lp_obj in comp.logprobs[0].values()}
+            lp = {}  # "1" and " 1" are different tokens but the same answer: add their probabilities
+            for lp_obj in comp.logprobs[0].values():
+                k = (lp_obj.decoded_token or "").strip()
+                if k in ("0", "1"):
+                    lp[k] = math.log(math.exp(lp.get(k, -math.inf)) + math.exp(lp_obj.logprob))
             if "0" in lp and "1" in lp:   # renormalise over the two valid answers
                 p1s.append(round(math.exp(lp["1"]) / (math.exp(lp["0"]) + math.exp(lp["1"])), 5))
             elif "1" in lp:
@@ -257,7 +261,7 @@ def main() -> None:
     if args.limit:
         df = df.head(args.limit)
     hyps = pd.read_csv(args.hypotheses)
-    policy = Path(args.cope_policy).read_text()
+    policy = Path(args.cope_policy).read_text(encoding="utf-8")
     print(f"{len(df):,} texts; models: {', '.join(args.models)}")
     print(f"hypotheses ({sha(Path(args.hypotheses).read_text())}): {', '.join(hyps['hypothesis_id'])}")
     print(f"CoPE policy {Path(args.cope_policy).name} ({sha(policy)}), {len(policy.split()):,} words")
