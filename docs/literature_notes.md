@@ -26,3 +26,13 @@ What a source supports in this paper, and what it does not. Full references: `Re
 **Rister Portinari Maranca et al. (2025)**, *Sociological Methods & Research* (`risterportinarimarancaCorrectingMeasurementErrors2025`, already in the library)
 - **Cite for:** a remedy. Design-based supervised learning combines classifier labels with a small set of expert annotations to correct downstream estimates.
 - **Link to our design:** it needs hand-coded texts drawn with known probabilities, which `8c` records as `weight`. 200 ratings may be too few for a precise correction.
+- **Why it is not our main approach:** the expert label is the reference, so any mismatch counts as the classifier's error. A rater who reads political comments as ruder would pass that lean on to the corrected estimate.
+
+**Egami et al. (2023)**, *NeurIPS* (`egamiUsingImperfectSurrogates2023`)
+- **Cite for:** the original DSL method for text labelled by language models. Set up for a yes/no outcome, with extensions to other kinds announced in the paper (section not yet read).
+
+**Egami & Shin (2026)**, preprint (`egamiDebiasedInferenceAIGenerated2026`)
+- **Cite for:** triangulation. Downstream regressions can be estimated from at least three imperfect measures, with no gold standard; human ratings can be one of them even when less accurate than the models.
+- **Key assumption:** once the model's variables are taken into account, the measures' errors are unrelated. This cannot be checked directly without true labels. Error rates may differ with those variables, which would include political content.
+- **Does not cover:** an error-prone control variable (our case), or several error-prone variables at once. It treats one, as the outcome or the main predictor.
+- Preprint: check for a published version before citing. Read in part only.
