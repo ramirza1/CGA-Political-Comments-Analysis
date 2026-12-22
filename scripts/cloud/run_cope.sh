@@ -47,7 +47,7 @@ print(f"scores strictly between 0.01 and 0.99: {p.between(0.01, 0.99).mean():.0%
 print("Both of the first two counts should be 0. If not, compare COPE_TEMPLATE in 8b with the model card before the full run.")
 PYEOF
   ;;
-  # shellcheck disable=SC2046
-  *) tar czf cope_results.tar.gz $(ls measures/benchmarks_v1/cope_* measures/benchmarks_v1_gpu/debate_* 2>/dev/null)
+  *) shopt -s nullglob
+     tar czf cope_results.tar.gz measures/benchmarks_v1/cope_* measures/benchmarks_v1_gpu/debate_*
      echo "Download cope_results.tar.gz, check that it opens, THEN shut the machine down (billing runs until you do)." ;;
 esac

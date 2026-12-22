@@ -78,6 +78,7 @@ All scripts are in `scripts/`. Run them from the project folder (where `CGA_CMV_
 | `9c_moderation_by_topic.py` | Rule 2 removal rates and shares by keyword topic and category, by quarter; category overlap; CGA within-pair comparison; thread vs comment topics. | `9a`, `9b` outputs | `descriptive_results/moderation_by_topic/`, `graphical_output/moderation_by_topic/` |
 | `10a_politicization_types.py` | Type of politicization of every CGA comment: partisan, elections, international, identity, policy, cultural, non-political, speech, no topic. | `9b` output, `config/topics/partisan_terms_v1.csv` | `measures/politicization_types_cga_v1.csv` (IDs only) |
 | `10b_tests_cga.py` | Tests 0, 1 and 2: incivility scores, removal of final comments and derailment by type of politicization, within matched pairs. Closed until the hand ratings are done; `--shuffle` for a test run. | `10a`, `8b` outputs, `prepped_data_anonymized/` | `descriptive_results/tests_cga/` |
+| `10d_figures_tables.py` | Figures and LaTeX tables for Tests 0-2, from the newest runs of `10b` and `10c`. | `10b`, `10c` outputs | `graphical_output/tests_cga_figures/`, `tex_outputs/numbers_tests.tex`, `tex_outputs/tables/tests_*.tex` |
 | `10c_measurement_error.py` | How much of the gap in Tests 1 and 2 a noisy incivility measure could produce by itself: false gap, tipping point, plausible reliability. Closed until the hand ratings are done; `--check` tests the formula. See `docs/measurement_error_check.md`. | `10a`, `8b` outputs | `descriptive_results/measurement_error/` |
 | `11a_study3_sample.py` | Study 3 sample from the r/CMV archive: every readable Rule 2 removal, controls from the same threads, and a baseline of not-removed comments per type. Outcome kept in a separate key file. See `docs/study3_sample.md`. | `--cmv-dir`, `9a`, `9b` outputs | `measures/local/study3_*` (gitignored), `descriptive_results/study3_sample/` |
 | `12a_partisan_direction.py` | For partisan comments: which side is evaluated, how, who is criticized, and whether another user is labelled. Hand sample, LLM coding (Anthropic API) and agreement. Codebook: `docs/partisan_direction/codebook.md` (draft). | `10a` output, `prepped_data_anonymized/` | `measures/partisan_direction_v0/` (IDs and codes), `descriptive_results/partisan_direction_check/` |
@@ -85,6 +86,8 @@ All scripts are in `scripts/`. Run them from the project folder (where `CGA_CMV_
 | `sync_overleaf.R` | Mirrors `tex_outputs/`, `graphical_output/` and `study_exhibits/` into local clones of Overleaf projects, then commits and pushes. | `tex_outputs/`, figures | Overleaf project(s) |
 
 `*/` stands for both `descriptive_results/` (CSV tables) and `graphical_output/` (PNG figures).
+
+**Coming back to the project?** `docs/pipeline_guide.md` says what is done, what to run next and how to read the results.
 
 **Results folders: `latest/` and `runs/`**
 
