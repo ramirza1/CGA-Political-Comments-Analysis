@@ -1,5 +1,7 @@
 # Keyword topics v0 (18 Dec 2026)
 
+**Superseded by `keyword_topics_v1.md` (22 Dec 2026).**
+
 The BERTopic run (full r/CMV, k = 20) is the inductive step: it shows what r/CMV discusses. Keyword topics turn
 that into a transparent, fast measure that can tag every comment in the Study 3 window and every CGA comment.
 Dictionary: `config/topics/topic_keywords_v0.csv`. Scripts: `9b_keyword_topics.py` (tagging), `9c_moderation_by_topic.py` (rates).

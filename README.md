@@ -72,7 +72,7 @@ All scripts are in `scripts/`. Run them from the project folder (where `CGA_CMV_
 | `8a_export_cga_texts.py` | The comments the benchmark classifiers score, once each: every path's final comment (Test 1), opener (Test 2) and the final comment's parent (context). Text is `text_own` (quotes removed). | `prepped_data_anonymized/` | `measures/cga_texts_v0.csv` (gitignored) |
 | `8b_run_benchmarks.py` | Benchmark classifiers: Political DEBATE (political content), GoEmotions, Detoxify, CoPE with the Rule 2 policy. Resumable; logs model revisions and config hashes. See `docs/measurement_and_analysis_plan.md`. | `measures/cga_texts_v0.csv`, `config/benchmarks/` | `measures/benchmarks_v0/` |
 | `9a_cmv_removal_table.py` | r/CMV comments, Nov 2023–Oct 2026: removal group of each (Rule 2 notice, other removal, deleted, not removed) and whether its text is readable; monthly counts; 100 notices for a hand check. | `--cmv-dir` (reddit-data-pipeline) | `measures/local/` (gitignored), `descriptive_results/moderation_by_topic/5_monthly_counts.csv` |
-| `9b_keyword_topics.py` | Keyword topics (`config/topics/topic_keywords_v0.csv`, from the BERTopic run) for every r/CMV comment and thread in the window and every CGA comment and thread; precision and recall check files. | `--cmv-dir`, `prepped_data_anonymized/` | `measures/local/` (r/CMV, gitignored), `measures/topics_keywords_cga_*_v0.csv` (IDs only) |
+| `9b_keyword_topics.py` | Keyword topics (`config/topics/topic_keywords_v1.csv`, from the BERTopic run) for every r/CMV comment and thread in the window and every CGA comment and thread; precision and recall check files. | `--cmv-dir`, `prepped_data_anonymized/` | `measures/local/` (r/CMV, gitignored), `measures/topics_keywords_cga_*_v1.csv` (IDs only) |
 | `9c_moderation_by_topic.py` | Rule 2 removal rates and shares by keyword topic and category, by quarter; category overlap; CGA within-pair comparison; thread vs comment topics. | `9a`, `9b` outputs | `descriptive_results/moderation_by_topic/`, `graphical_output/moderation_by_topic/` |
 | `sync_overleaf.R` | Mirrors `tex_outputs/`, `graphical_output/` and `study_exhibits/` into local clones of Overleaf projects, then commits and pushes. | `tex_outputs/`, figures | Overleaf project(s) |
 
@@ -86,7 +86,7 @@ All scripts are in `scripts/`. Run them from the project folder (where `CGA_CMV_
 - `5c` needs `4` (for `--source cga`); install `requirements-topics.txt` first.
 - `7` needs `1`–`6` (and the filled topic coding sheet); `sync_overleaf.R` needs `7`.
 - `8a` needs `4`; `8b` needs `8a`. Install `requirements-benchmarks.txt` first; pilot `8b` with `--limit 200`.
-- `5d` needs a `5c` run. `9a`, then `9b`, then `9c`; `9b` and `9c` can run on CGA alone with `--skip-cmv`. See `docs/keyword_topics_v0.md`.
+- `5d` needs a `5c` run. `9a`, then `9b`, then `9c`; `9b` and `9c` can run on CGA alone with `--skip-cmv`. See `docs/keyword_topics_v1.md`.
 
 **Topic coding (manual step between `5_topics.py` and `5b`)**
 
