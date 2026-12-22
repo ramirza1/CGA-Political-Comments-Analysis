@@ -2,7 +2,7 @@
 
 Scores each text in the input CSV (columns: comment_id, text) with one or more of:
   debate     Political DEBATE (Burnham et al.): entailment probability for each
-             hypothesis in config/benchmarks/debate_hypotheses_v0.csv           CPU or laptop GPU
+             hypothesis in config/benchmarks/debate_hypotheses_v1.csv           CPU or laptop GPU
   goemotions GoEmotions classifier (SamLowe/roberta-base-go_emotions): 28 emotion
              probabilities. Contempt is read from `disgust`, as in paper 1.  CPU
   detoxify   Detoxify 'unbiased' (trained on Civil Comments with identity-bias
@@ -221,7 +221,7 @@ def main() -> None:
     ap.add_argument("--device", help="cuda, mps or cpu (default: best available)")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--hypotheses", default=str(here / "config/benchmarks/debate_hypotheses_v0.csv"))
+    ap.add_argument("--hypotheses", default=str(here / "config/benchmarks/debate_hypotheses_v1.csv"))
     ap.add_argument("--debate-model", default=DEBATE_DEFAULT)
     ap.add_argument("--debate-max-len", type=int, default=1024)
     ap.add_argument("--goemo-model", default=GOEMO_DEFAULT)
