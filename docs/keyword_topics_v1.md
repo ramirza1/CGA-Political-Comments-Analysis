@@ -44,14 +44,13 @@ As v0: one **strong** term, or two different **weak** terms, tags a topic; a tex
 | Israel-Palestine | new; split from International conflicts | 707 |
 | Other international conflicts | what remains: Russia-Ukraine and Iran | 1,428 → 656 |
 | Extremism | folds into Israel-Palestine, except domestic extremism (below) | 3,143 → 3,067 |
-| Speech | folds into Israel-Palestine | 5,245 → 5,208 |
 | Local politics | new: mayor, city council, school board, local government, zoning, HOA, property tax | 274 |
 | Other policy and regulation | new: gambling, lottery, deregulation, antitrust, government regulation | 392 |
 
 Comments with no topic: 42.0% → 42.5%.
 
 - **Extremism and Israel-Palestine.** A text about both counts only under Israel-Palestine, unless it names domestic extremism or protest: Palestine Action, campus protests, antifa, January 6, neo-Nazis, white nationalism and similar (the `keep` rows).
-- **Speech and Israel-Palestine.** Folded without exceptions: the speech topic is meant for free speech as a domestic issue.
+- **Speech and Israel-Palestine.** A text about both counts under both (37 CGA comments): free speech about Israel-Palestine is still a speech issue.
 - **"Jews" and "Jewish" are no longer weak terms.** Next to "genocide" they mostly signal the Holocaust: 40 of the 64 CGA comments with both also mention the Holocaust, Nazis or Hitler.
 - **Circumcision counts under both religion and health.** Debates about it are hard to separate from religion even when a comment gives only medical arguments.
 - **Other policy and regulation is on trial.** It is noisy ("gambling" is often a metaphor); the next precision check decides whether it stays.
