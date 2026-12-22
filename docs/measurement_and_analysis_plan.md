@@ -9,7 +9,7 @@
 1. **Inductive topics first.** Before any classifier defines "political", find out what r/CMV discusses.
    - This repo's `5_topics.py` already clusters CGA thread titles (embeddings → UMAP → k-means, k = 15, coded Explicit / Implicit). Extend it, or adapt BERTopic from the AI discourse project (`09_topics.py` in `reddit-ai-politicization`, discover-then-measure split), to cover comment text as well as titles, with a wider net than AI content.
    - Run it on the CGA threads (2017–2022) and on a stratified sample of the main r/CMV data across 2013–2026, since topics change over time.
-   - Map each topic to explicitly political, issue-based, or not political (§2). That mapping defines "political" for the paper and is what the DEBATE hypotheses are refined against.
+   - Map each topic to overtly political, politicized, or not political (§2). That mapping defines "political" for the paper and is what the DEBATE hypotheses are refined against.
 2. **Fix the benchmark settings:** DEBATE hypotheses and cut-offs, and the CoPE Rule 2 policy text. Spot-check about 100 comments by hand.
 3. **Run the benchmarks on CGA-CMV (Study 2):** Tests 0–2 (§4). CGA is the exploratory test case.
 4. **Build the Study 3 dataset** (r/CMV Nov 2023–Oct 2026, comment level) in this repo, from the `reddit-data-pipeline` Parquet files. Replicate Tests 0–2.
@@ -19,16 +19,16 @@
 
 **Runnable now, without a GPU:** BERTopic, GoEmotions and Detoxify on the laptop, and a DEBATE pilot. CoPE on CGA via Zentropi's hosted service (§7).
 
-## 2. What counts as political (draft, to confirm)
+## 2. What counts as political (v1, 22 Dec)
 
-This follows the distinction from the AI discourse papers between issue-based and explicitly political content. The draft below reads it from that project's prompt; replace it with the papers' exact wording.
+The AI papers use two terms, defined through topics: **overtly political** discourse is about politicians, parties and elections; **politicized** discourse treats an issue as a matter of public policy or contested interests. This paper keeps both and widens them to what r/CMV discusses.
 
-- **Explicitly political:** refers to the actors and institutions of electoral and partisan politics: politicians, parties, elections, government and its policies. **Main predictor.**
-- **Issue-based:** discusses a contested public question (the economy, rights, regulation, social issues) without necessarily naming political actors. Most of r/CMV is at least issue-based, so this is a secondary predictor and a moderator.
-- **Partisan cue:** refers to the parties or the left–right camps. This is the partisan lens; direction (which side) is exploratory.
-- **Not political:** neither.
+- **Overtly political:** politicians, political parties, elections. **Main predictor.** Category 1 of `topic_categories_v1.md` also holds nations and wars, which the AI papers do not count here, so DEBATE scores them separately (`international`) and they can be added or left out.
+- **Politicized:** a contested public policy or social issue, whether or not political actors are named (categories 2 and 3). Broader than in the AI papers, since much of r/CMV is about identity. Secondary predictor and moderator.
+- **Partisan cue:** refers to the parties or the left-right camps. The partisan lens; direction is exploratory.
+- **Not political:** none of these.
 
-BERTopic (step 1) decides which r/CMV topics fall where; the DEBATE hypotheses are then worded to match.
+Hypotheses: `config/benchmarks/debate_hypotheses_v1.csv`. "Government" was dropped from the main one: it pulls in any mention of the state.
 
 ## 3. Measurement instruments
 
@@ -36,9 +36,9 @@ BERTopic (step 1) decides which r/CMV topics fall where; the DEBATE hypotheses a
 |---|---|---|---|
 | **Rule 2 removal** | CGA: the final comment of each derailed path, removed by moderators under Rule 2 (paired with an on-track path from the same thread). Study 3: `_meta` removal flags linked to Rule 2 notices | Enforcement of the rule. It combines user reports and moderator decisions, which cannot be separated | Outcome (DV) |
 | **BERTopic** | Embedding-based topic model fitted inductively on CGA threads and a stratified r/CMV sample | What r/CMV discusses; the issue domain of each thread or comment | Defines "political" via the §2 mapping; thread-level moderator. Step 1, runnable now |
-| **Political DEBATE** (Burnham et al.; ModernBERT large) | Zero-shot NLI classifier for political text: scores whether each hypothesis is true of the comment | Explicitly political content; issue-based content; partisan cue (one hypothesis each, worded to match §2) | Benchmark political-content measure, main predictor. Draft hypotheses in `config/benchmarks/`; refine after BERTopic |
+| **Political DEBATE** (Burnham et al.; ModernBERT large) | Zero-shot NLI classifier for political text: scores whether each hypothesis is true of the comment | Overtly political content; politicized content; nations and wars; partisan cue (one hypothesis each, worded to match §2) | Benchmark political-content measure, main predictor. Hypotheses v1 in `config/benchmarks/`; check on the 200 validation comments |
 | **CoPE-B-A4B** (Zentropi) with our Rule 2 policy | Policy-steerable content classifier, given a policy written from r/CMV's own Rule 2 guidance. Score = probability of a violation where available | How an automated system applying the same written rule judges each comment: a rule-enforcement judgment, not a topic-neutral measure of incivility | Benchmark incivility measure. Its political coefficient = human moderators' excess over CoPE. Use permitted by Zentropi, 17 Dec 2026 |
-| **GoEmotions** (SamLowe RoBERTa, trained on Reddit comments) | Multi-label classifier, 27 emotions plus neutral | Discrete emotions expressed by the writer: **anger**; **disgust, which includes contempt** (as in the AI discourse project) | Mechanism: candidate mediator. Per-label accuracy is modest (anger and disgust F1 around .5) |
+| **GoEmotions** (SamLowe RoBERTa, trained on Reddit comments) | Multi-label classifier, 27 emotions plus neutral | Discrete emotions expressed by the writer: **anger**; **disgust, which includes contempt** (as in the AI discourse project) | Mechanism: candidate mediator. Per-label accuracy is modest on its own benchmark (anger and disgust F1 around .5), and in the AI project it agreed poorly with hand coding (kappa 0.08, macro-F1 0.15; the LLM prompt reached 0.48 on both). Treat as provisional: no mediation claims without an LLM-based or hand-checked emotion measure |
 | **Valence and arousal** (to choose: PERT-EmoPair, or the LLM approach from the AI discourse project) | Continuous ratings of positive–negative feeling and of activation | Affective tone and activation | Mechanism, alongside the discrete emotions |
 | **Detoxify** ('unbiased' variant, trained on Civil Comments with identity-bias mitigation) | Open toxicity classifier: toxicity, insult, threat, identity attack, obscenity | General toxicity as crowd raters judge it, the construct most prior work uses | Robustness and comparison with the literature |
 | **Conversation features** | Path length, number of speakers, depth, comment length, quoting | Structure of the exchange | Controls. In CGA, path length is matched by design (64% of pairs identical), and thread-level features drop out within pairs |
@@ -55,9 +55,10 @@ All models are conditional logits within pairs. Both paths in a pair come from t
 **Test 0: does CoPE itself treat political content differently?** CoPE score ~ political (DEBATE), on final comments and on all scored comments. This answers the "reproduce or mitigate" question. Without the own rubric there is no topic-neutral anchor, so a CoPE gap cannot yet be read as bias versus a real difference.
 
 **Test 1: is a path's final comment removed?** (moderators' threshold)
-- M1, base: removed ~ CoPE score × political.
+- M1, base: removed ~ CoPE score × political + comment length (log words).
 - M2: + path features (number of speakers; path length is matched by design).
 - M3: + emotions (anger, disgust/contempt, valence, arousal). Read as **mediation**: political content → anger or contempt → perceived incivility → removal. If the political coefficient shrinks, that is the mechanism showing, not a robustness failure.
+- **Length is a control in the removal models, not in the classifiers,** which score each text as it is. It is needed from M1 because it is related both to removal and to how likely a topic is to be tagged: in CGA, removed finals are longer (median 46 words vs 41), while on r/CMV many removals are short comments with no topic.
 - Report the threshold shift as an incivility-equivalent: β_political / β_CoPE.
 - Robustness: Detoxify in place of CoPE; each DEBATE hypothesis in turn.
 
@@ -105,7 +106,9 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 
 - **Where:** OSF Registries, **Secondary Data Preregistration** template (designed for existing datasets), in the same OSF project as the Study 1 preprint.
 - **When:** after the measures are fixed and before Study 3's classifier scores are linked to removals.
-- **Disclose:** the r/CMV data were downloaded and checked (counts, readability) but scores were not linked to removals; CGA results were seen first, as an exploratory test case.
+- **Disclose:** removal rates by keyword topic and category in the Study 3 data have been seen (Dec 2026), so the raw political gap is known. What has not been seen is any incivility score linked to removals. CGA results were seen first, as an exploratory test case.
+- **Untouched sample:** comments from Nov 2026 onwards, if the archive keeps updating, as a confirmatory check on data nobody has looked at. About 2,100 Rule 2 notices a month.
+- **In the paper:** Studies 1 and 2 are reported; Study 3 is the preregistered next step.
 - **Specify:** primary measures and hypotheses (H1 threshold, H2 concentration), models, sampling ratio, exclusions (other removals, unreadable removals, 2024-03), robustness checks, and exploratory analyses (direction, emotions as mediators).
 
 ## 9. Files in this repo
@@ -113,14 +116,14 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 - `8a_export_cga_texts.py`: builds the list of CGA comments to score (§4 "Texts") from the R pipeline's prepped files. Tested on those files.
 - `8b_run_benchmarks.py`: runs DEBATE, GoEmotions, Detoxify and self-hosted CoPE (vLLM); resumes where it stopped; logs model revisions and the hash of the policy or hypotheses. **Syntax- and dry-run-checked only.** Pilot with `--limit 200`; compare the CoPE prompt with Zentropi's Colab before a self-hosted run.
 - `config/benchmarks/cope_policy_cmv_rule2_v0.md`: the Rule 2 policy in Zentropi's four-part structure. To be grounded in prior work and checked against the 2017–2022 rule wording.
-- `config/benchmarks/debate_hypotheses_v0.csv`: three draft hypotheses, to refine after BERTopic.
+- `config/benchmarks/debate_hypotheses_v1.csv`: four hypotheses worded to §2 (v0 kept for reference).
 - `docs/incivility_codebook/` and `config/incivility/`: the own rubric, codebook v0 (parked).
 - `requirements-benchmarks.txt`: packages for 8a and 8b.
 - `measures/`: `cga_texts_v0.csv` (comment text, regenerable from 8a, gitignored) and `benchmarks_v0/*_scores.csv` (comment IDs and scores only, committed like the other shareable outputs).
 
 ## 10. Open decisions
 
-1. Exact definitions of issue-based vs explicitly political from the AI discourse papers (§2).
+1. ~~Exact definitions of political content~~: settled in §2 (22 Dec).
 2. BERTopic sample for main r/CMV: years, size, threads or comments.
 3. Valence and arousal: PERT-EmoPair or the AI-project LLM approach.
 4. Whether to also run one of Zentropi's sample policies (Harassment or Toxicity) beside our Rule 2 policy, to separate the policy's wording from the model.

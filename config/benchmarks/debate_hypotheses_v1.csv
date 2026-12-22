@@ -1,0 +1,5 @@
+hypothesis_id,hypothesis,construct,role,status
+overt_political,"This text is about politicians, political parties or elections.",Overtly political: the actors and contests of electoral politics (same definition as the AI drift research note),Main predictor (political lens),v1: check on the 200 validation comments
+international,"This text is about wars, international conflicts or relations between countries.",Nations and wars: the rest of category 1 in topic_categories_v1.md,Combined with overt_political to match category 1; also reported alone,v1: check on the 200 validation comments
+politicized_issue,"This text discusses a contested public policy or social issue.",Politicized: a matter of public policy or contested interests or identities (categories 2 and 3) whether or not political actors are named,Secondary predictor; moderator,v1: check on the 200 validation comments
+partisan_cue,"This text refers to Democrats, Republicans, liberals or conservatives.",Partisan cue: explicit reference to the two parties or the left-right camps,Partisan lens (secondary),v1: unchanged from v0
