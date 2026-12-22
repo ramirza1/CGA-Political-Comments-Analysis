@@ -1,12 +1,15 @@
-"""9b_keyword_topics.py: tag comments and threads with keyword topics (config/topics/topic_keywords_v0.csv).
+"""9b_keyword_topics.py: tag comments and threads with keyword topics (config/topics/topic_keywords_v1.csv).
 
-The dictionary turns the inductive BERTopic topics into keyword topics: 26 topics, each in one category of
-docs/topic_categories_v1.md. A text can carry several topics.
+The dictionary turns the inductive BERTopic topics into keyword topics: 29 topics, each in one category of
+docs/topic_categories_v1.md (dictionary notes: docs/keyword_topics_v1.md). A text can carry several topics.
 
 Matching, on 5c's cleaned text (quoted lines, links and markup removed), lower-cased, whole words only:
   - a topic is tagged if any of its `strong` terms appears, or at least two different `weak` terms do;
   - weak terms are words that are ambiguous alone (vote, party, race, black, game, god) or that double as insults
-    (racist, nazi, sexist), so that a topic is not tagged on an insult alone.
+    (racist, nazi, sexist), so that a topic is not tagged on an insult alone;
+  - a topic's `ignore` phrases are blanked out before its terms are matched ("dating back", "bad actors");
+  - a topic with a `fold_into` row is dropped from texts that also carry the topic named there, unless one of its
+    `keep` terms appears (extremism folds into Israel-Palestine, except domestic extremism).
 
 Units:
   - r/CMV (--cmv-dir): every human, readable comment in the window, and every thread (title and post text).
@@ -19,8 +22,8 @@ Writes:
   measures/local/check_keyword_precision.csv     10 random tagged comments per topic, with the terms matched (text)
   measures/local/check_keyword_recall_texts.csv  100 random comments to code by hand, without our topics (text)
   measures/local/check_keyword_recall_key.csv    our topics for those 100, to compare once you have coded them
-  measures/topics_keywords_cga_comments_v0.csv   comment_id, topics (IDs only; committed)
-  measures/topics_keywords_cga_threads_v0.csv    post_id, topics (IDs only; committed)
+  measures/topics_keywords_cga_comments_v1.csv   comment_id, topics (IDs only; committed)
+  measures/topics_keywords_cga_threads_v1.csv    post_id, topics (IDs only; committed)
   measures/local/topic_bits.json                 which bit is which topic, and the dictionary's hash
 
 Usage (from the repo root):
@@ -48,7 +51,7 @@ import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
 REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
-KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v0.csv"
+KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v1.csv"
 GONE = {"[removed]", "[deleted]", ""}
 BOT_AUTHORS = ["AutoModerator", "DeltaBot", "CMVModBot"]
 TITLE_PREFIX_RE = re.compile(r"^\s*(?:cmv|change my view)\s*[:\-]\s*", re.IGNORECASE)
@@ -63,43 +66,58 @@ def load_5c():
     return mod
 
 
+TIERS = {"strong", "weak", "ignore", "fold_into", "keep"}
+
+
 class Matcher:
     def __init__(self, path: Path):
         kw = pd.read_csv(path, dtype=str, keep_default_na=False)
+        if set(kw["tier"]) - TIERS:
+            raise SystemExit(f"Unknown tiers in {path}: {sorted(set(kw['tier']) - TIERS)}")
         self.hash = hashlib.md5(path.read_bytes()).hexdigest()[:10]
         self.info = kw.drop_duplicates("topic_id")[["topic_id", "topic", "category", "category_rank"]].reset_index(drop=True)
         if len(self.info) > 31:
             raise SystemExit("At most 31 topics fit in the topic bits.")
         self.topics = self.info["topic_id"].tolist()
-        self.strong, self.weak, self.weak_terms, self.all_terms = [], [], [], []
-        for t in self.topics:
-            s = kw.loc[(kw.topic_id == t) & (kw.tier == "strong"), "term"].tolist()
-            w = kw.loc[(kw.topic_id == t) & (kw.tier == "weak"), "term"].tolist()
-            self.strong.append(r"\b(?:" + "|".join(s) + r")\b" if s else None)
-            self.weak.append(r"\b(?:" + "|".join(w) + r")\b" if w else None)
-            self.weak_terms.append([re.compile(r"\b(?:" + x + r")\b") for x in w])
-            self.all_terms.append([(x, "strong", re.compile(r"\b(?:" + x + r")\b")) for x in s] +
-                                  [(x, "weak", re.compile(r"\b(?:" + x + r")\b")) for x in w])
+        self.strong, self.weak, self.ignore, self.keep, self.weak_terms, self.all_terms = [], [], [], [], [], []
+        self.folds = []  # (topic, topic it folds into), as positions
+        for i, t in enumerate(self.topics):
+            g = {k: kw.loc[(kw.topic_id == t) & (kw.tier == k), "term"].tolist() for k in TIERS}
+            for name in ("strong", "weak", "ignore", "keep"):
+                getattr(self, name).append(r"\b(?:" + "|".join(g[name]) + r")\b" if g[name] else None)
+            self.weak_terms.append([re.compile(r"\b(?:" + x + r")\b") for x in g["weak"]])
+            self.all_terms.append([(x, k, re.compile(r"\b(?:" + x + r")\b")) for k in ("strong", "weak") for x in g[k]])
+            self.folds += [(i, self.topics.index(x)) for x in g["fold_into"]]
 
     def bits(self, texts: list[str]) -> np.ndarray:
         """texts: cleaned, lower-cased. Returns one int per text, bit i set if topic i is tagged."""
-        arr = pa.array(texts, pa.string())
+        full = pa.array(texts, pa.string())
         out = np.zeros(len(texts), dtype=np.int64)
         for i in range(len(self.topics)):
-            hit = (pc.match_substring_regex(arr, self.strong[i]).to_numpy(zero_copy_only=False)
+            arr = pc.replace_substring_regex(full, self.ignore[i], " ") if self.ignore[i] else full
+            hit = (pc.match_substring_regex(arr, self.strong[i]).to_numpy(zero_copy_only=False).copy()
                    if self.strong[i] else np.zeros(len(texts), bool))
             if self.weak[i]:
                 cnt = pc.count_substring_regex(arr, self.weak[i]).to_numpy(zero_copy_only=False)
                 for j in np.flatnonzero(~hit & (cnt >= 2)):
-                    if sum(1 for r in self.weak_terms[i] if r.search(texts[j])) >= 2:
+                    x = arr[int(j)].as_py()
+                    if sum(1 for r in self.weak_terms[i] if r.search(x)) >= 2:
                         hit[j] = True
             out |= hit.astype(np.int64) << i
+        tagged = out.copy()
+        for i, into in self.folds:
+            drop = (tagged >> i & 1).astype(bool) & (tagged >> into & 1).astype(bool)
+            if self.keep[i]:
+                drop &= ~pc.match_substring_regex(full, self.keep[i]).to_numpy(zero_copy_only=False)
+            out[drop] &= ~(np.int64(1) << i)
         return out
 
     def names(self, b: int) -> str:
         return ";".join(t for i, t in enumerate(self.topics) if b >> i & 1)
 
     def matched(self, text: str, i: int) -> str:
+        if self.ignore[i]:
+            text = re.sub(self.ignore[i], " ", text)
         found = []
         for _, tier, r in self.all_terms[i]:
             hit = r.search(text)
@@ -228,8 +246,8 @@ def run_cga(args, m: Matcher, c5) -> None:
                         "words": [len(x.split()) for x in texts]})
     meas = REPO / "measures"
     meas.mkdir(exist_ok=True)
-    out.to_csv(meas / "topics_keywords_cga_comments_v0.csv", index=False)
-    print(f"  {len(out):,} CGA comments -> {meas / 'topics_keywords_cga_comments_v0.csv'}")
+    out.to_csv(meas / "topics_keywords_cga_comments_v1.csv", index=False)
+    print(f"  {len(out):,} CGA comments -> {meas / 'topics_keywords_cga_comments_v1.csv'}")
 
     conv = pyreadr.read_r(prepped / "conversations.rds")[None]
     posts = sorted(conv.loc[conv["has_post_id"].astype(bool), "post_id"].dropna().astype(str).unique())
@@ -253,8 +271,8 @@ def run_cga(args, m: Matcher, c5) -> None:
     tb = m.bits([prep(c5, x) for x in src["text"]])
     src["topics"] = [m.names(int(b)) for b in tb]
     src["n_topics"] = [bin(int(b)).count("1") for b in tb]
-    src[["post_id", "topics", "n_topics", "text_source"]].to_csv(meas / "topics_keywords_cga_threads_v0.csv", index=False)
-    print(f"  {len(src):,} CGA threads -> {meas / 'topics_keywords_cga_threads_v0.csv'} "
+    src[["post_id", "topics", "n_topics", "text_source"]].to_csv(meas / "topics_keywords_cga_threads_v1.csv", index=False)
+    print(f"  {len(src):,} CGA threads -> {meas / 'topics_keywords_cga_threads_v1.csv'} "
           f"(text from: {src['text_source'].value_counts().to_dict()})")
 
 

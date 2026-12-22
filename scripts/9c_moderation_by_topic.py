@@ -37,7 +37,7 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
-KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v0.csv"
+KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v1.csv"
 NO_TOPIC = "No topic"
 ANY_CAT = "Any category"
 # One colour per category across every chart (Okabe-Ito); position or a direct label always names it too.
@@ -122,7 +122,15 @@ def save(fig, path: Path) -> None:
 
 
 # --------------------------------------------------------------------------- charts (drawn from the saved tables)
-KEY = "Topics: 26 keyword topics (config/topics/topic_keywords_v0.csv), grouped into 6 categories (docs/topic_categories_v1.md). "
+def set_key(info: pd.DataFrame, cats: list[str], path: Path) -> None:
+    """First sentence of every footnote; follows the dictionary in use."""
+    global KEY, N_TOPICS
+    N_TOPICS = len(info)
+    KEY = (f"Topics: {N_TOPICS} keyword topics (config/topics/{path.name}), grouped into {len(cats)} categories "
+           "(docs/topic_categories_v1.md). ")
+
+
+KEY, N_TOPICS = "", 0
 
 
 def chart_topics_per_text(desc: Path, figs: Path) -> None:
@@ -338,7 +346,7 @@ def draw_charts(desc: Path, figs: Path, start: str, end: str, cmv: bool, cga: bo
         chart_shares(s9t[s9t["label"] != NO_TOPIC].head(10), figs / "9_share_of_removals_topics.png",
                      "The 10 topics with the most Rule 2 removals: share of removals against share of comments",
                      lambda r: CAT_COLOURS.get(r["category"], "#666666"),
-                     share_note + notopic + "All 26 topics: 9_share_of_removals_topics.csv.")
+                     share_note + notopic + f"All {N_TOPICS} topics: 9_share_of_removals_topics.csv.")
         s9c = pd.read_csv(desc / "9_share_of_removals_categories.csv").rename(columns={"category": "label"})
         s9c = s9c[~s9c["label"].isin([ANY_CAT])]
         nc = s9c[s9c["label"] == NO_TOPIC].iloc[0]
@@ -482,8 +490,8 @@ def run_cga(args, info, cats, desc: Path, rows_n: list, rows_13: list) -> None:
     import pyreadr
     meas = REPO / "measures"
     topics = info["topic_id"].tolist()
-    ct = pd.read_csv(meas / "topics_keywords_cga_comments_v0.csv", dtype={"comment_id": str})
-    tt = pd.read_csv(meas / "topics_keywords_cga_threads_v0.csv", dtype={"post_id": str})
+    ct = pd.read_csv(meas / "topics_keywords_cga_comments_v1.csv", dtype={"comment_id": str})
+    tt = pd.read_csv(meas / "topics_keywords_cga_threads_v1.csv", dtype={"post_id": str})
     prepped = Path(args.prepped)
     text = pyreadr.read_r(prepped / "comments_text_clean.rds")[None][["comment_id", "conversation_id", "pair_key", "thread_depth"]]
     enr = pyreadr.read_r(prepped / "comments_enriched.rds")[None][["comment_id", "is_removed_comment", "post_id", "has_post_id"]]
@@ -552,6 +560,7 @@ def main() -> None:
     args = ap.parse_args()
 
     info, cats, _ = load_info(Path(args.keywords))
+    set_key(info, cats, Path(args.keywords))
     desc = REPO / "descriptive_results" / "moderation_by_topic"
     figs = REPO / "graphical_output" / "moderation_by_topic"
     desc.mkdir(parents=True, exist_ok=True)
