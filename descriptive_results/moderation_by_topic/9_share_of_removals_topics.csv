@@ -1,28 +1,31 @@
 topic,category,comments,rule2,pct_of_comments,pct_of_rule2,ratio
-No topic,No topic,3297788,30264,48.23,58.16,1.21
+No topic,No topic,3330829,30888,48.71,59.36,1.22
 "Elections, parties and politicians",Overtly political,900312,5844,13.17,11.23,0.85
-"International conflicts (Israel-Palestine, Russia-Ukraine, Iran)",Overtly political,529439,3943,7.74,7.58,0.98
+Israel-Palestine,Overtly political,434812,3453,6.36,6.64,1.04
 "Speech, news and social media","Speech, media and platforms",258598,2667,3.78,5.13,1.36
-Race and racism,Politicized identity,310309,2445,4.54,4.7,1.04
-"Feminism, sexual violence and consent",Politicized identity,212637,2257,3.11,4.34,1.4
+Race and racism,Politicized identity,310385,2446,4.54,4.7,1.04
 Nations and geopolitics,Overtly political,400143,2172,5.85,4.17,0.71
 "Economy, work and taxes",Policy contention,502460,2116,7.35,4.07,0.55
-Education,Non-political,234161,1574,3.42,3.02,0.88
-"Extremism, protest and political violence",Politicized identity,162375,1476,2.37,2.84,1.2
-Religion and theology,Cultural issue,294386,1390,4.31,2.67,0.62
-Policing and criminal justice,Politicized identity,212609,1253,3.11,2.41,0.77
+"Feminism, sexual violence and consent",Politicized identity,176897,1583,2.59,3.04,1.17
+Religion and theology,Cultural issue,301129,1436,4.4,2.76,0.63
+Education,Non-political,197372,1283,2.89,2.47,0.85
+Policing and criminal justice,Politicized identity,211456,1235,3.09,2.37,0.77
 Immigration,Politicized identity,175032,1108,2.56,2.13,0.83
+"Extremism, protest and political violence",Politicized identity,117496,1035,1.72,1.99,1.16
 Islam and Muslims,Politicized identity,135444,961,1.98,1.85,0.93
-Mental health and suicide,Cultural issue,109714,896,1.6,1.72,1.08
-Gender identity and LGBTQ,Politicized identity,130828,876,1.91,1.68,0.88
-Health and healthcare,Policy contention,156497,751,2.29,1.44,0.63
-Entertainment and media,Non-political,159296,649,2.33,1.25,0.54
-Dating and relationships,Cultural issue,139450,559,2.04,1.07,0.52
-Guns,Politicized identity,94777,524,1.39,1.01,0.73
+Gender identity and LGBTQ,Politicized identity,129607,867,1.9,1.67,0.88
+Health and healthcare,Policy contention,163442,799,2.39,1.54,0.64
+"Other international conflicts (Russia-Ukraine, Iran)",Overtly political,128115,735,1.87,1.41,0.75
+Mental health and suicide,Cultural issue,102268,733,1.5,1.41,0.94
+Entertainment and media,Non-political,142055,572,2.08,1.1,0.53
+Dating and relationships,Cultural issue,138720,554,2.03,1.06,0.52
+Guns,Politicized identity,92520,509,1.35,0.98,0.73
 Technology and AI,Policy contention,93137,484,1.36,0.93,0.68
 Abortion,Politicized identity,112265,457,1.64,0.88,0.54
 Sport,Non-political,60114,284,0.88,0.55,0.62
-Driving and transport,Policy contention,79546,267,1.16,0.51,0.44
-Drugs and alcohol,Policy contention,53170,192,0.78,0.37,0.47
+Driving and transport,Policy contention,55731,192,0.82,0.37,0.45
+Drugs and alcohol,Policy contention,52182,189,0.76,0.36,0.47
 Animals and diet,Cultural issue,43048,169,0.63,0.32,0.51
 Climate and energy,Policy contention,40438,143,0.59,0.27,0.46
+Local politics,Policy contention,21200,81,0.31,0.16,0.52
+Other policy and regulation,Policy contention,21438,56,0.31,0.11,0.35
