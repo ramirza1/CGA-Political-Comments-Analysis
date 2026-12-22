@@ -1,0 +1,92 @@
+quarter,category,comments,rule2,rule2_pct,pct_of_quarter_rule2_tags
+2023Q4,Overtly political,71912,440,0.61,13.8
+2023Q4,Politicized identity,61056,403,0.66,12.6
+2023Q4,Policy contention,43136,142,0.33,4.4
+2023Q4,Cultural issue,32459,164,0.51,5.1
+2023Q4,Non-political,26750,110,0.41,3.4
+2023Q4,"Speech, media and platforms",12896,120,0.93,3.8
+2023Q4,No topic,195606,1814,0.93,56.8
+2024Q1,Overtly political,109029,723,0.66,13.9
+2024Q1,Politicized identity,103325,738,0.71,14.2
+2024Q1,Policy contention,68122,239,0.35,4.6
+2024Q1,Cultural issue,56011,284,0.51,5.5
+2024Q1,Non-political,37818,183,0.48,3.5
+2024Q1,"Speech, media and platforms",20235,206,1.02,4.0
+2024Q1,No topic,304982,2815,0.92,54.3
+2024Q2,Overtly political,114686,682,0.59,14.9
+2024Q2,Politicized identity,100289,627,0.63,13.7
+2024Q2,Policy contention,60386,221,0.37,4.8
+2024Q2,Cultural issue,51961,215,0.41,4.7
+2024Q2,Non-political,35221,145,0.41,3.2
+2024Q2,"Speech, media and platforms",19350,194,1.0,4.2
+2024Q2,No topic,291219,2506,0.86,54.6
+2024Q3,Overtly political,144600,841,0.58,17.7
+2024Q3,Politicized identity,112747,631,0.56,13.3
+2024Q3,Policy contention,67357,254,0.38,5.3
+2024Q3,Cultural issue,48657,211,0.43,4.4
+2024Q3,Non-political,35044,195,0.56,4.1
+2024Q3,"Speech, media and platforms",20510,187,0.91,3.9
+2024Q3,No topic,286818,2433,0.85,51.2
+2024Q4,Overtly political,126280,760,0.6,18.3
+2024Q4,Politicized identity,97781,486,0.5,11.7
+2024Q4,Policy contention,72543,292,0.4,7.0
+2024Q4,Cultural issue,43857,158,0.36,3.8
+2024Q4,Non-political,27989,141,0.5,3.4
+2024Q4,"Speech, media and platforms",21337,188,0.88,4.5
+2024Q4,No topic,263964,2128,0.81,51.2
+2025Q1,Overtly political,196889,1332,0.68,19.6
+2025Q1,Politicized identity,115102,804,0.7,11.8
+2025Q1,Policy contention,98080,465,0.47,6.8
+2025Q1,Cultural issue,42954,207,0.48,3.0
+2025Q1,Non-political,35186,224,0.64,3.3
+2025Q1,"Speech, media and platforms",36261,387,1.07,5.7
+2025Q1,No topic,327161,3374,1.03,49.7
+2025Q2,Overtly political,197498,1329,0.67,18.2
+2025Q2,Politicized identity,144061,1001,0.69,13.7
+2025Q2,Policy contention,93330,403,0.43,5.5
+2025Q2,Cultural issue,61537,361,0.59,5.0
+2025Q2,Non-political,41547,225,0.54,3.1
+2025Q2,"Speech, media and platforms",29809,306,1.03,4.2
+2025Q2,No topic,361542,3664,1.01,50.3
+2025Q3,Overtly political,190180,1487,0.78,19.1
+2025Q3,Politicized identity,141639,1105,0.78,14.2
+2025Q3,Policy contention,92317,513,0.56,6.6
+2025Q3,Cultural issue,64790,370,0.57,4.7
+2025Q3,Non-political,38793,270,0.7,3.5
+2025Q3,"Speech, media and platforms",31980,376,1.18,4.8
+2025Q3,No topic,355405,3670,1.03,47.1
+2025Q4,Overtly political,142835,980,0.69,17.5
+2025Q4,Politicized identity,113924,876,0.77,15.6
+2025Q4,Policy contention,83085,387,0.47,6.9
+2025Q4,Cultural issue,55108,292,0.53,5.2
+2025Q4,Non-political,31775,168,0.53,3.0
+2025Q4,"Speech, media and platforms",22504,232,1.03,4.1
+2025Q4,No topic,293355,2669,0.91,47.6
+2026Q1,Overtly political,108005,663,0.61,15.8
+2026Q1,Politicized identity,86887,582,0.67,13.9
+2026Q1,Policy contention,59707,249,0.42,5.9
+2026Q1,Cultural issue,36556,189,0.52,4.5
+2026Q1,Non-political,25992,168,0.65,4.0
+2026Q1,"Speech, media and platforms",16587,182,1.1,4.3
+2026Q1,No topic,240088,2167,0.9,51.6
+2026Q2,Overtly political,76574,571,0.75,14.5
+2026Q2,Politicized identity,67158,541,0.81,13.7
+2026Q2,Policy contention,51038,256,0.5,6.5
+2026Q2,Cultural issue,38009,184,0.48,4.7
+2026Q2,Non-political,22350,130,0.58,3.3
+2026Q2,"Speech, media and platforms",14503,175,1.21,4.4
+2026Q2,No topic,223605,2084,0.93,52.9
+2026Q3,Overtly political,52364,314,0.6,12.6
+2026Q3,Politicized identity,45697,316,0.69,12.7
+2026Q3,Policy contention,39194,172,0.44,6.9
+2026Q3,Cultural issue,27636,152,0.55,6.1
+2026Q3,Non-political,18094,90,0.5,3.6
+2026Q3,"Speech, media and platforms",10370,101,0.97,4.1
+2026Q3,No topic,151382,1348,0.89,54.1
+2026Q4,Overtly political,12647,41,0.32,11.3
+2026Q4,Politicized identity,11089,39,0.35,10.8
+2026Q4,Policy contention,7424,22,0.3,6.1
+2026Q4,Cultural issue,5155,15,0.29,4.1
+2026Q4,Non-political,4120,16,0.39,4.4
+2026Q4,"Speech, media and platforms",2256,13,0.58,3.6
+2026Q4,No topic,35702,216,0.61,59.7

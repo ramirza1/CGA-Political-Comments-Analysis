@@ -16,7 +16,7 @@ Writes:
   measures/local/check_rule2_notices_wave_2.csv       100 random Rule 2 removals whose text is readable, with the
                                                        notice, for a hand check (text, usernames replaced by [user];
                                                        local only). Never overwritten: it may hold hand codes.
-  descriptive_results/moderation_by_topic/5_monthly_counts.csv
+  descriptive_results/cmv_removals/latest/5_monthly_counts.csv  (and runs/<id>/; see results_io.py)
 
 Usage (from the repo root):
   python scripts/9a_cmv_removal_table.py --cmv-dir C:/Users/rmirza/Documents/RedditArchive/derived/changemyview
@@ -34,6 +34,8 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.dataset as ds
+
+import results_io
 
 REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
 BOT_AUTHORS = ["AutoModerator", "DeltaBot", "CMVModBot"]
@@ -67,7 +69,7 @@ def main() -> None:
     ap.add_argument("--start", default="2023-11", help="first month (YYYY-MM)")
     ap.add_argument("--end", default="2026-10", help="last month (YYYY-MM), inclusive")
     ap.add_argument("--local", default=str(REPO / "measures" / "local"), help="gitignored output folder")
-    ap.add_argument("--desc", default=str(REPO / "descriptive_results" / "moderation_by_topic"))
+    ap.add_argument("--label", default="", help="short label for this run's results folder")
     ap.add_argument("--notice-sample", type=int, default=100)
     ap.add_argument("--seed", type=int, default=43, help="42 drew wave 1; a new seed avoids re-checking its comments")
     args = ap.parse_args()
@@ -75,9 +77,8 @@ def main() -> None:
     t0, t1 = month_start(args.start), next_month(month_start(args.end))
     t_notice = t1 + timedelta(days=31)
     lo, hi, hi_n = int(t0.timestamp()), int(t1.timestamp()), int(t_notice.timestamp())
-    local, desc = Path(args.local), Path(args.desc)
+    local = Path(args.local)
     local.mkdir(parents=True, exist_ok=True)
-    desc.mkdir(parents=True, exist_ok=True)
 
     d = ds.dataset(Path(args.cmv_dir) / "comments", format="parquet", partitioning="hive")
     years = [str(y) for y in range(t0.year, t_notice.year + 1)]
@@ -152,7 +153,8 @@ def main() -> None:
     m = m.reset_index()
     tot = m.drop(columns=["month", "rule2_rate"]).sum()
     m = pd.concat([m, pd.DataFrame([{"month": "all", **tot, "rule2_rate": round(tot["rule2"] / tot["comments"], 4)}])])
-    m.to_csv(desc / "5_monthly_counts.csv", index=False)
+    run = results_io.Run("cmv_removals", args.label)
+    m.to_csv(run.tables / "5_monthly_counts.csv", index=False)
 
     # notice check sample: one notice per removed comment, readable comments only
     check = local / "check_rule2_notices_wave_2.csv"
@@ -179,7 +181,7 @@ def main() -> None:
     print(c["group"].value_counts().to_string())
     print(f"readable: {c['readable'].mean():.1%} of all; {c.loc[c['group'].eq('rule2'), 'readable'].mean():.1%} of rule2")
     print(f"Rule 2 notices found: {len(nt):,} ({nt['comment_id'].nunique():,} comments)")
-    print(f"Monthly counts -> {desc / '5_monthly_counts.csv'}")
+    run.finish(window=[args.start, args.end], comments=len(c), rule2_notices=len(nt))
 
 
 if __name__ == "__main__":
