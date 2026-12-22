@@ -30,6 +30,29 @@ The AI papers use two terms, defined through topics: **overtly political** disco
 
 Hypotheses: `config/benchmarks/debate_hypotheses_v1.csv`. "Government" was dropped from the main one: it pulls in any mention of the state.
 
+### Main predictor: type of politicization (22 Dec, before any test result)
+
+The question is which *type* of politicization goes with removal, not only whether a comment is political. Types, with **non-political as the reference**:
+
+| Type | What it covers | CGA final comments (keywords, approximate) |
+|---|---|---|
+| Partisan | Names a party, a political camp (liberals, conservatives, left- or right-wing) or a national politician | 1,534 |
+| Elections and institutions | Voting, Congress, courts, "politicians" in general, with no side named | 533 |
+| International | Nations, wars, Israel-Palestine, with no side in US politics named | 734 |
+| Politicized identity | Category 2 | |
+| Policy | Category 3 | |
+| Cultural | Category 4 | |
+| Non-political | Category 5 | |
+
+- A comment takes the first type in this order that fits, so partisan comments on immigration count as partisan. Robustness: let comments carry several types.
+- Partisan and the two types below it were one category before ("overtly political"). Splitting them matters: almost half of that category's final comments (1,267 of 2,682) name no party, camp or politician.
+- Speech, and comments with no topic, are kept as separate groups. "No topic" is not "non-political".
+- The two-way overtly political contrast (above) is still reported.
+
+**Partisan vs non-political** is the closest match to Study 1.
+- **CGA: exploratory.** About 1,030 pairs have exactly one partisan final comment, enough to detect roughly 19% higher odds of removal against *any* other comment (80% power, before controls). Against a clearly non-political comment there are only a handful of pairs, since both come from the same thread.
+- **Study 3: the real test** (§5).
+
 ## 3. Measurement instruments
 
 | Instrument | Description | Construct measured | Role and status |
@@ -131,6 +154,10 @@ All models are conditional logits within pairs. Both paths in a pair come from t
 - Comment level, no matched pairs: all readable Rule 2 removals (~50k) plus a random sample of non-removed comments, weighted back.
 - **Thread fixed effects:** comments still sit within threads that differ in topic, visibility and moderator attention; comment-level political content varies within threads.
 - Replicate Tests 0–2. Test 2 uses top-level comments and whether their subtree contains a Rule 2 removal.
+- **Partisan vs non-political.** Sample enough non-political comments for a proper baseline (stratified, weighted back). The two rarely share a thread, so thread fixed effects cannot make this comparison: match or adjust on month, thread size and age, depth and comment length, and report it as weaker than the within-thread results.
+- **Partisan direction (exploratory).** Which side a comment is about, and whether it criticizes or supports it: anti-Democrat, anti-Republican, pro-Democrat, pro-Republican, or both/unclear. Keywords and DEBATE's partisan cue show only that a side is named, so this needs its own classification, hand-checked. Expect far more criticism than support.
+  - Compare removal of anti-Democrat and anti-Republican comments at the same incivility. A raw difference could come from one side's critics being ruder, or from who reports what.
+  - This is not Study 1's alignment test: moderators' politics are unknown.
 - Before modelling: the ~100-notice precision check of the "rule 2" match, the removal groups, and the unreadability check.
 
 ## 6. Using CoPE with care
