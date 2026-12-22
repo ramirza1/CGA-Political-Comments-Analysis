@@ -6,7 +6,7 @@ ratings is a difference between standards.
 
 Stops unless both rating passes are complete, so that nothing about the scores is seen while rating.
 
-Writes text-free tables to descriptive_results/validation_cga/:
+Writes text-free tables to descriptive_results/validation_cga/latest/ (and runs/<id>/; see results_io.py):
   1_ratings_by_cell.csv        ratings by pass, political content and removal
   2_measure_by_rating.csv      each measure's mean score at each rating, political and non-political
   3_political_gap.csv          each measure's political minus non-political score at the same hand rating, in standard
@@ -71,7 +71,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--local", default=str(REPO / "measures" / "local"))
     ap.add_argument("--scores", help="folder with 8b's scores of the 200 (default: <local>/validation_scores)")
-    ap.add_argument("--out", default=str(REPO / "descriptive_results" / "validation_cga"))
+    ap.add_argument("--out", help="write here instead of a dated results folder")
+    ap.add_argument("--label", default="", help="short label for this run's results folder")
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
@@ -97,7 +98,9 @@ def main() -> None:
         d[name] = (d[name] - d[name].mean()) / d[name].std()
         measures[name] = d[name]
 
-    out = Path(args.out)
+    import results_io
+    run = None if args.out else results_io.Run("validation_cga", args.label)
+    out = Path(args.out) if args.out else run.tables
     out.mkdir(parents=True, exist_ok=True)
     back = {v: k for k, v in SCALE.items()}
     pol_lab = d["political"].map({1: "political", 0: "not political"})
@@ -143,7 +146,11 @@ def main() -> None:
     if p.exists():
         b = pd.read_csv(p).drop_duplicates("comment_id").set_index("comment_id")
         d.join(b).groupby("group")[list(b.columns)].mean().round(3).to_csv(out / "6_debate_by_group.csv")
-    print(f"Tables -> {out}")
+    if run:
+        run.finish(inputs={"pass1": local / "validation_cga_pass1_alone.csv", "pass2": local / "validation_cga_pass2_with_parent.csv"},
+                   measures=list(measures))
+    else:
+        print(f"Tables -> {out}")
 
 
 if __name__ == "__main__":

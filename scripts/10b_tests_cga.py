@@ -18,7 +18,7 @@ BLINDING. The script stops until both hand-rating passes are complete (8c, 8d). 
 removed label at random within pairs and scrambles scores and types across comments, so the whole pipeline runs and
 every true effect is zero. Shuffled output goes to a separate, gitignored folder.
 
-Writes text-free tables to descriptive_results/tests_cga/: 0_test0.csv, 1_test1.csv, 2_test2.csv, sample_sizes.csv
+Writes text-free tables to descriptive_results/tests_cga/latest/ (and runs/<id>/; see results_io.py): 0_test0.csv, 1_test1.csv, 2_test2.csv, sample_sizes.csv
 
 Usage (from the repo root, after 10a and 8b):
   python scripts/10b_tests_cga.py --shuffle
@@ -35,6 +35,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pyreadr
+
+import results_io
 
 REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
 REF = "nonpolitical"
@@ -226,7 +228,8 @@ def main() -> None:
     ap.add_argument("--prepped", default=str(REPO / "prepped_data_anonymized"))
     ap.add_argument("--types", default=str(REPO / "measures" / "politicization_types_cga_v1.csv"))
     ap.add_argument("--scores", default=str(REPO / "measures" / "benchmarks_v1"))
-    ap.add_argument("--out")
+    ap.add_argument("--out", help="write here instead of a dated results folder")
+    ap.add_argument("--label", default="", help="short label for this run's results folder")
     ap.add_argument("--shuffle", action="store_true", help="scramble outcomes, scores and types: a test run with no results in it")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
@@ -234,8 +237,12 @@ def main() -> None:
         raise SystemExit("Hand ratings are not finished, so results stay closed. Use --shuffle to test the pipeline.")
     if not Path(args.types).exists():
         raise SystemExit("Run 10a first.")
-    out = Path(args.out) if args.out else (REPO / "measures" / "local" / "tests_cga_shuffled" if args.shuffle
-                                           else REPO / "descriptive_results" / "tests_cga")
+    run = None
+    if args.out or args.shuffle:
+        out = Path(args.out) if args.out else REPO / "measures" / "local" / "tests_cga_shuffled"
+    else:
+        run = results_io.Run("tests_cga", args.label)
+        out = run.tables
     out.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(args.seed)
 
@@ -260,7 +267,11 @@ def main() -> None:
     pd.DataFrame(sizes).to_csv(out / "sample_sizes.csv", index=False)
     if t0:
         pd.DataFrame(t0).round(4).to_csv(out / "0_test0.csv", index=False)
-    print(f"{'SHUFFLED (no results in here)' if args.shuffle else 'Tables'} -> {out}")
+    if run:
+        run.finish(inputs={"types": args.types, **{f: Path(args.scores) / f"{f}_scores.csv" for f in
+                           ("detoxify", "cope", "goemotions", "debate") if (Path(args.scores) / f"{f}_scores.csv").exists()}})
+    else:
+        print(f"{'SHUFFLED (no results in here)' if args.shuffle else 'Tables'} -> {out}")
 
 
 if __name__ == "__main__":

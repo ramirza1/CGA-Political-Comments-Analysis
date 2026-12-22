@@ -1,0 +1,11 @@
+{
+  "run_id": "20261218_kwv0",
+  "script": "9c_moderation_by_topic.py",
+  "note": "moved here from before dated folders existed (22 Dec 2026)",
+  "inputs": {
+    "keywords": {
+      "file": "topic_keywords_v0.csv",
+      "md5": "679c5bdfaa"
+    }
+  }
+}

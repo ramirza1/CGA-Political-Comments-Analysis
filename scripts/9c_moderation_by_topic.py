@@ -2,9 +2,10 @@
 
 Reads 9a's removal table and 9b's keyword topics. A comment counts once in every topic (and category) it carries,
 so topic and category totals add up to more than the number of comments. "No topic" holds comments with none.
-Rates use readable comments only (topics need text); 5_monthly_counts.csv (9a) has the unreadable ones.
+Rates use readable comments only (topics need text); 9a's 5_monthly_counts.csv has the unreadable ones.
 
-Outputs (descriptive_results/moderation_by_topic/ and graphical_output/moderation_by_topic/):
+Outputs, in descriptive_results/moderation_by_topic/ and graphical_output/moderation_by_topic/. Each run is kept in
+runs/<id>/ and copied to latest/ (see results_io.py):
   1_topics_per_text.csv               how many topics each comment and thread carries (r/CMV and CGA)
   1_category_overlap.csv / .png       which categories occur together in the same comment
   7_rule2_rate_by_topic.csv           Rule 2 removal rate by topic: comment's own topics, comments of 20+ words,
@@ -35,6 +36,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+import results_io
 
 REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in scripts/)
 KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v1.csv"
@@ -232,7 +235,7 @@ def chart_rate_by_category(desc: Path, figs: Path, start: str, end: str) -> None
              "every category it carries. Left: categories found in the comment's own text. Right: categories found "
              "in its thread's title and post, so every comment in a thread shares them. Dashed line: the rate among "
              "comments with at least one category. No topic: no keyword topic found. Readable human comments only; "
-             "Rule 2 removals whose text was not archived are left out (5_monthly_counts.csv has them).")
+             "Rule 2 removals whose text was not archived are left out (cmv_removals/5_monthly_counts.csv has them).")
     save(fig, figs / "8_rule2_rate_by_category.png")
 
 
@@ -556,16 +559,21 @@ def main() -> None:
     ap.add_argument("--min-words", type=int, default=20, help="threshold for the 'longer comments' columns")
     ap.add_argument("--skip-cmv", action="store_true")
     ap.add_argument("--skip-cga", action="store_true")
-    ap.add_argument("--charts-only", action="store_true", help="redraw the charts from the saved tables (seconds)")
+    ap.add_argument("--charts-only", action="store_true", help="redraw the newest run's charts from its tables (seconds)")
+    ap.add_argument("--label", help="short label for the results folder (default: the dictionary version, e.g. kwv1)")
     args = ap.parse_args()
 
     info, cats, _ = load_info(Path(args.keywords))
     set_key(info, cats, Path(args.keywords))
-    desc = REPO / "descriptive_results" / "moderation_by_topic"
-    figs = REPO / "graphical_output" / "moderation_by_topic"
-    desc.mkdir(parents=True, exist_ok=True)
-    figs.mkdir(parents=True, exist_ok=True)
-    if not args.charts_only:
+    name = "moderation_by_topic"
+    if args.charts_only:
+        desc = REPO / "descriptive_results" / name / "latest"  # complete even after a partial run
+        figs = REPO / "graphical_output" / name / "runs" / results_io.latest_run(name).name
+        figs.mkdir(parents=True, exist_ok=True)
+    else:
+        label = args.label if args.label is not None else "kw" + Path(args.keywords).stem.rsplit("_", 1)[-1]
+        run = results_io.Run(name, label, figures=True)
+        desc, figs = run.tables, run.figures
         rows_n, rows_13 = [], []
         if not args.skip_cmv:
             run_cmv(args, info, cats, desc, figs, rows_n, rows_13)
@@ -574,7 +582,14 @@ def main() -> None:
         pd.DataFrame(rows_n).to_csv(desc / "1_topics_per_text.csv", index=False)
         pd.DataFrame(rows_13).to_csv(desc / "13_thread_vs_comment.csv", index=False)
     draw_charts(desc, figs, args.start, args.end, cmv=not args.skip_cmv, cga=not args.skip_cga)
-    print(f"Tables -> {desc}; charts -> {figs}")
+    if args.charts_only:
+        results_io.refresh(figs, figs.parent.parent / "latest", keep=True)
+        print(f"Charts of run {figs.name} redrawn -> {figs.parent.parent / 'latest'}")
+    else:
+        meas = REPO / "measures"
+        run.finish(inputs={"keywords": args.keywords, "cga_comment_topics": meas / "topics_keywords_cga_comments_v1.csv",
+                           "cga_thread_topics": meas / "topics_keywords_cga_threads_v1.csv"},
+                   partial=args.skip_cmv or args.skip_cga)
 
 
 if __name__ == "__main__":

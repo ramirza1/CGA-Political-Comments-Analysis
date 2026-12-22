@@ -82,6 +82,16 @@ All scripts are in `scripts/`. Run them from the project folder (where `CGA_CMV_
 
 `*/` stands for both `descriptive_results/` (CSV tables) and `graphical_output/` (PNG figures).
 
+**Results folders: `latest/` and `runs/`**
+
+From December 2026, the Python scripts `8d`, `9a`, `9c` and `10a` onwards keep every run (`scripts/results_io.py`):
+
+- `descriptive_results/<name>/latest/` and `graphical_output/<name>/latest/`: the newest run. Read results from here.
+- `.../runs/<date>_<label>/`: every run, never overwritten. `run_info.json` says which script, options and input versions made it. Add `--label` to name what changed.
+- `measures/` files are versioned by name (`_v1`), not by run.
+
+The R scripts (`1`-`7`) still write straight into their folders; git history has their older versions.
+
 **Dependencies between scripts**
 
 - `3b` does not depend on `3`.

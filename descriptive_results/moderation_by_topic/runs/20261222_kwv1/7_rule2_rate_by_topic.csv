@@ -1,0 +1,32 @@
+topic_id,topic,category,category_rank,comments,rule2,rule2_pct,comments_20plus_words,rule2_20plus_words,rule2_pct_20plus_words,by_thread_topic_comments,by_thread_topic_rule2,by_thread_topic_rule2_pct
+elections,"Elections, parties and politicians",Overtly political,1,900312,5844,0.65,796833,5169,0.65,2462022,21663,0.88
+nations,Nations and geopolitics,Overtly political,1,400143,2172,0.54,367378,2021,0.55,1375651,11599,0.84
+israel_palestine,Israel-Palestine,Overtly political,1,434812,3453,0.79,373125,2993,0.8,922667,9089,0.99
+conflicts,"Other international conflicts (Russia-Ukraine, Iran)",Overtly political,1,128115,735,0.57,116296,689,0.59,480474,4212,0.88
+immigration,Immigration,Politicized identity,2,175032,1108,0.63,160341,1044,0.65,639220,5847,0.91
+feminism,"Feminism, sexual violence and consent",Politicized identity,2,176897,1583,0.89,160995,1437,0.89,690764,6627,0.96
+lgbtq,Gender identity and LGBTQ,Politicized identity,2,129607,867,0.67,118077,770,0.65,509485,4673,0.92
+race,Race and racism,Politicized identity,2,310385,2446,0.79,283796,2197,0.77,1072278,10287,0.96
+abortion,Abortion,Politicized identity,2,112265,457,0.41,102166,439,0.43,336736,2343,0.7
+policing,Policing and criminal justice,Politicized identity,2,211456,1235,0.58,197119,1173,0.6,765732,6660,0.87
+guns,Guns,Politicized identity,2,92520,509,0.55,84296,472,0.56,267602,2039,0.76
+islam,Islam and Muslims,Politicized identity,2,135444,961,0.71,120401,844,0.7,458830,4030,0.88
+extremism,"Extremism, protest and political violence",Politicized identity,2,117496,1035,0.88,106577,921,0.86,505247,4881,0.97
+economy,"Economy, work and taxes",Policy contention,3,502460,2116,0.42,462586,1966,0.43,1584198,11355,0.72
+climate,Climate and energy,Policy contention,3,40438,143,0.35,38442,140,0.36,208444,1466,0.7
+technology,Technology and AI,Policy contention,3,93137,484,0.52,83560,409,0.49,269325,1434,0.53
+health,Health and healthcare,Policy contention,3,163442,799,0.49,153814,759,0.49,635783,4743,0.75
+drugs,Drugs and alcohol,Policy contention,3,52182,189,0.36,48133,172,0.36,169152,1117,0.66
+transport,Driving and transport,Policy contention,3,55731,192,0.34,53136,182,0.34,206611,1425,0.69
+local_politics,Local politics,Policy contention,3,21200,81,0.38,20050,76,0.38,79466,645,0.81
+regulation,Other policy and regulation,Policy contention,3,21438,56,0.26,20369,51,0.25,94721,603,0.64
+dating,Dating and relationships,Cultural issue,4,138720,554,0.4,132192,513,0.39,586957,4832,0.82
+mental_health,Mental health and suicide,Cultural issue,4,102268,733,0.72,95285,608,0.64,403308,2839,0.7
+religion,Religion and theology,Cultural issue,4,301129,1436,0.48,270105,1313,0.49,889536,6943,0.78
+animals,Animals and diet,Cultural issue,4,43048,169,0.39,39986,157,0.39,140188,938,0.67
+sport,Sport,Non-political,5,60114,284,0.47,55368,258,0.47,212346,1529,0.72
+entertainment,Entertainment and media,Non-political,5,142055,572,0.4,132919,542,0.41,583588,4069,0.7
+education,Education,Non-political,5,197372,1283,0.65,185436,1133,0.61,779466,5716,0.73
+speech_media,"Speech, news and social media","Speech, media and platforms",,258598,2667,1.03,229695,2270,0.99,1261738,11096,0.88
+none,No topic,No topic,,3330829,30888,0.93,1845366,13224,0.72,513120,2928,0.57
+all,All comments,,,6838019,52039,0.76,,,,,,

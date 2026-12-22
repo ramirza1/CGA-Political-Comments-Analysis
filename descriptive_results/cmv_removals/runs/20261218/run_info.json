@@ -1,0 +1,9 @@
+{
+  "run_id": "20261218",
+  "script": "9a_cmv_removal_table.py",
+  "note": "moved here from before dated folders existed (22 Dec 2026)",
+  "window": [
+    "2023-11",
+    "2026-10"
+  ]
+}
