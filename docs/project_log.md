@@ -15,6 +15,7 @@ Short dated entries: what was run or decided, what it found, and where the outpu
 - **Next step agreed:** an incivility measure checked on CGA before any test. 200 comments rated blind (`8c`), then Detoxify, GoEmotions and DEBATE on the laptop, the same 200 through CoPE on Zentropi's site, and a first pass at Tests 0 and 1 with Detoxify. If a classifier agrees less well on political comments, fix that before the full CoPE run or Study 3. The wave 2 Rule 2 notices are on hold.
 - **DEBATE hypotheses v1** (`config/benchmarks/debate_hypotheses_v1.csv`): overtly political and politicized, after the AI papers, plus international and partisan cue.
 - **Plan changes:** comment length is a control from the first model; GoEmotions is provisional; the preregistration of Study 3 must disclose that removal rates by topic have been seen.
+- **Noisy incivility control:** a classifier with purely random error still leaves some rudeness uncontrolled, which can look like moderator bias. Sources and an illustration: `docs/literature_notes.md`.
 - **For the classification stage:** consider coding topics as focal, invoked (frame or example) or mentioned in passing, with several focal topics allowed; use the submission's topic as context when a comment's own topic is unclear.
 - **For the write-up:** the paper studies *perceptions* of hostility, by moderators and by human or LLM raters, not whether removals are right. Insults aimed at third parties appear to fall outside Rule 2 (to review).
 - **Next:** rerun `9a`, `9b` and `9c` with v1, then the second hand check.
