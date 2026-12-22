@@ -189,6 +189,8 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 
 ## 8. Preregistration (Study 3, final step before linking)
 
+**Draft: `preregistration_study3_draft.md`** (22 Dec), with the gaps to fill after CGA marked.
+
 - **Where:** OSF Registries, **Secondary Data Preregistration** template (designed for existing datasets), in the same OSF project as the Study 1 preprint.
 - **When:** after the measures are fixed and before Study 3's classifier scores are linked to removals.
 - **Disclose:** removal rates by keyword topic and category in the Study 3 data have been seen (Dec 2026), so the raw political gap is known. What has not been seen is any incivility score linked to removals. CGA results were seen first, as an exploratory test case.
