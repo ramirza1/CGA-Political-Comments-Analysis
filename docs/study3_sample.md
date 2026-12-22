@@ -31,4 +31,4 @@ Which r/CMV comments are scored and modelled in Study 3. Script: `scripts/11a_st
 
 - Removed comments whose text was not archived (about a third) cannot be used. They are probably the fastest removals.
 - Depth is recorded only as top-level or reply.
-- "Partisan" means a side is *named*, not that one is taken (see `partisan_direction_codebook.md`).
+- "Partisan" means a side is *named*, not that one is taken (see `partisan_direction/codebook.md`).
