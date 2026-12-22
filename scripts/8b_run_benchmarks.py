@@ -12,17 +12,17 @@ Scores each text in the input CSV (columns: comment_id, text) with one or more o
 
 Each model writes <outdir>/<model>_scores.csv plus <model>_run.json (model id,
 revision, settings, hash of the policy or hypotheses, date, counts). Runs resume:
-comment_ids already scored are skipped.
+comment_ids already scored are skipped. Use a new --outdir when the policy or hypotheses change.
 
 Usage:
-  python scripts/8b_run_benchmarks.py --input measures/cga_texts_v0.csv --outdir measures/benchmarks_v0 \
-      --models goemotions detoxify debate [--limit 200] [--device mps]
+  python scripts/8b_run_benchmarks.py --input measures/cga_texts_v0.csv --outdir measures/benchmarks_v1 \
+      --models detoxify goemotions debate --roles final [--limit 200] [--device cuda|mps|cpu]
   python scripts/8b_run_benchmarks.py ... --models cope            # on a GPU machine with vLLM
   python scripts/8b_run_benchmarks.py ... --dry-run                # checks inputs and config only
 
 Needs: pandas; torch + transformers (debate, goemotions); detoxify; vllm (cope).
-STATUS: written 18 Dec 2026 without model access; the export step (8a) was tested,
-this script was only syntax- and dry-run-checked. Test on --limit 200 first.
+STATUS: detoxify, goemotions and debate ran on 200 comments on a Windows laptop's CPU, 22 Dec 2026 (3, 2 and
+33 minutes, before texts were sorted by length). cope has not been run.
 """
 import argparse
 import hashlib
@@ -82,8 +82,20 @@ def write_meta(outdir: Path, model: str, meta: dict) -> None:
 
 
 def batches(df: pd.DataFrame, size: int):
+    """Longest texts first, so that each batch holds texts of similar length and little is spent on padding.
+    Prints progress; time left is judged by words, not texts, since long texts take longer."""
+    words = df["text"].fillna("").str.split().str.len() + 10
+    df = df.loc[words.sort_values(ascending=False, kind="stable").index]
+    total, seen, t0, shown = float(words.sum()), 0.0, time.time(), 0.0
     for i in range(0, len(df), size):
-        yield df.iloc[i:i + size]
+        chunk = df.iloc[i:i + size]
+        yield chunk
+        seen += float(words.loc[chunk.index].sum())
+        if time.time() - shown > 30 or i + size >= len(df):
+            shown = time.time()
+            left = (shown - t0) * (total - seen) / seen / 60
+            print(f"\r   {min(i + size, len(df)):,}/{len(df):,} texts, about {left:,.0f} min left   ", end="", flush=True)
+    print()
 
 
 def model_revision(model) -> str | None:
@@ -116,7 +128,7 @@ def run_debate(df, outdir, args):
             with torch.no_grad():
                 probs = torch.softmax(model(**enc).logits.float(), dim=-1)[:, ent]
             res[f"debate_{h['hypothesis_id']}"] = probs.cpu().numpy().round(5)
-        n_trunc += sum(len(tok(t)["input_ids"]) > args.debate_max_len for t in texts)
+        n_trunc += sum(len(tok(t, verbose=False)["input_ids"]) > args.debate_max_len for t in texts)
         append(out_csv, pd.DataFrame(res))
     write_meta(outdir, "debate", {
         "model": args.debate_model, "revision": model_revision(model), "device": device,
@@ -218,6 +230,8 @@ def main() -> None:
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--models", nargs="+", choices=list(RUNNERS), required=True)
     ap.add_argument("--limit", type=int, help="score only the first N texts (pilot)")
+    ap.add_argument("--roles", nargs="+", choices=["final", "opener", "parent"],
+                    help="score only comments with these roles (needs 8a's roles column); final is what Test 1 uses")
     ap.add_argument("--device", help="cuda, mps or cpu (default: best available)")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--dry-run", action="store_true")
@@ -231,11 +245,15 @@ def main() -> None:
     ap.add_argument("--cope-max-len", type=int, default=16384)
     args = ap.parse_args()
 
-    df = pd.read_csv(args.input, usecols=lambda c: c in {"comment_id", "text"})
+    df = pd.read_csv(args.input, usecols=lambda c: c in {"comment_id", "text", "roles"})
     if not {"comment_id", "text"} <= set(df.columns):
         raise SystemExit("Input needs comment_id and text columns.")
     if df["comment_id"].duplicated().any():
         raise SystemExit("comment_id must be unique.")
+    if args.roles:
+        if "roles" not in df.columns:
+            raise SystemExit("--roles needs the roles column of 8a's output.")
+        df = df[[bool(set(str(x).split(";")) & set(args.roles)) for x in df["roles"]]]
     if args.limit:
         df = df.head(args.limit)
     hyps = pd.read_csv(args.hypotheses)
