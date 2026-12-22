@@ -44,7 +44,7 @@ Read them in that order. `10b` tells you if there is a gap; `10c` tells you whet
 
 **D. Partisan direction** (`partisan_direction/codebook.md`): confirm the five choices, code 150 by hand, then let the model code the rest.
 
-**E. Study 3** (`study3_sample.md`): draw the sample, preregister, then score and test. Do not join scores to the key before preregistering.
+**E. Study 3** (`study3_sample.md`): draw the sample, preregister (`preregistration_study3_draft.md`), then score and test. The analysis script for its models is not written yet. Do not join scores to the key before preregistering.
 
 ## How to read the main tables
 

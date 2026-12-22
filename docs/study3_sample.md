@@ -11,7 +11,9 @@ Which r/CMV comments are scored and modelled in Study 3. Script: `scripts/11a_st
 | Baseline controls | 4,000 not-removed comments per type (`--per-type`), spread over quarters | Partisan vs non-political, which rarely share a thread; also overall rates |
 
 - Expect about 140,000 texts to score. All cases are kept because removals are rare (0.76%); controls are a sample, and `weight` says how many comments each baseline control stands for.
-- **Sampling on the outcome is fine for the logit models:** it changes the intercept, not the coefficients. Thread controls go with thread fixed effects; baseline controls need `weight` for anything about overall rates.
+- **Weights differ by part.**
+  - **Thread controls: no weights.** They are a random draw within each thread, so with thread fixed effects the sampling changes only the thread's intercept.
+  - **Baseline controls: `weight` is required, also for the type coefficients.** Equal numbers were drawn per type, so an unweighted model would mistake the sampling for a difference between types. (Corrected 22 Dec: an earlier version said that weights mattered only for overall rates.)
 - Types are those of `10a`, by the same rules.
 - Controls are comments that were not removed. Those removed for other reasons, or deleted by their author, are left out; author deletion may hide some rude comments.
 
