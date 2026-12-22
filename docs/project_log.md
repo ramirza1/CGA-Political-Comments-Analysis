@@ -2,6 +2,17 @@
 
 Short dated entries: what was run or decided, what it found, and where the output is. Newest first. Add an entry whenever something is run, decided or dropped, so earlier work is easy to find again.
 
+## 22 Dec 2026
+
+- **Hand checks of keyword topics v0** (`docs/keywords_wave_1_review.md`), on the r/CMV samples from 9a and 9b.
+  - **Precision:** 71.9% over 260 tagged comments (10 per topic). This is a harsh standard: the matched topic had to be the comment's *focal* topic. Eleven topics are at 70% or below: lgbtq, islam, economy (70%); nations, policing, entertainment (60%); extremism, health (50%); climate (30%); education (20%); transport (10%). Most errors are topics invoked as a frame or mentioned in passing, which keywords cannot separate from focal ones.
+  - **Recall:** of 100 random comments, 84 fit an existing topic, 14 have no issue content and 2 are "other". Possible new topics: local politics; other policy and regulation (e.g. gambling). Possible keywords: circumcision, profiling.
+  - **Rule 2 notices:** of 100, 23 point to comments whose text is gone. Of the 77 that can be judged, I agree with 51 removals (66%) and disagree with 26. Civility ratings: civil 8, borderline civil 18, borderline uncivil 32, uncivil 19.
+- **Decided:** Israel-Palestine becomes its own topic, taking in extremism and speech that relate to it. Later recall checks sample only texts with no issue topic. Later notice samples leave out usernames and [removed] comments.
+- **For the classification stage:** consider coding topics as focal, invoked (frame or example) or mentioned in passing, with several focal topics allowed; use the submission's topic as context when a comment's own topic is unclear.
+- **For the write-up:** the paper studies *perceptions* of hostility, by moderators and by human or LLM raters, not whether removals are right. Insults aimed at third parties appear to fall outside Rule 2 (to review).
+- **Next:** keyword dictionary v1 and the changes to the check samples, then rerun `9b` and `9c`.
+
 ## 18 Dec 2026
 
 - **First real run of 9a-9c and 5d.** r/CMV Nov 2023 to Oct 2026: 6.9M human comments, 75,704 with a Rule 2 notice (68.7% readable); 6.8M readable comments and 52,039 readable Rule 2 removals in the topic tables. Outputs: `descriptive_results/moderation_by_topic/`, `graphical_output/moderation_by_topic/`. Stability (5d): mean ARI 0.71 (k = 20) and 0.73 (k = 15); per-topic bands added to `BERTopic_review.md`.
