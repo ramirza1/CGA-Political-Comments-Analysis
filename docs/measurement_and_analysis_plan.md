@@ -154,7 +154,7 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 - `config/benchmarks/debate_hypotheses_v1.csv`: four hypotheses worded to §2 (v0 kept for reference).
 - `docs/incivility_codebook/` and `config/incivility/`: the own rubric, codebook v0 (parked).
 - `requirements-benchmarks.txt`: packages for 8a and 8b.
-- `measures/`: `cga_texts_v0.csv` (comment text, regenerable from 8a, gitignored) and `benchmarks_v0/*_scores.csv` (comment IDs and scores only, committed like the other shareable outputs).
+- `measures/`: `cga_texts_v0.csv` (comment text, regenerable from 8a, gitignored) and `benchmarks_v1/*_scores.csv` (comment IDs and scores only, committed like the other shareable outputs).
 
 ## 10. Open decisions
 
