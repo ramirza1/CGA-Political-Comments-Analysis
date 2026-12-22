@@ -53,6 +53,8 @@ The question is which *type* of politicization goes with removal, not only wheth
 - **CGA: exploratory.** About 1,030 pairs have exactly one partisan final comment, enough to detect roughly 19% higher odds of removal against *any* other comment (80% power, before controls). Against a clearly non-political comment there are only a handful of pairs, since both come from the same thread.
 - **Study 3: the real test** (§5).
 
+**Power in CGA depends on the comparison.** Only 571 final comments are clearly non-political. With them as the reference, the partisan coefficient has a standard error of about 0.11 (simulated), so only about 36% higher odds of removal could be detected with 80% power. Each type is therefore also compared with all other comments (`M1 vs rest`), which has more power but a mixed comparison group. Report both; the first is the main one.
+
 ## 3. Measurement instruments
 
 | Instrument | Description | Construct measured | Role and status |
@@ -96,6 +98,7 @@ Comparing removals at the same score, the political gap is roughly:
 | Moderators | The outcome, so never used as a measure of rudeness |
 
 **Reading the results.** Run Tests 1 and 2 against each standard separately and report all of them.
+- **Hand ratings are an exception for now.** The 200 come from 200 different pairs, so no within-pair test can use them. They show whether Detoxify and CoPE differ from a human reader by political content (`8d`). When the hand-coded sample is extended, draw whole pairs, so that the tests can be run against it too.
 - **Same direction against every standard:** the strongest evidence this design can give of a moderation gap. A lean shared by all measures remains possible: Detoxify learned from human ratings, and CoPE is a language model.
 - **Depends on the standard:** a finding too, since what counts as uncivil then depends on who judges.
 - Never choose the standard after seeing which one gives a gap.
@@ -194,6 +197,9 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 - **Specify:** primary measures and hypotheses (H1 threshold, H2 concentration), models, sampling ratio, exclusions (other removals, unreadable removals, 2024-03), robustness checks, and exploratory analyses (direction, emotions as mediators).
 
 ## 9. Files in this repo
+
+- `10a_politicization_types.py`: type of politicization of every CGA comment (§2), from the keyword topics and `config/topics/partisan_terms_v1.csv`.
+- `10b_tests_cga.py`: Tests 0, 1 and 2 (§4) against every standard with scores. Closed until both hand-rating passes are done; `--shuffle` runs it on scrambled data. The estimator was checked against statsmodels and on planted effects.
 
 - `8a_export_cga_texts.py`: builds the list of CGA comments to score (§4 "Texts") from the R pipeline's prepped files. Tested on those files.
 - `8b_run_benchmarks.py`: runs DEBATE, GoEmotions, Detoxify and self-hosted CoPE (vLLM); resumes where it stopped; logs model revisions and the hash of the policy or hypotheses. Detoxify, GoEmotions and DEBATE run since 22 Dec; CoPE not yet: compare the CoPE prompt with Zentropi's Colab before a self-hosted run.

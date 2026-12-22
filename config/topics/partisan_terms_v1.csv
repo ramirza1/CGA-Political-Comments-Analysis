@@ -1,0 +1,4 @@
+kind,pattern,note
+party,democrats?|democratic party|dems|dnc|republicans?|gop|rnc|maga,US parties and their common names
+camp,liberals|conservatives|progressives|leftists?|rightists?|left[- ]?wing\w*|right[- ]?wing\w*|far[- ]left|far[- ]right|alt[- ]right|the left|libtards?,Plural or compound forms only: 'liberal' and 'conservative' alone are often not political; 'the right' is left out ('the right to')
+politician,trump\w*|biden\w*|kamala|obama\w*|hillary|clintons?|bernie|sanders|desantis|pelosi|mcconnell|aoc|ocasio-cortez|ted cruz|mitt romney|john mccain|elizabeth warren|jd vance|mike pence|newsom|reagan|(?:president|george|george w\.?|dubya) bush|bush administration,"National US figures, 2015-2026; surnames that are common words or names need a first name (bush, cruz, warren, pence)"
