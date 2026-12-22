@@ -56,6 +56,17 @@ Comments with no topic: 42.0% → 42.5%.
 - **Circumcision counts under both religion and health.** Debates about it are hard to separate from religion even when a comment gives only medical arguments.
 - **Other policy and regulation is on trial.** It is noisy ("gambling" is often a metaphor); the next precision check decides whether it stays.
 
+## Checks, wave 2
+
+Both files are written by `9b` to `measures/local/` (text, so local only), with a new random seed and the thread title for context. Existing check files are never overwritten.
+
+1. **Precision:** `check_keyword_precision_wave_2.csv`, 150 comments: 10 for each of the 11 topics at 70% or below in wave 1, plus Israel-Palestine, other conflicts, local politics, and other policy and regulation. In `fit`, write one of:
+   - **focal:** the comment is about this topic;
+   - **invoked:** the topic is used as a frame or example for another point;
+   - **passing:** mentioned in passing;
+   - **wrong sense:** the matched word means something else. Only these are keyword errors.
+2. **Missed topics:** `check_keyword_missed_wave_2.csv`, 100 comments of 20+ words that carry no topic. Write the topics each should have in `your_topics` and any term that would have caught it in `missing_keywords`. This finds gaps; it does not estimate overall recall.
+
 ## Limits
 
 Those of v0 still hold. In particular, keywords cannot tell a focal topic from one that is invoked or mentioned in passing; that is for the classification stage. Two different insult-like weak terms can still tag a topic together ("sexist incel").
