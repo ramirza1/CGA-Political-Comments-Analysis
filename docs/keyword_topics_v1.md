@@ -58,7 +58,7 @@ Comments with no topic: 42.0% → 42.5%.
 
 ## Checks, wave 2
 
-Both files are written by `9b` to `measures/local/` (text, so local only), with a new random seed and the thread title for context. Existing check files are never overwritten.
+The first two files are written by `9b`, the third by `9a`, to `measures/local/` (text, so local only), with a new random seed and the thread title for context. Existing check files are never overwritten.
 
 1. **Precision:** `check_keyword_precision_wave_2.csv`, 150 comments: 10 for each of the 11 topics at 70% or below in wave 1, plus Israel-Palestine, other conflicts, local politics, and other policy and regulation. In `fit`, write one of:
    - **focal:** the comment is about this topic;
@@ -66,6 +66,12 @@ Both files are written by `9b` to `measures/local/` (text, so local only), with 
    - **passing:** mentioned in passing;
    - **wrong sense:** the matched word means something else. Only these are keyword errors.
 2. **Missed topics:** `check_keyword_missed_wave_2.csv`, 100 comments of 20+ words that carry no topic. Write the topics each should have in `your_topics` and any term that would have caught it in `missing_keywords`. This finds gaps; it does not estimate overall recall.
+
+3. **Rule 2 notices:** `check_rule2_notices_wave_2.csv`, 100 removals with readable text; usernames are replaced by [user]. Columns to fill:
+   - `is_rule2_removal` (yes / no): does the notice really announce a Rule 2 removal?
+   - `should_be_removed` (yes / no): your own judgement;
+   - `civility_rating`: civil / borderline civil / borderline uncivil / uncivil;
+   - `note`.
 
 ## Limits
 

@@ -13,8 +13,9 @@ Bots and moderators (AutoModerator, DeltaBot, CMVModBot, anything distinguished 
 
 Writes:
   measures/local/cmv_comments_<start>_<end>.parquet   IDs, thread, month, group, readable (no text; local only)
-  measures/local/check_rule2_notices.csv              100 random notices and the comments they point to, for a
-                                                       hand check that the "rule 2" match is right (text; local)
+  measures/local/check_rule2_notices_wave_2.csv       100 random Rule 2 removals whose text is readable, with the
+                                                       notice, for a hand check (text, usernames replaced by [user];
+                                                       local only). Never overwritten: it may hold hand codes.
   descriptive_results/moderation_by_topic/5_monthly_counts.csv
 
 Usage (from the repo root):
@@ -38,6 +39,8 @@ REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in sc
 BOT_AUTHORS = ["AutoModerator", "DeltaBot", "CMVModBot"]
 GONE = ["[removed]", "[deleted]", ""]
 RULE2_RE = r"\brule\s*(?:2|ii)\b"
+LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")  # notice links can carry the username in their address
+USER_RE = re.compile(r"(?<!\w)/?u(?:ser)?/(?:[A-Za-z0-9_-]|\\[_-])+", re.IGNORECASE)
 COLS = ["id", "link_id", "parent_id", "created_utc", "author", "distinguished", "meta_removal_type", "body"]
 
 
@@ -49,6 +52,15 @@ def next_month(d: datetime) -> datetime:
     return d.replace(year=d.year + (d.month == 12), month=d.month % 12 + 1)
 
 
+def strip_users(text: str, author: str = "") -> str:
+    """Replace u/name mentions, and the comment author's name on its own, with [user]."""
+    t = USER_RE.sub("[user]", text or "")
+    if author and author not in GONE:
+        name = re.escape(author).replace("_", r"\\?_")
+        t = re.sub(rf"(?<![\w-]){name}(?![\w-])", "[user]", t, flags=re.IGNORECASE)
+    return t
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cmv-dir", required=True, help="reddit-data-pipeline's derived/changemyview folder")
@@ -57,7 +69,7 @@ def main() -> None:
     ap.add_argument("--local", default=str(REPO / "measures" / "local"), help="gitignored output folder")
     ap.add_argument("--desc", default=str(REPO / "descriptive_results" / "moderation_by_topic"))
     ap.add_argument("--notice-sample", type=int, default=100)
-    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--seed", type=int, default=43, help="42 drew wave 1; a new seed avoids re-checking its comments")
     args = ap.parse_args()
 
     t0, t1 = month_start(args.start), next_month(month_start(args.end))
@@ -142,22 +154,32 @@ def main() -> None:
     m = pd.concat([m, pd.DataFrame([{"month": "all", **tot, "rule2_rate": round(tot["rule2"] / tot["comments"], 4)}])])
     m.to_csv(desc / "5_monthly_counts.csv", index=False)
 
-    # notice check sample, with the text of the comment each notice points to
-    if len(nt):
-        s = nt.sample(n=min(args.notice_sample, len(nt)), random_state=args.seed)
-        ids = pa.array(sorted(set(s["comment_id"])), pa.string())
-        found = d.to_table(columns=["id", "body"], filter=ds.field("id").isin(ids)).to_pandas()
-        s = s.merge(found.rename(columns={"id": "comment_id", "body": "comment_text"}), on="comment_id", how="left")
-        s["is_rule2_removal"] = ""
-        s["note"] = ""
-        s[["notice_id", "comment_id", "notice_text", "comment_text", "is_rule2_removal", "note"]].to_csv(
-            local / "check_rule2_notices.csv", index=False, encoding="utf-8-sig")
+    # notice check sample: one notice per removed comment, readable comments only
+    check = local / "check_rule2_notices_wave_2.csv"
+    r2c = c[c["group"].eq("rule2")]
+    ok = set(r2c.loc[r2c["readable"], "id"])
+    print(f"Notice check: {len(r2c) - len(ok):,} of {len(r2c):,} Rule 2 removals have no readable text and are left out")
+    if check.exists():
+        print(f"  {check.name} exists and may hold hand codes: not overwritten (move or rename it to draw a new one)")
+    elif ok:
+        pool = nt[nt["comment_id"].isin(ok)].drop_duplicates("comment_id")
+        s = pool.sample(n=min(args.notice_sample, len(pool)), random_state=args.seed)
+        ids = pa.array(sorted(s["comment_id"]), pa.string())
+        found = d.to_table(columns=["id", "author", "body"], filter=ds.field("id").isin(ids)).to_pandas().drop_duplicates("id")
+        s = s.merge(found.rename(columns={"id": "comment_id"}), on="comment_id", how="left")
+        s["notice_text"] = [strip_users(LINK_RE.sub(r"\1", n), a) for n, a in zip(s["notice_text"], s["author"])]
+        s["comment_text"] = [strip_users(b, a) for b, a in zip(s["body"], s["author"])]
+        for col in ["is_rule2_removal", "should_be_removed", "civility_rating", "note"]:
+            s[col] = ""
+        s[["notice_id", "comment_id", "notice_text", "comment_text", "is_rule2_removal", "should_be_removed",
+           "civility_rating", "note"]].to_csv(check, index=False, encoding="utf-8-sig")
+        print(f"  {len(s)} rows to check -> {check}")
 
     print(f"{len(c):,} human comments in {args.start} to {args.end} -> {out}")
     print(c["group"].value_counts().to_string())
     print(f"readable: {c['readable'].mean():.1%} of all; {c.loc[c['group'].eq('rule2'), 'readable'].mean():.1%} of rule2")
     print(f"Rule 2 notices found: {len(nt):,} ({nt['comment_id'].nunique():,} comments)")
-    print(f"Monthly counts -> {desc / '5_monthly_counts.csv'}; notice check -> {local / 'check_rule2_notices.csv'}")
+    print(f"Monthly counts -> {desc / '5_monthly_counts.csv'}")
 
 
 if __name__ == "__main__":
