@@ -81,7 +81,7 @@ Comparing removals at the same score, the political gap is roughly:
 
 **Limits on the claim**
 - Reports and moderator decisions cannot be separated: write "enforcement gap", not "moderator bias".
-- Seeing political comments as ruder and tolerating less rudeness in them look the same in removal data. Study 1 may separate them, if it asked how uncivil a comment is apart from whether to remove it (to check).
+- Seeing political comments as ruder and tolerating less rudeness in them look the same in removal data. Study 1 did not ask the two separately, so it cannot tell them apart either. A limitation of the paper; a replication should ask both.
 
 ## 4. Study 2: CGA-CMV tests (exploratory)
 
@@ -149,7 +149,7 @@ Zentropi gave permission on 17 Dec 2026 (CoPE is an open model; they asked for t
 ## 9. Files in this repo
 
 - `8a_export_cga_texts.py`: builds the list of CGA comments to score (§4 "Texts") from the R pipeline's prepped files. Tested on those files.
-- `8b_run_benchmarks.py`: runs DEBATE, GoEmotions, Detoxify and self-hosted CoPE (vLLM); resumes where it stopped; logs model revisions and the hash of the policy or hypotheses. **Syntax- and dry-run-checked only.** Pilot with `--limit 200`; compare the CoPE prompt with Zentropi's Colab before a self-hosted run.
+- `8b_run_benchmarks.py`: runs DEBATE, GoEmotions, Detoxify and self-hosted CoPE (vLLM); resumes where it stopped; logs model revisions and the hash of the policy or hypotheses. Detoxify, GoEmotions and DEBATE run since 22 Dec; CoPE not yet: compare the CoPE prompt with Zentropi's Colab before a self-hosted run.
 - `config/benchmarks/cope_policy_cmv_rule2_v0.md`: the Rule 2 policy in Zentropi's four-part structure. To be grounded in prior work and checked against the 2017–2022 rule wording.
 - `config/benchmarks/debate_hypotheses_v1.csv`: four hypotheses worded to §2 (v0 kept for reference).
 - `docs/incivility_codebook/` and `config/incivility/`: the own rubric, codebook v0 (parked).
