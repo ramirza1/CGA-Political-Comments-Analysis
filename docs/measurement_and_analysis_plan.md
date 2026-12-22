@@ -121,7 +121,7 @@ For each standard and for Tests 1 and 2:
 
 Quantities from the 200 ratings need the sampling weights wherever they depend on how common incivility is, because the sample is balanced on removal and political content by design.
 
-Derivation and worked examples: a methods appendix, to be written once the author's own derivations are finished.
+**Built as `10c_measurement_error.py`** (`measurement_error_check.md`). Step 1 has an exact formula for graded scores in matched pairs, checked by simulation, so no simulation is needed on the real data. A methods appendix follows once the author's own derivations are finished.
 
 **Incivility as a mediator.** If political topics make people ruder, incivility lies on the path from political content to removal. The political coefficient is then the *direct* effect of political content at the same incivility, not its total effect, and measurement error biases that direct effect. It also needs no unmeasured cause of both incivility and removal; matching within threads removes thread-level ones such as a heated topic, but not those that differ between comments. "Incomplete adjustment" is the neutral term.
 
