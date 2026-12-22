@@ -81,3 +81,6 @@ measures/local/
 .hf_cache/
 cope_results.tar.gz
 measures/cope_pilot/
+
+# Study 3 scores: our own r/CMV comment IDs stay local
+measures/benchmarks_study3/

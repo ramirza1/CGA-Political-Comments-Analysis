@@ -11,7 +11,7 @@ A comment can be drawn for both `thread` and `baseline`; it is scored once.
 Writes to measures/local/ (gitignored; Reddit text stays on this computer):
   study3_texts.csv     comment_id, text: input for 8b. No outcome, no type
   study3_parents.csv   comment_id, parent_text: context, for later use
-  study3_key.parquet   outcome, type, sample part, weight, thread, controls. Do not join it to scores before Study 3 is
+  study3_key.parquet   outcome, type (and all types that fit), sample part, weight, thread, controls. Do not join it to scores before Study 3 is
                        preregistered
 and sample sizes, never split by removal, to descriptive_results/study3_sample/latest/.
 
@@ -73,6 +73,12 @@ def types_from_bits(bits: np.ndarray, partisan: np.ndarray, topics: list[str], o
     return out
 
 
+def all_types_from_bits(bits: np.ndarray, partisan: np.ndarray, topics: list[str], of_topic: dict, order: list[str]) -> list[str]:
+    """Every type that fits, as in 10a's all_types."""
+    masks = {t: sum(1 << i for i, tp in enumerate(topics) if of_topic[tp] == t) for t in order}
+    return [";".join(t for t in order if (t == "partisan" and p) or int(b) & masks[t]) for b, p in zip(bits, partisan)]
+
+
 def fetch(comments, ids: list[str], columns: list[str]) -> pd.DataFrame:
     if not ids:
         return pd.DataFrame(columns=columns)
@@ -119,7 +125,7 @@ def main() -> None:
     names = partisan_ids(comments, int(d["created_utc"].min()), int(d["created_utc"].max()) + 1, kw9b, c5,
                          r"\b(?:" + "|".join(pats) + r")\b")
     d["type"] = types_from_bits(d["bits"].to_numpy(np.int64), d["id"].isin(names).to_numpy(), meta["topics"], of_topic, ty10.TYPES)
-    d = d[d["words"] > 0].drop(columns=["bits", "readable"]).reset_index(drop=True)
+    d = d[d["words"] > 0].drop(columns=["readable"]).reset_index(drop=True)
     y, m = d["month"].str[:4], d["month"].str[5:7].astype(int)
     d["quarter"] = y + "Q" + ((m - 1) // 3 + 1).astype(str)
     print(f"{len(d):,} readable comments; {d['group'].eq('rule2').sum():,} Rule 2 removals")
@@ -140,6 +146,7 @@ def main() -> None:
     base = pd.concat(base)
 
     s = d[case | d["id"].isin(in_thread["id"]) | d["id"].isin(base["id"])].copy()
+    s["all_types"] = all_types_from_bits(s["bits"].to_numpy(np.int64), s["type"].eq("partisan").to_numpy(), meta["topics"], of_topic, ty10.TYPES)
     s["case"] = s["group"].eq("rule2")
     s["in_thread"] = s["id"].isin(in_thread["id"])
     s["in_baseline"] = s["id"].isin(base["id"])
@@ -161,7 +168,7 @@ def main() -> None:
     pd.DataFrame({"comment_id": s["id"], "text": own}).to_csv(files["texts.csv"], index=False)
     pd.DataFrame({"comment_id": s.loc[pids.index, "id"], "parent_text": pt.where(~pt.str.strip().isin(GONE), "")}).to_csv(
         files["parents.csv"], index=False)
-    s.rename(columns={"id": "comment_id"}).drop(columns=["key", "group"]).to_parquet(files["key.parquet"], index=False)
+    s.rename(columns={"id": "comment_id"}).drop(columns=["key", "group", "bits"]).to_parquet(files["key.parquet"], index=False)
 
     run = results_io.Run("study3_sample", args.label)
     allc = d["type"].value_counts()

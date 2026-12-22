@@ -99,7 +99,7 @@ Sample (`scripts/11a_study3_sample.py`, seed 2311):
 About 140,000 comments in all. **[Insert exact numbers once drawn; they do not reveal removals by type.]**
 
 ### 14. Missing data
-- **Unreadable removals.** About 31% of Rule 2 removals have no archived text and cannot be scored. They are probably the quickest removals, and perhaps the clearest violations. We will report their share by the topic of the *thread*, which is known. If it differs by more than 5 percentage points **[AUTHOR: confirm]** between threads with partisan, identity and non-political topics, we will say that the affected result may reflect which removals were archived.
+- **Unreadable removals.** About 31% of Rule 2 removals have no archived text and cannot be scored. They are probably the quickest removals, and perhaps the clearest violations. We will report their share by the topic of the *thread*, which is known. If it differs by more than 5 percentage points **[AUTHOR: confirm]** between threads on elections and parties, on politicized identity and on non-political topics, we will say that the affected result may reflect which removals were archived.
 - **Scores.** A comment without a score is dropped from the models that need it; we expect almost none.
 
 ### 15. Outliers
@@ -135,15 +135,15 @@ Study 1 (survey experiment) is a preprint on OSF **[AUTHOR: link]**. No publicat
 ## Analyses
 
 ### 19. Statistical models
-Each model is run once per incivility standard. S = standardized incivility score.
+Each model is run once per incivility standard. S = standardized incivility score. Code: `scripts/11b_tests_study3.py`, written and tested on simulated comments before registration.
 
 **Model A, baseline comparison (main test of H1 and H2).** Cases and baseline controls, weighted logistic regression, standard errors clustered by thread:
 
 > removed ~ type + S + S² + S³ + log length + (log length)² + top-level + thread size + thread age (each with its square) + month
 
-**Model B, within threads.** Cases and thread controls, conditional logistic regression with one stratum per thread:
+**Model B, within threads.** Cases and thread controls, conditional logistic regression with one stratum per thread, estimated by comparing every case with every control of its thread (pairwise conditional likelihood; each pair weighted by 2 / (cases + controls in the thread)), standard errors clustered by thread:
 
-> removed ~ type + S + S² + S³ + log length + (log length)² + top-level + log minutes since the thread began
+> removed ~ type + S + S² + S³ + log length + (log length)² + top-level + log minutes since the thread began (straight term)
 
 Model B holds the topic of the thread, its visibility and moderators' attention constant, but few threads contain both a partisan and a non-political comment. It is the second test of H2, and for H1 it is reported as supporting evidence.
 
@@ -174,9 +174,21 @@ Two-sided, α = .05. Holm correction across H1 and H2. H3 is tested only for a t
 3. for H2 only: Model B points the same way, with an interval that excludes zero.
 
 - **Reliability for the correction: [AFTER CGA]**, set for each standard at the *lower* end of what Study 2 finds plausible, before any Study 3 score is joined to an outcome.
-- **If only 1 holds:** "a gap that measurement error could explain".
+- **If 1 holds but not 2:** "a gap that measurement error could explain".
+- **If 1 and 2 hold but not 3 (H2):** "a gap across threads that is not confirmed within them".
 - **If the standards disagree:** "a gap that depends on how incivility is measured". Not support.
-- **If the interval lies wholly below 1.20:** "no gap of a size we consider meaningful".
+- **If the interval lies wholly below 1.20 with both standards:** "no gap of a size we consider meaningful". A significant gap below 1 with both is reported as a gap in the opposite direction.
+- **Anything else:** "inconclusive".
+- The correction (2) uses Model A with a straight score term, which its formula assumes.
+
+**How the rule behaves in simulation** (about 3,300 cases per run, reliability 0.6 and known; `--check`):
+
+| True situation | Ordinary test significant | Rule says "supported" |
+|---|---|---|
+| Partisan and identity comments ruder, no enforcement gap | about 60 to 65% of runs | 2 of 120 |
+| Identity gap of 0.40 log odds (odds ratio 1.5), identity comments also ruder | | 58 of 60 |
+
+The first row is why the correction is part of the rule. These rates assume that the reliability we set is right; if the true value is lower, the rule is fooled more often.
 - **[AUTHOR: if CoPE cannot be run on this data, rule 1 needs another second standard. Decide before registering.]**
 
 ### 23. Assumptions and problems
@@ -228,5 +240,7 @@ Studies 1 and 2 are reported, Study 3 is the next step, and the link to the regi
 3. **Smallest effect of interest** (question 20).
 4. **The reliability value** (question 22). The choice most likely to be questioned, so write down why.
 
-## Still to build
-The Study 3 analysis script (Models A to C). `10b` handles pairs only, not weights or threads with several cases. Writing and testing it on scrambled data *before* registering, and attaching it, would make the registration much stronger.
+## The analysis code
+`scripts/11b_tests_study3.py` runs Models A to C, the correction, the decision rule and the sensitivity checks. It stays locked until `config/study3/registration.json` exists: copy `registration_TEMPLATE.json` after registering and fill in the address, the date and the reliability values. Attach the script to the registration. If you change a decision above, change the template and the code with it.
+
+Not in the script: checks 4 (comments that label another user), 6 (notices for another reason) and 7 (fresh months), and the exploratory analyses other than the remaining types.
