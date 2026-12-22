@@ -19,9 +19,11 @@ Units:
 Writes:
   measures/local/cmv_comment_topics.parquet      id, words, topic bits (local only)
   measures/local/cmv_thread_topics.parquet       thread_id, topic bits (local only)
-  measures/local/check_keyword_precision.csv     10 random tagged comments per topic, with the terms matched (text)
-  measures/local/check_keyword_recall_texts.csv  100 random comments to code by hand, without our topics (text)
-  measures/local/check_keyword_recall_key.csv    our topics for those 100, to compare once you have coded them
+  measures/local/check_keyword_precision_wave_2.csv   10 random tagged comments for each topic in CHECK_TOPICS, with
+                                                      the terms matched and the thread title (text)
+  measures/local/check_keyword_missed_wave_2.csv      100 random comments of 20+ words that carry no topic, with the
+                                                      thread title: which topics or keywords are missing? (text)
+  An existing check file is never overwritten, since it may hold hand codes.
   measures/topics_keywords_cga_comments_v1.csv   comment_id, topics (IDs only; committed)
   measures/topics_keywords_cga_threads_v1.csv    post_id, topics (IDs only; committed)
   measures/local/topic_bits.json                 which bit is which topic, and the dictionary's hash
@@ -54,6 +56,9 @@ REPO = Path(__file__).resolve().parent.parent  # repo root (this script is in sc
 KEYWORDS = REPO / "config" / "topics" / "topic_keywords_v1.csv"
 GONE = {"[removed]", "[deleted]", ""}
 BOT_AUTHORS = ["AutoModerator", "DeltaBot", "CMVModBot"]
+# Precision check: topics at 70% or below in wave 1, plus those new or redefined in v1. --precision-topics overrides.
+CHECK_TOPICS = ["lgbtq", "islam", "economy", "nations", "policing", "entertainment", "extremism", "health", "climate",
+                "education", "transport", "israel_palestine", "conflicts", "local_politics", "regulation"]
 TITLE_PREFIX_RE = re.compile(r"^\s*(?:cmv|change my view)\s*[:\-]\s*", re.IGNORECASE)
 
 
@@ -143,6 +148,14 @@ class Reservoir:
             self.df = self.df.nsmallest(self.n, "key")
 
 
+def write_check(df: pd.DataFrame, path: Path) -> None:
+    if path.exists():
+        print(f"  {path.name} exists and may hold hand codes: not overwritten (move or rename it to draw a new one)")
+        return
+    df.to_csv(path, index=False, encoding="utf-8-sig")
+    print(f"  {len(df)} rows to check -> {path}")
+
+
 def month_start(s: str) -> datetime:
     return datetime.strptime(s, "%Y-%m").replace(tzinfo=timezone.utc)
 
@@ -169,10 +182,10 @@ def run_cmv(args, m: Matcher, c5, local: Path, rng: np.random.Generator) -> None
     flt = year_filter(d, list(range(t0.year, t1.year + 1))) & (ds.field("created_utc") >= lo) & (ds.field("created_utc") < hi)
     total = d.count_rows(filter=flt)
     writer, path = None, local / "cmv_comment_topics.parquet"
-    prec = [Reservoir(args.precision_n) for _ in m.topics]
-    recall = Reservoir(args.recall_n)
+    prec = {m.topics.index(x): Reservoir(args.precision_n) for x in args.precision_topics}
+    missed = Reservoir(args.recall_n)
     bar = tqdm(total=total, unit="comment", desc="r/CMV comments")
-    for b in d.to_batches(columns=["id", "author", "distinguished", "body"], filter=flt, batch_size=100_000):
+    for b in d.to_batches(columns=["id", "link_id", "author", "distinguished", "body"], filter=flt, batch_size=100_000):
         t = pa.Table.from_batches([b])
         bar.update(t.num_rows)
         keep = pc.and_(pc.invert(pc.equal(pc.fill_null(t["distinguished"], ""), "moderator")),
@@ -181,6 +194,7 @@ def run_cmv(args, m: Matcher, c5, local: Path, rng: np.random.Generator) -> None
         bodies = t["body"].to_pylist()
         ok = [(x or "").strip() not in GONE for x in bodies]
         ids = [i for i, k in zip(t["id"].to_pylist(), ok) if k]
+        links = [(i or "")[3:] for i, k in zip(t["link_id"].to_pylist(), ok) if k]
         texts = [prep(c5, x) for x, k in zip(bodies, ok) if k]
         if not texts:
             continue
@@ -191,10 +205,10 @@ def run_cmv(args, m: Matcher, c5, local: Path, rng: np.random.Generator) -> None
             writer = pq.ParquetWriter(path, tab.schema)
         writer.write_table(tab)
         key = rng.random(len(texts))
-        df = pd.DataFrame({"id": ids, "text": texts, "bits": bits, "key": key})
-        recall.offer(df.nsmallest(args.recall_n, "key"))
+        df = pd.DataFrame({"id": ids, "thread_id": links, "text": texts, "bits": bits, "key": key})
+        missed.offer(df[(bits == 0) & (words >= args.recall_min_words)].nsmallest(args.recall_n, "key"))
         bb = df["bits"].to_numpy(np.int64)
-        for i in range(len(m.topics)):
+        for i in prec:
             sub = df[(bb >> i & 1).astype(bool)]
             prec[i].offer(sub.nsmallest(args.precision_n, "key"))
     bar.close()
@@ -203,23 +217,25 @@ def run_cmv(args, m: Matcher, c5, local: Path, rng: np.random.Generator) -> None
     writer.close()
     print(f"  comment topics -> {path}")
 
+    s = ds.dataset(cmv / "submissions", format="parquet", partitioning="hive")
+    need = {x for r in [*prec.values(), missed] if r.df is not None for x in r.df["thread_id"]}
+    tt = s.to_table(columns=["id", "title"], filter=ds.field("id").isin(pa.array(sorted(need), pa.string()))).to_pandas()
+    titles = dict(zip(tt["id"], tt["title"]))
     rows = []
-    for i, r in enumerate(prec):
+    for i, r in prec.items():
         if r.df is None:
             continue
         for _, x in r.df.iterrows():
             rows.append({"topic_id": m.topics[i], "topic": m.info.loc[i, "topic"], "comment_id": x["id"],
                          "matched_terms": m.matched(x["text"], i), "all_topics": m.names(int(x["bits"])),
-                         "text": x["text"], "correct": "", "note": ""})
-    pd.DataFrame(rows).to_csv(local / "check_keyword_precision.csv", index=False, encoding="utf-8-sig")
-    rc = recall.df.sample(frac=1, random_state=args.seed)
-    rc.assign(your_topics="", note="")[["id", "text", "your_topics", "note"]].rename(columns={"id": "comment_id"}).to_csv(
-        local / "check_keyword_recall_texts.csv", index=False, encoding="utf-8-sig")
-    rc.assign(our_topics=[m.names(int(b)) for b in rc["bits"]])[["id", "our_topics"]].rename(
-        columns={"id": "comment_id"}).to_csv(local / "check_keyword_recall_key.csv", index=False, encoding="utf-8-sig")
-    print(f"  checks -> {local / 'check_keyword_precision.csv'}, check_keyword_recall_texts.csv (+ _key)")
+                         "thread_title": titles.get(x["thread_id"], ""), "text": x["text"], "fit": "", "note": ""})
+    write_check(pd.DataFrame(rows), local / "check_keyword_precision_wave_2.csv")
+    if missed.df is not None:
+        mc = missed.df.assign(thread_title=missed.df["thread_id"].map(titles).fillna(""), your_topics="",
+                              missing_keywords="", note="").rename(columns={"id": "comment_id"})
+        write_check(mc[["comment_id", "thread_title", "text", "your_topics", "missing_keywords", "note"]],
+                    local / "check_keyword_missed_wave_2.csv")
 
-    s = ds.dataset(cmv / "submissions", format="parquet", partitioning="hive")
     s_lo = int((t0 - timedelta(days=60)).timestamp())
     sf = year_filter(s, list(range(t0.year - 1, t1.year + 1))) & (ds.field("created_utc") >= s_lo) & (ds.field("created_utc") < hi)
     st = s.to_table(columns=["id", "title", "selftext"], filter=sf).to_pandas()
@@ -285,15 +301,19 @@ def main() -> None:
     ap.add_argument("--prepped", default=str(REPO / "prepped_data_anonymized"))
     ap.add_argument("--local", default=str(REPO / "measures" / "local"))
     ap.add_argument("--precision-n", type=int, default=10, help="tagged comments per topic for the precision check")
-    ap.add_argument("--recall-n", type=int, default=100, help="random comments for the recall check")
+    ap.add_argument("--recall-n", type=int, default=100, help="untagged comments for the missed-topics check")
+    ap.add_argument("--recall-min-words", type=int, default=20, help="shortest comment in the missed-topics check")
+    ap.add_argument("--precision-topics", nargs="+", default=CHECK_TOPICS, help="topic_ids for the precision check")
     ap.add_argument("--skip-cmv", action="store_true")
     ap.add_argument("--skip-cga", action="store_true")
-    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--seed", type=int, default=43, help="42 drew wave 1; a new seed avoids re-checking its comments")
     args = ap.parse_args()
     if not args.skip_cmv and not args.cmv_dir:
         raise SystemExit("Give --cmv-dir, or --skip-cmv for CGA only.")
 
     m = Matcher(Path(args.keywords))
+    if set(args.precision_topics) - set(m.topics):
+        raise SystemExit(f"Not in the dictionary: {sorted(set(args.precision_topics) - set(m.topics))}")
     c5 = load_5c()
     local = Path(args.local)
     local.mkdir(parents=True, exist_ok=True)
