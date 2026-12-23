@@ -15,7 +15,8 @@ Start here when coming back to the project. It covers the Python scripts from `8
 | 7 | `10d` | Figures and LaTeX | Built; waits for `10b` and `10c` |
 | 8 | `cloud/run_cope.sh` | CoPE scores, on a rented GPU | Built; not run |
 | 9 | `11a` | The Study 3 sample | Built; not run |
-| 10 | `12a` | Which side does a partisan comment criticize? | Draft; codebook to confirm |
+| 10 | `11b` | The Study 3 tests | Built and checked on simulated data; locked until Study 3 is registered |
+| 11 | `12a` | Which side does a partisan comment criticize? | Draft; codebook to confirm |
 
 ## The order from here
 
@@ -44,7 +45,16 @@ Read them in that order. `10b` tells you if there is a gap; `10c` tells you whet
 
 **D. Partisan direction** (`partisan_direction/codebook.md`): confirm the five choices, code 150 by hand, then let the model code the rest.
 
-**E. Study 3** (`study3_sample.md`): draw the sample, preregister (`preregistration_study3_draft.md`), then score and test. The analysis script for its models is not written yet. Do not join scores to the key before preregistering.
+**E. Study 3** (`study3_sample.md`): draw the sample, preregister (`preregistration_study3_draft.md`), then score and test.
+
+```powershell
+python scripts/11b_tests_study3.py --check
+python scripts/11a_study3_sample.py --cmv-dir C:/Users/rmirza/Documents/RedditArchive/derived/changemyview
+python scripts/8b_run_benchmarks.py --input measures/local/study3_texts.csv --outdir measures/benchmarks_study3 --models detoxify
+python scripts/11b_tests_study3.py --shuffle
+```
+
+These four are safe before registering. After registering, fill in `config/study3/registration.json` and run `11b` without options. Do not join scores to the key by hand before that.
 
 ## How to read the main tables
 

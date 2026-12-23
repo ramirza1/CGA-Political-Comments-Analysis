@@ -1,0 +1,11 @@
+{
+  "_how_to": "Copy to registration.json AFTER Study 3 is registered on OSF. Values must equal those in the registration. 11b does not open without it.",
+  "registration_url": "https://osf.io/XXXXX",
+  "registered_on": "YYYY-MM-DD",
+  "standards": ["Detoxify toxicity", "CoPE Rule 2"],
+  "reliability": {"Detoxify toxicity": null, "CoPE Rule 2": null},
+  "confirmatory_types": ["partisan", "identity"],
+  "also_within_threads": ["identity"],
+  "smallest_odds_ratio": 1.2,
+  "alpha": 0.05
+}
